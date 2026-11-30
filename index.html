@@ -639,11 +639,14 @@
 
                 <!-- 分頁 3：6床病人與手圈 QR Code 設定 -->
                 <div id="admin-tab-3" class="admin-tab-content hidden space-y-4">
-                    <div class="flex items-center justify-between">
-                        <p class="text-xs text-slate-600">可編輯 6 床模擬病人基本資料與診斷，並點擊「手圈 QR」檢視或列印手圈條碼。</p>
-                        <button onclick="saveAdminPatients()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs">💾 儲存病人資料</button>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-xs text-slate-600">可即時檢視 6 床模擬病人手圈 QR Code（內容為病歷號），並可編輯病人基本資料與診斷。</p>
+                        <div class="flex items-center gap-2">
+                            <button onclick="printAllPatientQRs()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-sm">🖨️ 列印全部手圈 QR</button>
+                            <button onclick="saveAdminPatients()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm">💾 儲存病人資料</button>
+                        </div>
                     </div>
-                    <div id="cfg-patients-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    <div id="cfg-patients-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
 
                 <!-- 分頁 4：禮品名稱設定與活動紀錄匯出 -->
@@ -1466,45 +1469,45 @@
         }
 
         function populateAdminPanel() {
-            // Tab 1
-            document.getElementById("cfg-activity-title").value = appConfig.activityTitle;
-            document.getElementById("cfg-activity-subtitle").value = appConfig.activitySubtitle;
-            const wheelList = document.getElementById("cfg-wheel-items-list");
-            wheelList.innerHTML = "";
-            appConfig.wheelItems.forEach((item, idx) => {
-                wheelList.innerHTML += `
-                    <div class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-sky-100">
-                        <span class="w-4 h-4 rounded-full shrink-0" style="background:${item.color}"></span>
-                        <input type="text" id="cfg-wheel-label-${idx}" value="${item.label}" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold">
-                        <div class="flex items-center gap-1">
-                            <span class="text-[11px] text-slate-500">權重:</span>
-                            <input type="number" id="cfg-wheel-weight-${idx}" value="${item.weight}" min="1" max="100" class="w-16 px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-center">
+            // Tab 3: 6 床病人（直接內嵌顯示手圈 QR Code）
+            const pList = document.getElementById("cfg-patients-list");
+            pList.innerHTML = "";
+            appConfig.patients.forEach((p, idx) => {
+                pList.innerHTML += `
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+                        <div class="flex-1 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-black text-xs text-sky-700">${p.bed} · 病歷號 ${p.id}</span>
+                                <button onclick="showPatientQrModal('${p.id}')" class="text-[11px] font-bold text-slate-500 hover:text-sky-700 underline">放大檢視</button>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <input type="text" id="cfg-p-name-${idx}" value="${p.name}" placeholder="姓名" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                                <input type="text" id="cfg-p-gender-${idx}" value="${p.gender}" placeholder="性別" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white text-center">
+                                <input type="number" id="cfg-p-age-${idx}" value="${p.age}" placeholder="年齡" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white text-center">
+                            </div>
+                            <input type="text" id="cfg-p-diag-${idx}" value="${p.diagnosis}" placeholder="臨床診斷" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+                        </div>
+                        <div class="shrink-0 flex flex-col items-center bg-white p-2 rounded-xl border border-slate-200 shadow-xs">
+                            <div id="admin-qr-box-${idx}" class="w-[84px] h-[84px] flex items-center justify-center"></div>
+                            <span class="mt-1 font-mono text-[10px] font-extrabold text-slate-600">${p.id}</span>
                         </div>
                     </div>
                 `;
             });
 
-            // Tab 2: 學生名單
-            renderAdminStudentList();
-
-            // Tab 3: 6 床病人
-            const pList = document.getElementById("cfg-patients-list");
-            pList.innerHTML = "";
+            // 立即在每張病人卡片右側渲染實體手圈 QR Code
             appConfig.patients.forEach((p, idx) => {
-                pList.innerHTML += `
-                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-black text-xs text-sky-700">${p.bed} (${p.id})</span>
-                            <button onclick="showPatientQrModal('${p.id}')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold">📲 手圈 QR</button>
-                        </div>
-                        <div class="grid grid-cols-3 gap-2">
-                            <input type="text" id="cfg-p-name-${idx}" value="${p.name}" placeholder="姓名" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
-                            <input type="text" id="cfg-p-gender-${idx}" value="${p.gender}" placeholder="性別" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-                            <input type="number" id="cfg-p-age-${idx}" value="${p.age}" placeholder="年齡" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-                        </div>
-                        <input type="text" id="cfg-p-diag-${idx}" value="${p.diagnosis}" placeholder="臨床診斷" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-                    </div>
-                `;
+                const qrContainer = document.getElementById(`admin-qr-box-${idx}`);
+                if (qrContainer) {
+                    qrContainer.innerHTML = "";
+                    new QRCode(qrContainer, {
+                        text: p.id,
+                        width: 80,
+                        height: 80,
+                        colorDark: "#0f172a",
+                        colorLight: "#ffffff"
+                    });
+                }
             });
 
             // Tab 4: 禮品與紀錄
@@ -1614,6 +1617,45 @@
             saveConfigToLocal();
             renderPatientBoard();
             showToast("✅ 6 床病人資料已更新儲存！", "success");
+        }
+
+        function printAllPatientQRs() {
+            const win = window.open("", "_blank", "width=800,height=900");
+            if (!win) {
+                showToast("⚠️ 瀏覽器封鎖了列印視窗，請允許彈出視窗後再試一次", "warning");
+                return;
+            }
+            const cardsHtml = appConfig.patients.map((p, idx) => {
+                const canvas = document.querySelector(`#admin-qr-box-${idx} canvas`);
+                const imgSrc = canvas ? canvas.toDataURL("image/png") : "";
+                return `
+                    <div style="border:2px solid #0284c7; border-radius:14px; padding:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; page-break-inside:avoid;">
+                        <div>
+                            <div style="font-size:13px; font-weight:800; color:#0284c7;">長庚科大嘉義分部 · 臨床模擬病人手圈</div>
+                            <div style="font-size:20px; font-weight:900; margin:4px 0;">${p.bed}　${p.name}</div>
+                            <div style="font-size:13px; color:#334155;">病歷號：<b>${p.id}</b> ｜ ${p.gender} ｜ ${p.age}歲</div>
+                            <div style="font-size:12px; color:#64748b; margin-top:2px;">診斷：${p.diagnosis}</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <img src="${imgSrc}" style="width:96px; height:96px;" />
+                            <div style="font-family:monospace; font-size:11px; font-weight:bold;">${p.id}</div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            win.document.write(`
+                <!DOCTYPE html>
+                <html lang="zh-Hant">
+                <head><title>6床模擬病人手圈 QR Code 列印表</title></head>
+                <body style="font-family:sans-serif; padding:24px;">
+                    <h2 style="text-align:center; margin-bottom:18px;">🏥 護理臨床教學模擬系統 — 6 床病人手圈 QR Code</h2>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">${cardsHtml}</div>
+                    <script>window.onload = function(){ window.print(); };<\/script>
+                </body>
+                </html>
+            `);
+            win.document.close();
         }
 
         function renderAdminLogsList() {

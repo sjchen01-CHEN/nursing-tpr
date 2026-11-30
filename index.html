@@ -227,12 +227,6 @@
                             <button id="spin-btn" onclick="spinWheel()" class="wheel-center-btn">GO</button>
                         </div>
                     </div>
-
-                    <div class="w-full space-y-2">
-                        <button onclick="switchView('scan')" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-                            略過轉盤，直接進入學生證與病人手圈掃描 ➔
-                        </button>
-                    </div>
                 </div>
 
                 <!-- 右側：SOP 標準作業流程（4 步驟） -->
@@ -824,7 +818,7 @@
                 <!-- 分頁 4：活動名稱 & 輪盤設定 -->
                 <div id="admin-panel-wheel" class="hidden space-y-4">
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-                        <h4 class="font-bold text-slate-800 text-sm">🏷️ 活動標題設定</h4>
+                        <h4 class="font-bold text-slate-800 text-sm">🏷️ 活動標題與轉盤抽中比例設定</h4>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 mb-1">系統主標題</label>
@@ -835,9 +829,12 @@
                                 <input type="text" id="admin-wheel-subtitle" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs">
                             </div>
                         </div>
-                        <button onclick="saveWheelAndTitleConfig()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-xl text-xs shadow">
-                            💾 儲存標題與輪盤設定
-                        </button>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="wheel-weight-total-hint" class="text-xs font-bold text-sky-700">目前比例總和：100%</span>
+                            <button onclick="saveWheelAndTitleConfig()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-xl text-xs shadow">
+                                💾 儲存標題與輪盤比例設定
+                            </button>
+                        </div>
                     </div>
                     <div id="admin-wheel-items-editor" class="space-y-2"></div>
                 </div>
@@ -909,11 +906,11 @@
             { id: "11201003", name: "張雅婷" }
         ];
 
-        // 預設 3 等分輪盤項目
+        // 預設 3 等分輪盤項目（含比例權重 weight）
         const DEFAULT_WHEEL_ITEMS = [
-            { label: "常規生命徵象測量", desc: "請前往床邊為病人測量體溫、脈搏、呼吸與血壓，並完整登錄於 NIS 系統。", color: "#0284c7" },
-            { label: "術後疼痛與血氧評估", desc: "請掃描病人手圈確認身分，完成 TPR 與血氧 SpO2、疼痛指數評估。", color: "#059669" },
-            { label: "發燒護理與趨勢追蹤", desc: "請完整輸入生命徵象數值，並於 TPR CURVE 確認體溫脈搏變化趨勢。", color: "#d97706" }
+            { label: "常規生命徵象測量", desc: "請前往床邊為病人測量體溫、脈搏、呼吸與血壓，並完整登錄於 NIS 系統。", color: "#0284c7", weight: 34 },
+            { label: "術後疼痛與血氧評估", desc: "請掃描病人手圈確認身分，完成 TPR 與血氧 SpO2、疼痛指數評估。", color: "#059669", weight: 33 },
+            { label: "發燒護理與趨勢追蹤", desc: "請完整輸入生命徵象數值，並於 TPR CURVE 確認體溫脈搏變化趨勢。", color: "#d97706", weight: 33 }
         ];
 
         // 全域狀態
@@ -951,7 +948,14 @@
                     const parsed = JSON.parse(saved);
                     if (parsed.mainTitle) window.appState.mainTitle = parsed.mainTitle;
                     if (parsed.wheelSubtitle) window.appState.wheelSubtitle = parsed.wheelSubtitle;
-                    if (parsed.wheelItems) window.appState.wheelItems = parsed.wheelItems;
+                    if (parsed.wheelItems && Array.isArray(parsed.wheelItems) && parsed.wheelItems.length > 0) {
+                        window.appState.wheelItems = parsed.wheelItems.map((item, idx) => ({
+                            label: (item.label || "").trim() || DEFAULT_WHEEL_ITEMS[idx % 3].label,
+                            desc: (item.desc || "").trim() || DEFAULT_WHEEL_ITEMS[idx % 3].desc,
+                            color: item.color || DEFAULT_WHEEL_ITEMS[idx % 3].color,
+                            weight: Number(item.weight) > 0 ? Number(item.weight) : (idx === 0 ? 34 : 33)
+                        }));
+                    }
                     if (parsed.students) window.appState.students = parsed.students;
                     if (parsed.patients) {
                         window.appState.patients = parsed.patients.map(p => ({ ...p, admitDate: getTodayROCDate() }));
@@ -1059,7 +1063,9 @@
             const canvas = document.getElementById('wheel-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            const items = window.appState.wheelItems;
+            const items = (window.appState.wheelItems && window.appState.wheelItems.length > 0)
+                ? window.appState.wheelItems
+                : DEFAULT_WHEEL_ITEMS;
             const num = items.length;
             const arc = (2 * Math.PI) / num;
             const cx = canvas.width / 2;
@@ -1081,13 +1087,22 @@
                 ctx.strokeStyle = "#ffffff";
                 ctx.stroke();
 
+                const labelText = (items[i].label || DEFAULT_WHEEL_ITEMS[i % 3].label).trim();
                 ctx.save();
                 ctx.translate(cx, cy);
                 ctx.rotate(angle + arc / 2);
-                ctx.textAlign = "right";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                // 將文字置於中央 GO 按鈕外緣(68px)與輪盤外框(196px)的正中間帶 (132px)，避免被 GO 按鈕遮擋
+                const textRadius = radius * 0.65;
+                const maxTextWidth = radius * 0.56;
+                const fontSize = labelText.length > 7 ? 15 : 18;
+                ctx.font = `900 ${fontSize}px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif`;
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = "rgba(15, 23, 42, 0.72)";
+                ctx.strokeText(labelText, textRadius, 0, maxTextWidth);
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "900 20px 'Noto Sans TC', sans-serif";
-                ctx.fillText(items[i].label, radius - 26, 7);
+                ctx.fillText(labelText, textRadius, 0, maxTextWidth);
                 ctx.restore();
             }
         }
@@ -1098,7 +1113,23 @@
             document.getElementById('spin-btn').disabled = true;
 
             const items = window.appState.wheelItems;
-            const winIndex = Math.floor(Math.random() * items.length);
+            // 依據設定比例 (weight) 進行加權隨機抽取
+            const weights = items.map(it => Math.max(0, Number(it.weight) || 0));
+            const totalWeight = weights.reduce((sum, w) => sum + w, 0);
+            let winIndex = 0;
+            if (totalWeight > 0) {
+                let rand = Math.random() * totalWeight;
+                for (let i = 0; i < weights.length; i++) {
+                    if (rand < weights[i]) {
+                        winIndex = i;
+                        break;
+                    }
+                    rand -= weights[i];
+                }
+            } else {
+                winIndex = Math.floor(Math.random() * items.length);
+            }
+
             const sliceDeg = 360 / items.length;
             const targetAngle = 360 - (winIndex * sliceDeg + sliceDeg / 2);
             const extraSpins = 360 * 6;
@@ -1184,9 +1215,8 @@
                 const scanConfig = {
                     fps: 15,
                     qrbox: function(viewfinderWidth, viewfinderHeight) {
-                        const w = Math.min(Math.floor(viewfinderWidth * 0.85), 340);
-                        const h = Math.min(Math.floor(viewfinderHeight * 0.45), 140);
-                        return { width: Math.max(w, 220), height: Math.max(h, 100) };
+                        const side = Math.min(Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.72), 260);
+                        return { width: Math.max(side, 200), height: Math.max(side, 200) };
                     }
                 };
 
@@ -1206,48 +1236,73 @@
                     () => {}
                 );
             } catch (err) {
-                console.error("相機啟動失敗:", err);
-                showToast("⚠️ 無法啟動後鏡頭，請確認是否為 HTTPS 網址並允許相機權限", "📷");
+                console.warn("相機啟動失敗:", err);
+                showToast("⚠️ 相機啟動失敗，請確認已允許 Safari 相機存取權限！", "📷");
             }
-        }
-
-        async function switchCameraDevice() {
-            if (availableCameras.length <= 1) return;
-            currentCameraIndex = (currentCameraIndex + 1) % availableCameras.length;
-            await startCamera();
         }
 
         async function stopCameraScanner() {
             const wrapper = document.getElementById('camera-wrapper');
-            wrapper.classList.add('hidden');
+            if (wrapper) wrapper.classList.add('hidden');
             if (html5QrScanner) {
                 try {
                     await html5QrScanner.stop();
-                    html5QrScanner.clear();
+                    await html5QrScanner.clear();
                 } catch (e) {}
                 html5QrScanner = null;
             }
         }
 
+        async function switchCameraDevice() {
+            if (!availableCameras || availableCameras.length <= 1) return;
+            currentCameraIndex = (currentCameraIndex + 1) % availableCameras.length;
+            await startCamera();
+            showToast(`🔄 已切換至鏡頭 ${currentCameraIndex + 1}/${availableCameras.length}`, "📷");
+        }
+
+        // 智慧手圈比對（同時支援床號 B301、病歷號 00002832、含姓名字串或 PATIENT: 前綴）
+        function matchPatientFromCode(rawCode) {
+            if (!rawCode) return null;
+            const upper = String(rawCode).trim().toUpperCase().replace(/^PATIENT:/, "");
+            if (!upper) return null;
+            return window.appState.patients.find(p => {
+                const pid = p.id.toUpperCase();
+                const pmrn = p.mrn.toUpperCase();
+                const pbed = p.bed.toUpperCase();
+                const pname = p.name.toUpperCase();
+                return upper === pid ||
+                       upper === pmrn ||
+                       upper === pbed ||
+                       upper.includes(pid) ||
+                       upper.includes(pmrn) ||
+                       (pname.length >= 2 && upper.includes(pname));
+            }) || null;
+        }
+
         function onCameraDecoded(code) {
             if (!code) return;
-            const upper = code.toUpperCase();
-            const isPatientCode = window.appState.patients.some(
-                p => p.id.toUpperCase() === upper || p.mrn.toUpperCase() === upper || upper.startsWith("PATIENT:")
-            );
-            if (isPatientCode) {
-                const cleanId = upper.replace("PATIENT:", "");
-                handlePatientScanSuccess(cleanId);
+            const matchedPatient = matchPatientFromCode(code);
+            if (matchedPatient) {
+                handlePatientScanSuccess(matchedPatient.id);
             } else {
                 handleStudentScanSuccess(code);
             }
         }
 
-        // ==================== 學生證掃描驗證（含未建檔醒目警示） ====================
+        // ==================== 學生證掃描驗證（含未建檔醒目警示與誤刷手圈自動導流） ====================
         function handleStudentScanSuccess(rawCode) {
             const code = (rawCode || "").trim();
             if (!code) {
                 showToast("⚠️ 請先掃描學生證條碼或輸入學號！", "💳");
+                return;
+            }
+
+            // 若在學生證欄位誤刷到病人手圈 QR Code，自動導流至病人手圈辨識
+            const accidentalPatient = matchPatientFromCode(code);
+            if (accidentalPatient) {
+                document.getElementById('student-barcode-input').value = window.appState.currentStudent ? window.appState.currentStudent.id : "";
+                showToast(`🔄 偵測為病人手圈（${accidentalPatient.bed} ${accidentalPatient.name}），自動導流至手圈辨識！`, "🏥");
+                handlePatientScanSuccess(accidentalPatient.id);
                 return;
             }
 
@@ -1309,7 +1364,17 @@
                 giftStatus: getStudentGiftSummaryText(matchedStudent.id)
             });
 
-            showToast(`✅ 歡迎 ${matchedStudent.name}（${matchedStudent.id}）報到成功！請繼續掃描病人手圈`, "🎓");
+            // 學生證報到成功後，自動將輸入焦點切換至「病人手圈欄位」，方便掃描槍直接讀取手圈
+            const patientInput = document.getElementById('patient-barcode-input');
+            if (patientInput) {
+                setTimeout(() => patientInput.focus(), 120);
+            }
+            const cameraHint = document.getElementById('camera-scan-hint');
+            if (cameraHint) {
+                cameraHint.textContent = `✅ 已完成學生【${matchedStudent.name}】報到！請接著將「病人手圈 QR Code」對準框線`;
+            }
+
+            showToast(`✅ 歡迎 ${matchedStudent.name}（${matchedStudent.id}）報到成功！游標已自動切換至病人手圈欄位`, "🎓");
         }
 
         function resetStudentLogin() {
@@ -1340,7 +1405,7 @@
                     if (qrContainer && window.QRCode) {
                         qrContainer.innerHTML = "";
                         new QRCode(qrContainer, {
-                            text: pt.id,
+                            text: `${pt.id}|${pt.mrn}|${pt.name}`,
                             width: 64,
                             height: 64,
                             correctLevel: QRCode.CorrectLevel.M
@@ -1351,19 +1416,18 @@
         }
 
         function handlePatientScanSuccess(rawCode) {
-            const code = (rawCode || "").trim().toUpperCase().replace("PATIENT:", "");
-            if (!code) {
+            const matchedPt = matchPatientFromCode(rawCode);
+            const cleanCode = (rawCode || "").trim().toUpperCase().replace(/^PATIENT:/, "");
+            if (!cleanCode) {
                 showToast("⚠️ 請掃描病人手圈 QR Code 或輸入床號！", "🏥");
                 return;
             }
-            const pt = window.appState.patients.find(
-                p => p.id.toUpperCase() === code || p.mrn.toUpperCase() === code || p.bed.toUpperCase() === code
-            );
-            if (!pt) {
-                showToast(`⚠️ 查無此病人手圈資料【${code}】！`, "🏥");
+            if (!matchedPt) {
+                showToast(`⚠️ 查無此病人手圈資料【${cleanCode}】！`, "🏥");
                 return;
             }
 
+            const pt = matchedPt;
             pt.admitDate = getTodayROCDate();
             window.appState.currentPatient = pt;
             document.getElementById('patient-barcode-input').value = pt.id;
@@ -1978,31 +2042,46 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
-            link.download = `護理臨床教學_登入與禮品核銷總表_${getTodayROCDate().replace(/\//g, '')}.csv`;
+            link.download = `護理臨床體驗核銷總表_${getTodayROCDate().replace(/\//g, '')}.csv`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-            showToast("📥 已成功整筆匯出 Excel 核銷報表！", "✅");
+            showToast("📥 已匯出 Excel 相容核銷報表（.csv）！", "✅");
         }
 
         function clearAllRecords() {
-            if (!confirm("⚠️ 確定要【整筆清除】所有學生登入與禮物領取紀錄嗎？此動作無法復原，建議先匯出 Excel 備份！")) {
+            const records = Object.values(window.appState.claimRecords);
+            if (records.length === 0) {
+                showToast("⚠️ 目前沒有可清除的紀錄！", "🗑️");
                 return;
             }
+            if (!window.adminClearConfirmed) {
+                window.adminClearConfirmed = true;
+                showToast("⚠️ 再按一次「🗑️ 整筆清除」即會清空全部登入與領取紀錄！", "⚠️");
+                setTimeout(() => { window.adminClearConfirmed = false; }, 4000);
+                return;
+            }
+            window.adminClearConfirmed = false;
             window.appState.claimRecords = {};
             saveLocalState();
             renderAdminGiftsAndRecords();
             renderHomeLoginRecords();
-            showToast("🗑️ 已整筆清除所有登入與禮品領取紀錄！", "✅");
+            showToast("🗑️ 已完成整筆清除所有登入與領取紀錄！", "✅");
         }
 
-        // 後台分頁 3：6床病人資料編輯
+        // 後台分頁 3：6床病人資料編輯與手圈 QR Code 預覽
         function renderAdminPatientsEditor() {
             const container = document.getElementById('admin-patients-editor');
             container.innerHTML = window.appState.patients.map((pt, idx) => `
-                <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50 space-y-2 text-xs">
-                    <div class="font-black text-sky-800">第 ${idx + 1} 床（${pt.id}）</div>
+                <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <div>
+                            <div class="font-black text-sky-800 text-sm">第 ${idx + 1} 床（${pt.bed} ${pt.name}）</div>
+                            <div class="text-[11px] text-slate-500">手圈 QR 內容：<code class="font-bold text-slate-700">${pt.id}|${pt.mrn}</code></div>
+                        </div>
+                        <div id="admin-qr-wrist-${pt.id}" class="p-1.5 bg-white border border-slate-200 rounded-lg shadow-xs"></div>
+                    </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="text-slate-500">床號</label>
@@ -2034,25 +2113,51 @@
                     </div>
                 </div>
             `).join('');
+
+            // 產生後台 6 床手圈 QR Code（包含床號、病歷號與姓名，變更病歷號時同步更新圖碼）
+            window.appState.patients.forEach(pt => {
+                const qrEl = document.getElementById(`admin-qr-wrist-${pt.id}`);
+                if (qrEl && window.QRCode) {
+                    qrEl.innerHTML = "";
+                    new QRCode(qrEl, {
+                        text: `${pt.id}|${pt.mrn}|${pt.name}`,
+                        width: 64,
+                        height: 64,
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                }
+            });
         }
 
         function savePatientsConfig() {
             window.appState.patients.forEach((pt, idx) => {
-                pt.bed = document.getElementById(`pt-bed-${idx}`).value.trim() || pt.bed;
-                pt.mrn = document.getElementById(`pt-mrn-${idx}`).value.trim() || pt.mrn;
-                pt.name = document.getElementById(`pt-name-${idx}`).value.trim() || pt.name;
-                pt.gender = document.getElementById(`pt-gender-${idx}`).value.trim() || pt.gender;
-                pt.age = document.getElementById(`pt-age-${idx}`).value.trim() || pt.age;
-                pt.admitDate = document.getElementById(`pt-admit-${idx}`).value.trim() || getTodayROCDate();
-                pt.doctor = document.getElementById(`pt-doctor-${idx}`).value.trim() || pt.doctor;
+                pt.bed = (document.getElementById(`pt-bed-${idx}`)?.value || pt.bed).trim();
+                pt.mrn = (document.getElementById(`pt-mrn-${idx}`)?.value || pt.mrn).trim();
+                pt.name = (document.getElementById(`pt-name-${idx}`)?.value || pt.name).trim();
+                pt.gender = (document.getElementById(`pt-gender-${idx}`)?.value || pt.gender).trim();
+                pt.age = (document.getElementById(`pt-age-${idx}`)?.value || pt.age).trim();
+                pt.admitDate = (document.getElementById(`pt-admit-${idx}`)?.value || getTodayROCDate()).trim();
+                pt.doctor = (document.getElementById(`pt-doctor-${idx}`)?.value || pt.doctor).trim();
             });
             saveLocalState();
+            renderAdminPatientsEditor();
             renderPatientWristbandGrid();
-            if (window.appState.currentPatient) renderNisPatientHeader();
-            showToast("✅ 6 床病人資料已更新儲存！", "🏥");
+            showToast("✅ 6 床病人資料與手圈 QR Code 已儲存更新！", "🏥");
         }
 
-        // 後台分頁 4：活動標題與輪盤設定
+        // 後台分頁 4：活動標題與輪盤設定（含比例權重）
+        function updateWheelWeightHint() {
+            const total = window.appState.wheelItems.reduce((sum, _, idx) => {
+                const el = document.getElementById(`wheel-weight-${idx}`);
+                return sum + (el ? (Number(el.value) || 0) : (Number(window.appState.wheelItems[idx].weight) || 0));
+            }, 0);
+            const hint = document.getElementById('wheel-weight-total-hint');
+            if (hint) {
+                hint.textContent = `目前比例總和：${total}%（系統依各項目設定比例加權抽籤）`;
+                hint.className = total === 100 ? "text-xs font-bold text-emerald-700" : "text-xs font-bold text-amber-600";
+            }
+        }
+
         function renderAdminWheelEditor() {
             document.getElementById('admin-main-title').value = window.appState.mainTitle;
             document.getElementById('admin-wheel-subtitle').value = window.appState.wheelSubtitle;
@@ -2063,12 +2168,17 @@
                         <label class="text-slate-500">扇形 ${idx + 1} 任務名稱</label>
                         <input type="text" id="wheel-label-${idx}" value="${item.label}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold">
                     </div>
-                    <div class="sm:col-span-8">
+                    <div class="sm:col-span-2">
+                        <label class="text-slate-500">抽中比例 (%)</label>
+                        <input type="number" min="0" max="100" id="wheel-weight-${idx}" value="${item.weight ?? 33}" oninput="updateWheelWeightHint()" class="w-full border border-sky-300 rounded-lg px-2.5 py-1.5 font-black text-sky-800 text-center">
+                    </div>
+                    <div class="sm:col-span-6">
                         <label class="text-slate-500">任務提示說明</label>
                         <input type="text" id="wheel-desc-${idx}" value="${item.desc}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5">
                     </div>
                 </div>
             `).join('');
+            updateWheelWeightHint();
         }
 
         function saveWheelAndTitleConfig() {
@@ -2079,12 +2189,15 @@
             window.appState.wheelItems.forEach((item, idx) => {
                 item.label = document.getElementById(`wheel-label-${idx}`).value.trim() || item.label;
                 item.desc = document.getElementById(`wheel-desc-${idx}`).value.trim() || item.desc;
+                const wVal = Number(document.getElementById(`wheel-weight-${idx}`).value);
+                item.weight = !isNaN(wVal) && wVal >= 0 ? wVal : 33;
             });
             document.getElementById('header-main-title').textContent = window.appState.mainTitle;
             document.getElementById('home-wheel-subtitle').textContent = window.appState.wheelSubtitle;
             saveLocalState();
             drawWheel();
-            showToast("✅ 活動標題與輪盤設定已更新！", "🎯");
+            updateWheelWeightHint();
+            showToast("✅ 活動標題與輪盤比例設定已更新！", "🎯");
         }
 
         // 後台分頁 5：Google Sheet 網址與後台管理密碼變更
@@ -2126,6 +2239,9 @@
             document.getElementById('home-wheel-subtitle').textContent = window.appState.wheelSubtitle;
             document.getElementById('nis-log-count').textContent = window.appState.syncLogs.length;
             drawWheel();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => drawWheel());
+            }
             renderHomeLoginRecords();
             renderPatientWristbandGrid();
         });

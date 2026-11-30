@@ -2,281 +2,275 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>智慧護理臨床教學與生命徵象模擬系統 (正式版)</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- QR Code 產生器 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <!-- 條碼與 QR Code 掃描器 -->
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-    <!-- Google Fonts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 45%, #f8fafc 100%);
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            color: #1e293b;
         }
-
-        /* 臨床玻璃擬態卡片 */
-        .clinical-card {
+        .glass-card {
             background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 12px 32px -4px rgba(14, 116, 144, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 12px 32px -6px rgba(14, 116, 144, 0.12);
         }
-
-        /* 轉盤容器陰影與光暈 */
         .wheel-outer-ring {
-            box-shadow: 0 20px 50px rgba(2, 119, 189, 0.16), 0 4px 16px rgba(0, 0, 0, 0.08);
+            position: relative;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 14px;
+            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.22), inset 0 2px 6px rgba(0, 0, 0, 0.06);
         }
-
-        /* 轉盤旋轉過渡動畫 */
-        #wheel-svg {
-            transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.18, 1);
-            transform-origin: 50% 50%;
+        @media (min-width: 640px) {
+            .wheel-outer-ring {
+                width: 390px;
+                height: 390px;
+                padding: 16px;
+            }
         }
-
-        /* 中央按鈕脈動光暈 */
-        .spin-center-btn {
-            background: linear-gradient(145deg, #0ea5e9 0%, #1d4ed8 100%);
-            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.4);
-            transition: all 0.2s ease;
+        .wheel-pointer {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.28));
         }
-        .spin-center-btn:hover:not(:disabled) {
-            transform: translate(-50%, -50%) scale(1.05);
-            box-shadow: 0 12px 26px rgba(29, 78, 216, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+        .wheel-center-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%);
+            border: 4px solid #ffffff;
+            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.4);
+            color: white;
+            z-index: 25;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .spin-center-btn:active:not(:disabled) {
-            transform: translate(-50%, -50%) scale(0.97);
+        .wheel-center-btn:hover {
+            transform: translate(-50%, -50%) scale(1.06);
+            box-shadow: 0 12px 26px rgba(29, 78, 216, 0.5);
         }
-
-        /* 自訂捲軸 */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+        .wheel-center-btn:active {
+            transform: translate(-50%, -50%) scale(0.96);
         }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+        .patient-card {
+            transition: all 0.22s ease;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
+        .patient-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -6px rgba(2, 132, 199, 0.2);
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-
-        /* 掃描框美化 */
         #reader video {
-            border-radius: 1rem;
+            width: 100% !important;
+            border-radius: 14px !important;
             object-fit: cover !important;
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900">
+<body class="flex flex-col justify-between min-h-screen">
 
-    <!-- 頂部臨床系統導覽列 -->
+    <!-- 頂部系統導覽列 -->
     <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-            <!-- 左側品牌標誌 -->
-            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('wheel')">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-md shadow-sky-500/20 shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                    </svg>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 text-white flex items-center justify-center font-black text-lg shadow-md">
+                    NIS
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">智慧護理臨床教學與生命徵象模擬系統</span>
-                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                            正式版
-                        </span>
+                        <h1 class="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight">智慧護理臨床教學與生命徵象模擬系統</h1>
+                        <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">正式版</span>
                     </div>
-                    <p class="text-xs text-slate-500 hidden md:block">Nursing Information System (NIS) & Clinical Simulation</p>
+                    <p class="text-xs text-slate-500 hidden sm:block">Smart Nursing Clinical Teaching & Vital Signs Simulation System</p>
                 </div>
             </div>
 
-            <!-- 右側功能狀態與按鈕 -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <!-- 雲端連線狀態指示 -->
-                <div id="sync-status-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+                <!-- 目前登入學生資訊膠囊 -->
+                <div id="nav-student-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs sm:text-sm font-bold text-sky-800">
+                    <span>🪪</span>
+                    <span id="nav-student-text">未登入</span>
+                </div>
+
+                <!-- 雲端連線指示燈 -->
+                <div id="cloud-status-pill" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>雲端試算表已連線</span>
+                    <span>雲端同步已連線</span>
                 </div>
 
-                <!-- 學生報到狀態（登入後顯示） -->
-                <div id="active-student-pill" class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs sm:text-sm font-bold">
-                    <span>👩‍⚕️ <span id="header-student-info"></span></span>
-                    <button onclick="logoutStudent()" class="text-blue-500 hover:text-rose-600 ml-1" title="登出學號">✕</button>
-                </div>
-
-                <!-- 回轉盤首頁按鈕 -->
-                <button id="btn-back-wheel" onclick="switchView('wheel')" class="hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                    🎡 返回轉盤
-                </button>
-
-                <!-- 老師後台設定按鈕 -->
-                <button onclick="openAdminAuthModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition active:scale-95">
+                <button onclick="openAdminAuth()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
                     <span>⚙️</span>
-                    <span class="hidden sm:inline">管理者後台</span>
+                    <span>老師後台設定</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- 全域提示訊息 Toast -->
-    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full"></div>
+    <div id="toast-box" class="fixed top-20 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-2xl shadow-xl text-sm font-bold text-white transition-all duration-300"></div>
 
     <!-- 主內容區 -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
-        <!-- ==================== 視圖 1：首頁轉盤與標準作業流程 ==================== -->
-        <section id="view-wheel" class="space-y-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                
-                <!-- 左側：視覺平均等分轉盤區 (佔 7 欄) -->
-                <div class="lg:col-span-7 flex flex-col items-center justify-center">
-                    <div class="relative w-[310px] h-[310px] sm:w-[410px] sm:h-[410px] rounded-full bg-white p-3.5 sm:p-5 wheel-outer-ring flex items-center justify-center select-none">
-                        
-                        <!-- 正上方紅色倒三角指針 -->
-                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-30 drop-shadow-md">
-                            <svg width="38" height="44" viewBox="0 0 38 44" fill="none">
-                                <path d="M19 42L3 9C1.8 6.5 3.6 3.5 6.4 3.5H31.6C34.4 3.5 36.2 6.5 35 9L19 42Z" fill="#ef4444" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
-                            </svg>
-                        </div>
-
-                        <!-- SVG 視覺平均分配轉盤 -->
-                        <svg id="wheel-svg" viewBox="0 0 400 400" class="w-full h-full rounded-full overflow-visible">
-                            <g id="wheel-segments-group"></g>
+        <!-- ================= VIEW 1: 首頁轉盤與標準作業流程 ================= -->
+        <section id="view-home" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- 左側：視覺平均等分輪盤 -->
+            <div class="lg:col-span-6 flex flex-col items-center justify-center">
+                <div class="wheel-outer-ring">
+                    <!-- 正上方紅色倒三角指針 -->
+                    <div class="wheel-pointer">
+                        <svg width="36" height="42" viewBox="0 0 36 42">
+                            <path d="M4 4 L32 4 Q35 4 33 8 L19 38 Q18 40 17 38 L3 8 Q1 4 4 4 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"/>
                         </svg>
-
-                        <!-- 中央旋轉輪盤按鈕 -->
-                        <button id="spin-btn" onclick="spinWheel()" class="spin-center-btn absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-white text-white flex flex-col items-center justify-center z-20 cursor-pointer">
-                            <span class="text-lg sm:text-xl font-black tracking-wider leading-tight">旋轉輪盤</span>
-                            <span class="text-xs sm:text-sm font-medium text-sky-100 mt-0.5">抽取任務</span>
-                        </button>
                     </div>
+                    <!-- SVG 轉盤本體 -->
+                    <div id="wheel-spinner" class="w-full h-full rounded-full overflow-hidden" style="transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.2, 1);">
+                        <svg id="wheel-svg" viewBox="0 0 400 400" class="w-full h-full"></svg>
+                    </div>
+                    <!-- 中央藍色漸層按鈕 -->
+                    <button id="btn-spin" onclick="spinWheel()" class="wheel-center-btn">
+                        <span class="text-base sm:text-lg font-black tracking-wide leading-tight">旋轉輪盤</span>
+                        <span class="text-[11px] sm:text-xs font-medium text-sky-100 mt-0.5">抽取任務</span>
+                    </button>
                 </div>
+                <p class="mt-4 text-xs sm:text-sm font-bold text-slate-500 flex items-center gap-1.5">
+                    <span>👆</span> 點擊輪盤中央「旋轉輪盤」開始抽取今日闖關任務
+                </p>
+            </div>
 
-                <!-- 右側：活動標題與標準作業流程卡片 (佔 5 欄) -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div class="clinical-card rounded-3xl p-6 sm:p-8">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold mb-3">
-                            <span>🏥 臨床技能闖關互動模組</span>
-                        </div>
-                        <h1 id="display-activity-title" class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug">
+            <!-- 右側：活動主標題與標準作業流程 -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold tracking-wider mb-2">
+                            CLINICAL NURSING SIMULATION
+                        </span>
+                        <h2 id="home-activity-title" class="text-2xl sm:text-4xl font-black text-slate-800 tracking-tight leading-snug">
                             護理臨床技術闖關系統
-                        </h1>
-                        <p id="display-activity-subtitle" class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
-                            請點擊左側轉盤抽取您的挑戰任務，完成身分驗證與臨床照護流程即可領取專屬紀念小禮！
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-2">
+                            請依照下列臨床標準作業流程（SOP）完成身分核對、病人辨識與生命徵象紀錄。
                         </p>
+                    </div>
 
-                        <!-- 標準作業流程 -->
-                        <div class="mt-6 pt-6 border-t border-slate-100">
-                            <h2 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-2">
-                                <span class="w-2 h-5 rounded-full bg-sky-600 inline-block"></span>
-                                標準作業流程 (SOP)
-                            </h2>
-                            <ol class="space-y-3.5 text-sm">
-                                <li class="flex items-start gap-3">
-                                    <span class="w-6 h-6 rounded-full bg-sky-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">1</span>
-                                    <div>
-                                        <p class="font-bold text-slate-800">轉盤抽取體驗任務</p>
-                                        <p class="text-slate-500 text-xs mt-0.5">點擊中央「旋轉輪盤」，隨機抽出本次挑戰項目。</p>
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-6 h-6 rounded-full bg-sky-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">2</span>
-                                    <div>
-                                        <p class="font-bold text-slate-800">掃描學生證條碼報到</p>
-                                        <p class="text-slate-500 text-xs mt-0.5">支援 iPad/手機相機掃描一維條碼、拍照辨識或手動輸入學號。</p>
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-6 h-6 rounded-full bg-sky-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">3</span>
-                                    <div>
-                                        <p class="font-bold text-slate-800">執行護理技術 / 互動任務</p>
-                                        <p class="text-slate-500 text-xs mt-0.5">抽中「護理技術」者將進入 NIS 系統掃描病人手圈登錄 TPR。</p>
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">4</span>
-                                    <div>
-                                        <p class="font-bold text-slate-800">關主核銷領取紀念品</p>
-                                        <p class="text-slate-500 text-xs mt-0.5">完成任務並經關主確認後，系統自動同步紀錄至雲端試算表。</p>
-                                    </div>
-                                </li>
-                            </ol>
+                    <!-- 4 步驟標準作業流程 -->
+                    <div class="space-y-3">
+                        <h3 class="text-sm font-extrabold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-sky-500"></span> 標準作業流程 (SOP)
+                        </h3>
+
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-sky-50/80 border border-sky-100">
+                            <div class="w-8 h-8 rounded-xl bg-sky-600 text-white font-black flex items-center justify-center shrink-0 text-sm">1</div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">轉盤抽取任務</h4>
+                                <p class="text-xs sm:text-sm text-slate-600">點擊左側輪盤中央抽取本次體驗或技術評估任務。</p>
+                            </div>
                         </div>
 
-                        <!-- 快速進入臨床系統按鈕（供已報到或直接練習使用） -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                            <button onclick="openStudentAuthModal('DIRECT_NIS')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-bold text-sm shadow-md shadow-sky-600/20 transition flex items-center justify-center gap-2">
-                                <span>🩺 直接進入臨床 NIS 護理資訊系統 (6床)</span>
-                            </button>
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-blue-50/80 border border-blue-100">
+                            <div class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center shrink-0 text-sm">2</div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">掃描學生證報到</h4>
+                                <p class="text-xs sm:text-sm text-slate-600">使用 iPad 相機掃描學生證條碼（或輸入學號）自動登入並同步雲端。</p>
+                            </div>
                         </div>
+
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-teal-50/80 border border-teal-100">
+                            <div class="w-8 h-8 rounded-xl bg-teal-600 text-white font-black flex items-center justify-center shrink-0 text-sm">3</div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">掃描病人手圈 & 登錄 TPR</h4>
+                                <p class="text-xs sm:text-sm text-slate-600">執行三讀五對，掃描床頭手圈 QR Code 帶入病歷，輸入體溫、脈搏、呼吸與血壓並生成趨勢圖。</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-100">
+                            <div class="w-8 h-8 rounded-xl bg-amber-500 text-white font-black flex items-center justify-center shrink-0 text-sm">4</div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">核銷領取紀念品</h4>
+                                <p class="text-xs sm:text-sm text-slate-600">完成量測存檔後進入禮品核對區，確認紀念品領取狀態（單次鎖定防重複）。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="openStudentLoginModal('護理技術-量血壓')" class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-sky-600/20 transition">
+                            🪪 直接掃描學生證進入系統 ➔
+                        </button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 視圖 2：臨床護理資訊系統 (NIS 6床病人白板與 TPR 登錄) ==================== -->
+        <!-- ================= VIEW 2: 6床病人電子白板與生命徵象 TPR 登錄 ================= -->
         <section id="view-nis" class="hidden space-y-6">
-            <!-- 頂部護理站資訊橫幅 -->
-            <div class="clinical-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 border-l-sky-600">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-xs font-extrabold">7A 綜合內外科病房</span>
-                        <span class="text-xs text-slate-500 font-medium">臨床生命徵象 (TPR) 行動護理車系統</span>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">病人電子白板與三讀五對核對</h2>
+            <!-- 頂部任務狀態列 -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-extrabold">抽中任務</span>
+                    <span id="nis-task-name" class="font-extrabold text-slate-800 text-base sm:text-lg">護理技術-量血壓</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openPatientScannerModal()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md shadow-sky-600/20 flex items-center gap-2 transition">
-                        <span>📷 掃描病人手圈 QR Code</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="openBarcodeScanner('patient')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold shadow flex items-center gap-1.5">
+                        <span>📷</span> 掃描病人手圈 QR Code
                     </button>
-                    <button onclick="switchView('wheel')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                    <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-bold">
                         返回首頁
                     </button>
                 </div>
             </div>
 
-            <!-- 6床病人卡片網格 -->
-            <div id="patient-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- 由 JS 動態渲染 6 床病人 -->
+            <!-- 6 床病人卡片網格 -->
+            <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+                    <span>🏥</span> 病房電子白板（共 6 床 — 請掃描手圈或點選床位卡片）
+                </h3>
+                <div id="patients-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </div>
 
-            <!-- 選中病人的 TPR 生命徵象登錄表單 -->
-            <div id="tpr-form-card" class="hidden clinical-card rounded-3xl p-6 sm:p-8 border-2 border-sky-300 shadow-xl">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
-                            ✅ 手圈身分核對相符
-                        </span>
-                        <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">
-                            正在登錄：<span id="selected-patient-banner" class="text-sky-700"></span>
-                        </h3>
+            <!-- 選定病人後的 TPR 輸入與趨勢圖表區 -->
+            <div id="tpr-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+                <!-- 左側：生命徵象輸入表單 -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-4">
+                    <div class="border-b border-slate-200 pb-3">
+                        <div class="flex items-center justify-between">
+                            <span id="sel-pt-bed" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 font-black text-xs">2071床</span>
+                            <span id="sel-pt-id" class="font-mono text-xs font-bold text-slate-500">PT:00002832</span>
+                        </div>
+                        <h4 id="sel-pt-title" class="text-xl font-black text-slate-800 mt-1">林淑芬 (女 / 62歲)</h4>
+                        <p id="sel-pt-diag" class="text-xs text-slate-600 mt-0.5">診斷：高血壓性心臟病</p>
                     </div>
-                    <button onclick="closeTprForm()" class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
-                        取消重選病人
-                    </button>
-                </div>
 
-                <form id="tpr-record-form" onsubmit="submitTprRecord(event)" class="mt-6 space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- 體溫 Temperature -->
-                        <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80">
-                            <label class="block text-sm font-extrabold text-slate-800 mb-2">
-                                🌡️ 體溫 Temperature (°C) <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="grid grid-cols-2 gap-2">
-                                <input type="number" step="0.1" min="34" max="43" id="input-temp" required placeholder="例: 36.8" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 font-bold text-slate-900">
-                                <select id="input-temp-site" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium text-slate-700">
+                    <form id="tpr-form" onsubmit="submitTPR(event)" class="space-y-3.5">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">體溫 Temp (°C)</label>
+                                <input type="number" step="0.1" id="input-temp" required placeholder="36.8" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">測量部位</label>
+                                <select id="input-temp-site" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm bg-white">
                                     <option value="耳溫">耳溫 (Tympanic)</option>
                                     <option value="額溫">額溫 (Temporal)</option>
                                     <option value="口溫">口溫 (Oral)</option>
@@ -285,14 +279,14 @@
                             </div>
                         </div>
 
-                        <!-- 脈搏 Pulse -->
-                        <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80">
-                            <label class="block text-sm font-extrabold text-slate-800 mb-2">
-                                💓 脈搏 Pulse (次/分) <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="grid grid-cols-2 gap-2">
-                                <input type="number" min="30" max="220" id="input-pulse" required placeholder="例: 78" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 font-bold text-slate-900">
-                                <select id="input-pulse-site" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium text-slate-700">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">脈搏 Pulse (次/分)</label>
+                                <input type="number" id="input-pulse" required placeholder="78" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">脈搏部位</label>
+                                <select id="input-pulse-site" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm bg-white">
                                     <option value="橈動脈">橈動脈 (Radial)</option>
                                     <option value="心尖脈">心尖脈 (Apical)</option>
                                     <option value="頸動脈">頸動脈 (Carotid)</option>
@@ -300,226 +294,270 @@
                             </div>
                         </div>
 
-                        <!-- 呼吸 Respiration -->
-                        <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80">
-                            <label class="block text-sm font-extrabold text-slate-800 mb-2">
-                                🫁 呼吸 Respiration (次/分) <span class="text-rose-500">*</span>
-                            </label>
-                            <input type="number" min="8" max="60" id="input-resp" required placeholder="例: 18" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 font-bold text-slate-900">
-                        </div>
-
-                        <!-- 血壓 Blood Pressure -->
-                        <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80">
-                            <label class="block text-sm font-extrabold text-slate-800 mb-2">
-                                🩺 血壓 Blood Pressure (mmHg) <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="flex items-center gap-2">
-                                <input type="number" min="50" max="260" id="input-sbp" required placeholder="收縮壓 120" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 font-bold text-slate-900">
-                                <span class="font-black text-slate-400 text-lg">/</span>
-                                <input type="number" min="30" max="160" id="input-dbp" required placeholder="舒張壓 80" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 font-bold text-slate-900">
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">呼吸 Resp</label>
+                                <input type="number" id="input-resp" required placeholder="18" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">收縮壓 SBP</label>
+                                <input type="number" id="input-sbp" required placeholder="122" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">舒張壓 DBP</label>
+                                <input type="number" id="input-dbp" required placeholder="78" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm focus:ring-2 focus:ring-sky-500 outline-none">
                             </div>
                         </div>
+
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-md transition">
+                            💾 儲存 TPR 紀錄並繪製臨床趨勢圖
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 右側：臨床 TPR Curve 趨勢圖與前往領獎 -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-extrabold text-slate-800 text-base">📈 臨床生命徵象趨勢圖 (TPR Curve)</h4>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">即時雲端存檔</span>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3 border border-slate-100 h-64">
+                            <canvas id="tpr-chart"></canvas>
+                        </div>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
-                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-base shadow-lg shadow-emerald-600/25 transition">
-                            💾 確認簽章並上傳 TPR 紀錄
+                    <div id="tpr-next-step-box" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <p class="font-extrabold text-amber-900 text-sm">🎉 已完成生命徵象登錄與雲端同步！</p>
+                            <p class="text-xs text-amber-700">請前往第 4 步「禮物核對區」領取您的闖關紀念品。</p>
+                        </div>
+                        <button onclick="goToGiftView()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow">
+                            🎁 前往領取禮物 ➔
                         </button>
                     </div>
-                </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 3: 紀念品核對與單次領取鎖定區 ================= -->
+        <section id="view-gift" class="hidden max-w-2xl mx-auto">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">STEP 4 • 紀念品核銷站</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-800">闖關完成！紀念品領取核對</h2>
+                    <p id="gift-student-info" class="text-sm font-bold text-sky-700">學號：-- ｜ 姓名：--</p>
+                </div>
+
+                <!-- 警示狀態欄 -->
+                <div id="gift-status-banner" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold text-center">
+                    ✅ 資格核對通過！請由工作人員確認品項後點擊領取（每項限領一次）。
+                </div>
+
+                <!-- 雙品項領取卡片 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-white border-2 border-slate-200 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-xs font-extrabold text-sky-600 uppercase">紀念品 A</span>
+                            <h3 id="display-gift-a-name" class="text-lg font-black text-slate-800 mt-1">護理師節限定小禮</h3>
+                            <p id="status-gift-a" class="text-xs font-bold text-slate-500 mt-2">狀態：尚未領取</p>
+                        </div>
+                        <button id="btn-claim-a" onclick="claimGift('A')" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow transition">
+                            🎁 確認領取品項 A
+                        </button>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border-2 border-slate-200 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-xs font-extrabold text-amber-600 uppercase">紀念品 B</span>
+                            <h3 id="display-gift-b-name" class="text-lg font-black text-slate-800 mt-1">手作祝福紀念品</h3>
+                            <p id="status-gift-b" class="text-xs font-bold text-slate-500 mt-2">狀態：尚未領取</p>
+                        </div>
+                        <button id="btn-claim-b" onclick="claimGift('B')" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow transition">
+                            🎁 確認領取品項 B
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 flex justify-between items-center">
+                    <button onclick="switchView('nis')" class="text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800">
+                        ← 返回生命徵象介面
+                    </button>
+                    <button onclick="resetForNextStudent()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs sm:text-sm shadow">
+                        🔄 登出並交給下一位同學
+                    </button>
+                </div>
             </div>
         </section>
 
     </main>
 
     <!-- 頁尾著作權宣告 -->
-    <footer class="bg-white/90 backdrop-blur-md border-t border-slate-200/80 py-5 px-4 text-center mt-auto shadow-[0_-2px_10px_rgba(0,0,0,0.02)]">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200/70">
-                © 2026–2027
-            </span>
-            <p class="text-xs sm:text-sm font-bold text-slate-700 tracking-wide">
-                陳睿婕 設計開發 <span class="mx-1.5 text-slate-300">|</span> 長庚科技大學嘉義分部護理系
-            </p>
-        </div>
+    <footer class="py-5 px-4 text-center border-t border-sky-100/80 bg-white/60 backdrop-blur-sm">
+        <p class="text-xs sm:text-sm font-bold text-slate-600">
+            © 2026–2027 陳睿婕 設計開發 | 長庚科技大學嘉義分部護理系
+        </p>
     </footer>
 
-    <!-- ==================== 彈窗 1：抽獎結果與學生證條碼掃描驗證 ==================== -->
-    <div id="modal-student-auth" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 my-8 relative">
-            <button onclick="closeStudentAuthModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
-
-            <!-- 抽中任務提示區塊 -->
-            <div id="drawn-task-banner" class="mb-5 p-4 rounded-2xl bg-gradient-to-r from-sky-50 to-blue-50 border border-sky-200 text-center">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">🎉 您抽中的挑戰任務</span>
-                <h3 id="drawn-task-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-1">護理技術-量血壓</h3>
+    <!-- ================= MODAL 1: 抽中任務 & 學生證掃描登入 ================= -->
+    <div id="modal-student-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5">
+            <div class="text-center space-y-1.5">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">🎯 任務抽取結果</span>
+                <h3 id="modal-task-result" class="text-xl sm:text-2xl font-black text-sky-700">護理技術-量血壓</h3>
+                <p class="text-xs text-slate-500">請掃描學生證條碼或輸入學號完成報到</p>
             </div>
 
-            <h4 class="text-lg font-extrabold text-slate-800 mb-1">步驟 2：掃描學生證條碼或輸入學號</h4>
-            <p class="text-xs text-slate-500 mb-4">支援 iPad / 手機相機即時掃描一維條碼（Code 128 / Code 39），若反光可使用下方拍照辨識或手動輸入。</p>
-
-            <!-- 相機掃描器容器 -->
-            <div class="bg-slate-900 rounded-2xl overflow-hidden mb-4 relative min-h-[200px] flex flex-col items-center justify-center">
-                <div id="student-qr-reader" class="w-full"></div>
-                <div id="camera-placeholder" class="p-6 text-center text-slate-300 space-y-3">
-                    <p class="text-sm font-medium">點擊下方按鈕開啟相機掃描學生證條碼</p>
-                    <div class="flex flex-wrap justify-center gap-2">
-                        <button type="button" onclick="startBarcodeScanner('student')" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm shadow transition">
-                            📷 開啟相機即時掃描
-                        </button>
-                        <label class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-                            📸 拍照 / 選圖辨識條碼
-                            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="scanBarcodeFromFile(event, 'student')">
-                        </label>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 手動輸入備援表單 -->
-            <form onsubmit="confirmStudentLogin(event)" class="space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">學號 / 證號 <span class="text-rose-500">*</span></label>
-                        <input type="text" id="input-student-id" required placeholder="掃描自動帶入或手動輸入" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 font-bold text-slate-900 uppercase">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">姓名 (選填)</label>
-                        <input type="text" id="input-student-name" placeholder="例: 王小明" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 font-medium text-slate-900">
-                    </div>
-                </div>
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-black text-base shadow-lg shadow-sky-600/20 transition">
-                    ✅ 確認身分並繼續
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== 彈窗 2：非技術類任務完成與禮物核銷視窗 ==================== -->
-    <div id="modal-gift-claim" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center relative">
-            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">
-                🎁
-            </div>
-            <h3 class="text-2xl font-black text-slate-900">任務報到成功！</h3>
-            <p class="text-sm text-slate-600 mt-1">
-                學號：<span id="claim-student-display" class="font-bold text-sky-700"></span><br>
-                任務：<span id="claim-task-display" class="font-bold text-slate-800"></span>
-            </p>
-
-            <div class="my-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-left space-y-3">
-                <p class="text-xs font-extrabold text-amber-800">📌 請關主確認任務完成後，點選領取紀念品：</p>
-                <div class="grid grid-cols-1 gap-2.5">
-                    <button onclick="claimGift('A')" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-amber-100 border-2 border-amber-400 text-amber-900 font-black text-sm flex items-center justify-between transition">
-                        <span>🎀 領取品項 A：<span id="btn-gift-a-label">護師節限定小禮</span></span>
-                        <span class="text-xs bg-amber-500 text-white px-2 py-0.5 rounded-md">核銷</span>
-                    </button>
-                    <button onclick="claimGift('B')" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-sky-100 border-2 border-sky-400 text-sky-900 font-black text-sm flex items-center justify-between transition">
-                        <span>✨ 領取品項 B：<span id="btn-gift-b-label">精美文創書籤</span></span>
-                        <span class="text-xs bg-sky-600 text-white px-2 py-0.5 rounded-md">核銷</span>
-                    </button>
-                </div>
-            </div>
-
-            <button onclick="closeGiftClaimModal()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">
-                稍後再領 / 返回首頁
+            <!-- 掃描學生證按鈕 -->
+            <button onclick="openBarcodeScanner('student')" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2">
+                <span>📷</span> 開啟相機掃描學生證條碼
             </button>
-        </div>
-    </div>
 
-    <!-- ==================== 彈窗 3：病人手圈 QR Code 掃描視窗 ==================== -->
-    <div id="modal-patient-scanner" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
-            <button onclick="closePatientScannerModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
-            <h3 class="text-xl font-black text-slate-900 mb-1">📷 掃描病人手圈 QR Code</h3>
-            <p class="text-xs text-slate-500 mb-4">請將鏡頭對準床頭或病人手圈上的 QR Code 進行三讀五對核對。</p>
-            
-            <div class="bg-slate-900 rounded-2xl overflow-hidden mb-4 min-h-[220px] flex items-center justify-center">
-                <div id="patient-qr-reader" class="w-full"></div>
+            <div class="relative flex py-1 items-center">
+                <div class="flex-grow border-t border-slate-200"></div>
+                <span class="flex-shrink mx-3 text-xs font-bold text-slate-400">或手動確認 / 輸入</span>
+                <div class="flex-grow border-t border-slate-200"></div>
             </div>
 
-            <div class="flex gap-2">
-                <label class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs text-center cursor-pointer">
-                    📸 拍照 / 選圖辨識 QR
-                    <input type="file" accept="image/*" capture="environment" class="hidden" onchange="scanBarcodeFromFile(event, 'patient')">
-                </label>
-                <button onclick="closePatientScannerModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">
-                    關閉
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== 彈窗 4：老師後台密碼驗證視窗 ==================== -->
-    <div id="modal-admin-auth" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl relative text-center">
-            <button onclick="closeAdminAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
-            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3 text-2xl">
-                🔐
-            </div>
-            <h3 class="text-xl font-black text-slate-900">管理者後台驗證</h3>
-            <p class="text-xs text-slate-500 mt-1 mb-5">請輸入設計者管理密碼以進入系統設定</p>
-            <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
-                <input type="password" id="admin-password-input" required placeholder="請輸入管理密碼" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 text-center font-bold tracking-widest">
-                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
-                    解鎖進入後台
-                </button>
+            <form onsubmit="confirmStudentLogin(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">學號 (Student ID) *</label>
+                    <input type="text" id="input-student-id" required placeholder="請掃描或輸入學號" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-sm uppercase focus:ring-2 focus:ring-sky-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">學生姓名 (若已建檔將自動帶入)</label>
+                    <input type="text" id="input-student-name" placeholder="選填或自動帶入" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeStudentLoginModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">取消</button>
+                    <button type="submit" class="flex-2 w-2/3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow">確認報到並開始 ➔</button>
+                </div>
             </form>
         </div>
     </div>
 
-    <!-- ==================== 彈窗 5：老師後台設定中心 ==================== -->
-    <div id="modal-admin-panel" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-2 sm:p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-5xl w-full p-5 sm:p-8 shadow-2xl my-auto max-h-[92vh] flex flex-col">
-            <!-- 後台標題列 -->
-            <div class="flex items-center justify-between pb-4 border-b border-slate-200 shrink-0">
+    <!-- ================= MODAL 2: iPad / 手機高解析度條碼與 QR Code 掃描器 ================= -->
+    <div id="modal-scanner" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-xl sm:text-2xl font-black text-slate-900">⚙️ 系統管理者設定後台</h3>
-                    <p class="text-xs text-slate-500">所有修改將儲存於本機並可同步套用</p>
+                    <h3 id="scanner-title" class="text-lg font-black text-slate-800">📷 掃描條碼 / QR Code</h3>
+                    <p id="scanner-subtitle" class="text-xs text-slate-500">請將學生證一維條碼橫向對準掃描框</p>
                 </div>
-                <button onclick="closeAdminPanel()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
-                    ✕ 關閉後台
-                </button>
+                <button onclick="stopBarcodeScanner()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
             </div>
 
-            <!-- 後台分頁按鈕 -->
+            <!-- 即時相機畫面 -->
+            <div id="reader" class="w-full overflow-hidden rounded-2xl bg-slate-950 min-h-[240px] flex items-center justify-center text-white text-xs">
+                正在啟動高解析度相機...
+            </div>
+
+            <!-- 備援拍照辨識與鏡頭控制 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>📸</span> 拍照 / 選圖辨識（反光備援）
+                    <input type="file" accept="image/*" capture="environment" onchange="scanFromImageFile(event)" class="hidden">
+                </label>
+                <button onclick="stopBarcodeScanner()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white font-bold text-xs sm:text-sm">
+                    關閉相機
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 3: 老師後台密碼驗證 ================= -->
+    <div id="modal-admin-auth" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-2xl bg-slate-800 text-white mx-auto flex items-center justify-center text-xl mb-2">🔐</div>
+                <h3 class="text-lg font-black text-slate-800">老師後台管理驗證</h3>
+                <p class="text-xs text-slate-500 mt-1">請輸入管理者密碼以進入系統設定</p>
+            </div>
+            <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
+                <input type="password" id="input-admin-password" required placeholder="請輸入管理者密碼" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-center text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeAdminAuth()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">取消</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-sm">解鎖進入</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 4: 老師後台完整設定面板（含學生證名單管理） ================= -->
+    <div id="modal-admin-panel" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-3 sm:p-6">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col p-5 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200 shrink-0">
+                <div>
+                    <h3 class="text-xl font-black text-slate-800">⚙️ 老師後台設定中心</h3>
+                    <p class="text-xs text-slate-500">所有設定自動儲存於本機，並即時同步活動介面</p>
+                </div>
+                <button onclick="closeAdminPanel()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">✕ 關閉</button>
+            </div>
+
+            <!-- 後台 5 大分頁按鈕 -->
             <div class="flex flex-wrap gap-2 py-4 border-b border-slate-100 shrink-0">
                 <button onclick="switchAdminTab(1)" id="admin-tab-btn-1" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white">1️⃣ 活動與轉盤機率</button>
-                <button onclick="switchAdminTab(2)" id="admin-tab-btn-2" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">2️⃣ 紀念品名稱</button>
-                <button onclick="switchAdminTab(3)" id="admin-tab-btn-3" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">3️⃣ 6位病人 & QR Code</button>
-                <button onclick="switchAdminTab(4)" id="admin-tab-btn-4" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">4️⃣ Google Sheet & 密碼</button>
+                <button onclick="switchAdminTab(2)" id="admin-tab-btn-2" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">2️⃣ 學生證名單管理</button>
+                <button onclick="switchAdminTab(3)" id="admin-tab-btn-3" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">3️⃣ 紀念品名稱</button>
+                <button onclick="switchAdminTab(4)" id="admin-tab-btn-4" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">4️⃣ 6位病人 & QR Code</button>
+                <button onclick="switchAdminTab(5)" id="admin-tab-btn-5" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">5️⃣ Google Sheet & 密碼</button>
             </div>
 
-            <!-- 後台分頁內容滾動區 -->
-            <div class="py-5 overflow-y-auto flex-grow space-y-6">
-                
-                <!-- Tab 1: 活動名稱與轉盤設定 -->
+            <!-- 分頁內容區 -->
+            <div class="flex-grow overflow-y-auto py-4 pr-1 space-y-5">
+
+                <!-- Tab 1: 活動名稱與轉盤機率 -->
                 <div id="admin-tab-1" class="space-y-5">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">活動主標題</label>
-                            <input type="text" id="cfg-activity-title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">活動副標題說明</label>
-                            <input type="text" id="cfg-activity-subtitle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
-                        </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">首頁活動主標題</label>
+                        <input type="text" id="cfg-activity-title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-extrabold text-sm">
                     </div>
-
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                    <div class="space-y-3">
                         <div class="flex items-center justify-between">
-                            <h4 class="font-extrabold text-sm text-slate-800">轉盤 3 區塊任務與中獎權重設定（首頁視覺自動平均等分）</h4>
-                            <span class="text-xs text-sky-700 font-bold">總和建議為 100%</span>
+                            <label class="text-xs font-bold text-slate-700">轉盤 3 個區塊名稱與實際中獎機率（總和建議為 100%，首頁轉盤保持視覺平均等分）</label>
                         </div>
-                        <div id="cfg-wheel-items" class="space-y-3"></div>
+                        <div id="cfg-wheel-items" class="space-y-2.5"></div>
                     </div>
-
                     <button onclick="saveGeneralSettings()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow">
                         💾 儲存活動與轉盤設定
                     </button>
                 </div>
 
-                <!-- Tab 2: 紀念品名稱 -->
-                <div id="admin-tab-2" class="hidden space-y-4">
+                <!-- Tab 2: 學生證名單管理 -->
+                <div id="admin-tab-2" class="hidden space-y-5">
+                    <div class="bg-sky-50/80 p-4 rounded-2xl border border-sky-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="font-extrabold text-sm text-slate-800">🪪 學生證學號與姓名對照表</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">掃描學生證條碼時，若名單內有建檔將自動帶入學生姓名；未建檔的學號仍可直接通行。</p>
+                            </div>
+                            <button onclick="addStudentRow()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm">
+                                ➕ 新增一筆學生
+                            </button>
+                        </div>
+
+                        <!-- 批次快速匯入 -->
+                        <div class="pt-2 border-t border-sky-200/70">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">📋 批次快速匯入（每行一筆，格式：<code class="bg-white px-1.5 py-0.5 rounded text-sky-700">學號,姓名</code>，可直接從 Excel 複製貼上）</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <textarea id="cfg-students-bulk" rows="2" placeholder="例：&#10;B11201001,王小明&#10;B11201002,陳怡君" class="flex-grow px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono bg-white"></textarea>
+                                <button type="button" onclick="bulkImportStudents()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shrink-0">
+                                    📥 匯入名單
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 學生名單列表 -->
+                    <div id="cfg-students-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+
+                    <button onclick="saveStudentsSettings()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">
+                        💾 儲存學生證名單設定
+                    </button>
+                </div>
+
+                <!-- Tab 3: 紀念品名稱 -->
+                <div id="admin-tab-3" class="hidden space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">紀念品 A 名稱</label>
@@ -535,8 +573,8 @@
                     </button>
                 </div>
 
-                <!-- Tab 3: 6位病人 & QR Code -->
-                <div id="admin-tab-3" class="hidden space-y-5">
+                <!-- Tab 4: 6位病人 & QR Code -->
+                <div id="admin-tab-4" class="hidden space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <p class="text-xs text-slate-600">可自訂 6 床病人的床號、病歷號與診斷，右側會即時產生對應手圈 QR Code 供截圖列印。</p>
                         <button onclick="savePatientsSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow">
@@ -546,8 +584,8 @@
                     <div id="cfg-patients-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
 
-                <!-- Tab 4: Google Sheet & 密碼 -->
-                <div id="admin-tab-4" class="hidden space-y-5">
+                <!-- Tab 5: Google Sheet & 密碼 -->
+                <div id="admin-tab-5" class="hidden space-y-5">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Google Apps Script 雲端試算表接收網址 (已內建預設值)</label>
                         <input type="url" id="cfg-sheet-url" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs text-slate-700">
@@ -566,23 +604,24 @@
     </div>
 
     <script>
-        // ==================== 1. 系統預設設定與狀態 ====================
         const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbzpDfOBOOCfOJr7j7QyFJBiTu0XYypwqnm18hj0kafhMhpq3onZJoO1TSDsdg_oQO0XrA/exec";
 
         const DEFAULT_CONFIG = {
             activityTitle: "護理臨床技術闖關系統",
-            activitySubtitle: "請點擊左側轉盤抽取您的挑戰任務，完成身分驗證與臨床照護流程即可領取專屬紀念小禮！",
             adminPassword: "nursing2026",
             googleSheetUrl: DEFAULT_SHEET_URL,
-            giftAName: "護師節限定小禮",
-            giftBName: "精美文創書籤",
-            // 轉盤 3 個區塊（視覺永遠 120 度平均分配，配色對應藍、橘、粉紅）
+            giftAName: "護理師節限定小禮",
+            giftBName: "手作祝福紀念品",
             wheelItems: [
-                { id: 1, label: "護理技術-量血壓", weight: 90, isClinical: true, color: "#0277bd" },
-                { id: 2, label: "擁抱家人15秒鐘+甜言蜜語5句", weight: 5, isClinical: false, color: "#f39c12" },
-                { id: 3, label: "現場拍照區5張照片", weight: 5, isClinical: false, color: "#ec407a" }
+                { label: "護理技術-量血壓", weight: 94, color: "#0277bd" },
+                { label: "擁抱家人15秒鐘+甜言蜜語5句", weight: 3, color: "#f39c12" },
+                { label: "現場拍照區5張照片", weight: 3, color: "#ec407a" }
             ],
-            // 6 床病人預設資料
+            students: [
+                { id: "B11201001", name: "王小明" },
+                { id: "B11201002", name: "陳怡君" },
+                { id: "B11201003", name: "林佳穎" }
+            ],
             patients: [
                 { id: "PT:00002832", bed: "2071床", name: "林淑芬", gender: "女", age: 62, diagnosis: "高血壓性心臟病 (Hypertension)", allergy: "無 (NKA)" },
                 { id: "PT:00002833", bed: "2072床", name: "陳建宏", gender: "男", age: 55, diagnosis: "第二型糖尿病合併足部蜂窩性組織炎", allergy: "Penicillin" },
@@ -593,49 +632,62 @@
             ]
         };
 
-        let appConfig = JSON.parse(localStorage.getItem("nursing_nis_config_v4")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        let appConfig = JSON.parse(localStorage.getItem("nursing_nis_config_v5")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
         if (!appConfig.googleSheetUrl) appConfig.googleSheetUrl = DEFAULT_SHEET_URL;
+        if (!appConfig.students) appConfig.students = JSON.parse(JSON.stringify(DEFAULT_CONFIG.students));
 
+        let currentStudent = null;
+        let currentTask = "護理技術-量血壓";
+        let selectedPatient = null;
         let currentRotation = 0;
         let isSpinning = false;
-        let currentDrawnTask = null;
-        let currentStudent = null;
-        let selectedPatient = null;
-        let html5QrScanner = null;
+        let tprChartInstance = null;
+        let html5QrCode = null;
+        let currentScanTarget = "student";
 
-        // ==================== 2. 初始化渲染 ====================
-        window.onload = function () {
-            renderHeaderAndTexts();
-            renderEqualWheel();
-            renderPatientCards();
-        };
+        // 紀錄各學號的禮物領取狀態
+        let giftClaimsDB = JSON.parse(localStorage.getItem("nursing_gift_claims_v5")) || {};
+        // 紀錄各病人的 TPR 歷史
+        let patientTprHistory = {};
 
         function saveConfigToStorage() {
-            localStorage.setItem("nursing_nis_config_v4", JSON.stringify(appConfig));
+            localStorage.setItem("nursing_nis_config_v5", JSON.stringify(appConfig));
         }
 
-        function renderHeaderAndTexts() {
-            document.getElementById("display-activity-title").textContent = appConfig.activityTitle;
-            document.getElementById("display-activity-subtitle").textContent = appConfig.activitySubtitle;
-            document.getElementById("btn-gift-a-label").textContent = appConfig.giftAName;
-            document.getElementById("btn-gift-b-label").textContent = appConfig.giftBName;
+        function showToast(msg, type = "info") {
+            const box = document.getElementById("toast-box");
+            box.textContent = msg;
+            box.className = "fixed top-20 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl shadow-xl text-sm font-bold text-white transition-all duration-300";
+            if (type === "success") box.classList.add("bg-emerald-600");
+            else if (type === "warning") box.classList.add("bg-amber-600");
+            else if (type === "error") box.classList.add("bg-rose-600");
+            else box.classList.add("bg-sky-700");
+            box.classList.remove("hidden");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3500);
         }
 
-        // ==================== 3. 視覺平均分配轉盤繪製 (120度等分 + 弧形切線文字) ====================
-        function renderEqualWheel() {
-            const group = document.getElementById("wheel-segments-group");
-            group.innerHTML = "";
+        // ================= 1. 初始化與轉盤渲染（視覺平均等分 + 弧形切線文字） =================
+        function initApp() {
+            document.getElementById("home-activity-title").textContent = appConfig.activityTitle;
+            renderWheel();
+            renderPatientsGrid();
+        }
+
+        function renderWheel() {
+            const svg = document.getElementById("wheel-svg");
+            svg.innerHTML = "";
             const items = appConfig.wheelItems;
             const count = items.length;
+            const cx = 200, cy = 200, r = 196;
             const sliceAngle = 360 / count;
-            const cx = 200, cy = 200, r = 192;
 
             items.forEach((item, index) => {
-                // 從正上方 (0度 = -90度 SVG座標) 順時針開始繪製
-                const startAngle = index * sliceAngle;
-                const endAngle = startAngle + sliceAngle;
-                const startRad = (startAngle - 90) * Math.PI / 180;
-                const endRad = (endAngle - 90) * Math.PI / 180;
+                // 從正上方 (-90度) 開始順時針繪製
+                const startDeg = -90 + index * sliceAngle;
+                const endDeg = startDeg + sliceAngle;
+                const startRad = (Math.PI / 180) * startDeg;
+                const endRad = (Math.PI / 180) * endDeg;
 
                 const x1 = cx + r * Math.cos(startRad);
                 const y1 = cy + r * Math.sin(startRad);
@@ -645,500 +697,493 @@
                 const largeArcFlag = sliceAngle > 180 ? 1 : 0;
                 const pathData = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`;
 
-                // 扇形路徑
                 const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
                 path.setAttribute("d", pathData);
-                path.setAttribute("fill", item.color || ["#0277bd", "#f39c12", "#ec407a"][index % 3]);
+                path.setAttribute("fill", item.color || "#0277bd");
                 path.setAttribute("stroke", "#ffffff");
                 path.setAttribute("stroke-width", "4");
-                group.appendChild(path);
+                svg.appendChild(path);
 
-                // 扇形中心角度（沿圓弧切線方向排列文字）
-                const midAngle = startAngle + sliceAngle / 2;
-                const midRad = (midAngle - 90) * Math.PI / 180;
+                // 扇形中心角度與切線文字（每行最多 10 字）
+                const midDeg = startDeg + sliceAngle / 2;
+                const midRad = (Math.PI / 180) * midDeg;
                 const textRadius = 122;
                 const tx = cx + textRadius * Math.cos(midRad);
                 const ty = cy + textRadius * Math.sin(midRad);
 
-                // 自動換行（每行最多 10 字，不顯示機率）
-                const lines = wrapTextLines(item.label, 10);
+                const textGroup = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                textGroup.setAttribute("x", tx);
+                textGroup.setAttribute("y", ty);
+                textGroup.setAttribute("fill", "#ffffff");
+                textGroup.setAttribute("font-size", "16");
+                textGroup.setAttribute("font-weight", "800");
+                textGroup.setAttribute("text-anchor", "middle");
+                textGroup.setAttribute("dominant-baseline", "middle");
+                textGroup.setAttribute("transform", `rotate(${midDeg + 90}, ${tx}, ${ty})`);
 
-                const textEl = document.createElementNS("http://www.w3.org/2000/svg", "text");
-                textEl.setAttribute("x", tx);
-                textEl.setAttribute("y", ty);
-                textEl.setAttribute("fill", "#ffffff");
-                textEl.setAttribute("font-size", lines.length > 1 ? "15.5" : "16.5");
-                textEl.setAttribute("font-weight", "800");
-                textEl.setAttribute("text-anchor", "middle");
-                textEl.setAttribute("dominant-baseline", "middle");
-                // 切線方向旋轉：讓文字平行於外圓弧
-                textEl.setAttribute("transform", `rotate(${midAngle}, ${tx}, ${ty})`);
-                textEl.style.textShadow = "0 1px 3px rgba(0,0,0,0.28)";
+                const cleanLabel = item.label.trim();
+                const lines = [];
+                for (let i = 0; i < cleanLabel.length; i += 10) {
+                    lines.push(cleanLabel.slice(i, i + 10));
+                }
 
-                lines.forEach((line, lineIdx) => {
+                lines.forEach((line, lIdx) => {
                     const tspan = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
                     tspan.setAttribute("x", tx);
-                    const dy = lineIdx === 0 ? (lines.length > 1 ? "-0.55em" : "0") : "1.25em";
+                    const dy = lIdx === 0 ? -(lines.length - 1) * 10 : 21;
                     tspan.setAttribute("dy", dy);
                     tspan.textContent = line;
-                    textEl.appendChild(tspan);
+                    textGroup.appendChild(tspan);
                 });
 
-                group.appendChild(textEl);
+                svg.appendChild(textGroup);
             });
         }
 
-        function wrapTextLines(text, maxChars) {
-            if (!text) return [""];
-            if (text.length <= maxChars) return [text];
-            const lines = [];
-            for (let i = 0; i < text.length; i += maxChars) {
-                lines.push(text.slice(i, i + maxChars));
-            }
-            return lines.slice(0, 2);
-        }
-
-        // ==================== 4. 轉盤抽獎邏輯 (依權重抽出，精準停在對應 120 度扇形) ====================
         function spinWheel() {
             if (isSpinning) return;
             isSpinning = true;
-            const spinBtn = document.getElementById("spin-btn");
-            spinBtn.disabled = true;
 
-            // 1. 依後台設定權重決定中獎項目
             const items = appConfig.wheelItems;
-            const totalWeight = items.reduce((sum, item) => sum + (Number(item.weight) || 0), 0);
-            let randomVal = Math.random() * (totalWeight || 100);
+            const totalWeight = items.reduce((sum, it) => sum + Number(it.weight || 0), 0);
+            let rand = Math.random() * totalWeight;
             let chosenIndex = 0;
             for (let i = 0; i < items.length; i++) {
-                randomVal -= (Number(items[i].weight) || 0);
-                if (randomVal <= 0) {
+                rand -= Number(items[i].weight || 0);
+                if (rand <= 0) {
                     chosenIndex = i;
                     break;
                 }
             }
 
-            currentDrawnTask = items[chosenIndex];
-
-            // 2. 計算視覺平均扇形角度，讓指針精準指向該區塊中央附近
             const sliceAngle = 360 / items.length;
-            const targetCenterAngle = chosenIndex * sliceAngle + sliceAngle / 2;
-            const jitter = (Math.random() - 0.5) * (sliceAngle * 0.45);
-            const stopAngle = (360 - targetCenterAngle + jitter + 360) % 360;
-
-            const extraSpins = 360 * 6; // 旋轉 6 圈
-            const baseMod = currentRotation % 360;
-            const delta = (stopAngle - baseMod + 360) % 360;
+            const targetSliceCenter = chosenIndex * sliceAngle + sliceAngle / 2;
+            const stopAngle = (360 - targetSliceCenter) % 360;
+            const extraSpins = 360 * 6;
+            const currentMod = currentRotation % 360;
+            const delta = (stopAngle - currentMod + 360) % 360;
             currentRotation += extraSpins + delta;
 
-            const wheelSvg = document.getElementById("wheel-svg");
-            wheelSvg.style.transform = `rotate(${currentRotation}deg)`;
+            const spinner = document.getElementById("wheel-spinner");
+            spinner.style.transform = `rotate(${currentRotation}deg)`;
 
             setTimeout(() => {
                 isSpinning = false;
-                spinBtn.disabled = false;
-                openStudentAuthModal("WHEEL_TASK");
+                const chosenTask = items[chosenIndex].label;
+                openStudentLoginModal(chosenTask);
             }, 4300);
         }
 
-        // ==================== 5. 學生證條碼掃描與報到驗證 ====================
-        function openStudentAuthModal(mode) {
-            const modal = document.getElementById("modal-student-auth");
-            const banner = document.getElementById("drawn-task-banner");
-            const titleEl = document.getElementById("drawn-task-title");
-
-            if (mode === "WHEEL_TASK" && currentDrawnTask) {
-                banner.classList.remove("hidden");
-                titleEl.textContent = currentDrawnTask.label;
-            } else {
-                currentDrawnTask = { label: "臨床護理資訊系統 (NIS) 實作練習", isClinical: true };
-                banner.classList.remove("hidden");
-                titleEl.textContent = currentDrawnTask.label;
-            }
-
+        // ================= 2. 學生報到與條碼掃描 =================
+        function openStudentLoginModal(taskName) {
+            currentTask = taskName;
+            document.getElementById("modal-task-result").textContent = taskName;
             document.getElementById("input-student-id").value = "";
             document.getElementById("input-student-name").value = "";
+            const modal = document.getElementById("modal-student-login");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
         }
 
-        function closeStudentAuthModal() {
-            stopBarcodeScanner();
-            const modal = document.getElementById("modal-student-auth");
+        function closeStudentLoginModal() {
+            const modal = document.getElementById("modal-student-login");
             modal.classList.add("hidden");
             modal.classList.remove("flex");
         }
 
-        // 清洗條碼特殊字元（去除 Code 39 前後星號與隱藏空白）
         function cleanBarcodeText(raw) {
-            if (!raw) return "";
-            return raw.replace(/^\*+|\*+$/g, "").replace(/[\r\n\t\s]+/g, "").trim().toUpperCase();
+            return String(raw || "").trim().replace(/^\*+|\*+$/g, "").replace(/\s+/g, "").toUpperCase();
         }
 
-        async function startBarcodeScanner(targetType) {
-            await stopBarcodeScanner();
-            const elementId = targetType === "student" ? "student-qr-reader" : "patient-qr-reader";
-            if (targetType === "student") {
-                document.getElementById("camera-placeholder").classList.add("hidden");
+        function confirmStudentLogin(e) {
+            e.preventDefault();
+            const rawId = document.getElementById("input-student-id").value;
+            const cleanedId = cleanBarcodeText(rawId);
+            if (!cleanedId) return;
+
+            let nameInput = document.getElementById("input-student-name").value.trim();
+            if (!nameInput) {
+                const matched = (appConfig.students || []).find(s => s.id.toUpperCase() === cleanedId);
+                if (matched && matched.name) nameInput = matched.name;
             }
 
-            try {
-                // 關閉 iOS Safari 實驗性解碼器以避免一維條碼卡住
-                html5QrScanner = new Html5Qrcode(elementId, {
-                    experimentalFeatures: { useBarCodeDetectorIfSupported: false },
-                    verbose: false
-                });
+            currentStudent = {
+                id: cleanedId,
+                name: nameInput || "臨床體驗生"
+            };
 
+            const badge = document.getElementById("nav-student-badge");
+            badge.classList.remove("hidden");
+            badge.classList.add("flex");
+            document.getElementById("nav-student-text").textContent = `${currentStudent.id} ${currentStudent.name}`;
+            document.getElementById("nis-task-name").textContent = currentTask;
+
+            closeStudentLoginModal();
+            switchView("nis");
+            showToast(`👋 歡迎 ${currentStudent.name} (${currentStudent.id}) 登入系統！`, "success");
+
+            // 同步報到紀錄至 Google Sheet
+            sendToGoogleSheet({
+                action: "學生報到登入",
+                studentId: currentStudent.id,
+                studentName: currentStudent.name,
+                summaryStatus: `抽中任務：${currentTask}`
+            });
+        }
+
+        function openBarcodeScanner(targetType) {
+            currentScanTarget = targetType;
+            const modal = document.getElementById("modal-scanner");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+
+            document.getElementById("scanner-title").textContent = targetType === "student" ? "📷 掃描學生證條碼" : "📷 掃描病人手圈 QR Code";
+            document.getElementById("scanner-subtitle").textContent = targetType === "student" ? "請將學生證一維條碼橫向對準掃描框" : "請將床頭手圈 QR Code 對準鏡頭中央";
+
+            setTimeout(() => {
+                if (html5QrCode) {
+                    html5QrCode.stop().catch(() => {});
+                }
+                html5QrCode = new Html5Qrcode("reader", {
+                    experimentalFeatures: { useBarCodeDetectorIfSupported: false }
+                });
                 const config = {
                     fps: 15,
-                    qrbox: function (viewfinderWidth, viewfinderHeight) {
-                        if (targetType === "student") {
-                            // 學生證一維條碼需要寬幅掃描框
-                            return {
-                                width: Math.floor(viewfinderWidth * 0.9),
-                                height: Math.floor(Math.min(viewfinderHeight * 0.55, 160))
-                            };
-                        } else {
-                            const size = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.72);
-                            return { width: size, height: size };
-                        }
-                    },
+                    qrbox: targetType === "student" ? { width: 300, height: 120 } : { width: 220, height: 220 },
                     videoConstraints: {
                         facingMode: "environment",
                         width: { ideal: 1920 },
                         height: { ideal: 1080 }
                     }
                 };
-
-                await html5QrScanner.start(
+                html5QrCode.start(
                     { facingMode: "environment" },
                     config,
-                    (decodedText) => {
-                        handleDecodedResult(decodedText, targetType);
-                    },
+                    (decodedText) => handleScannedCode(decodedText, targetType),
                     () => {}
-                );
-            } catch (err) {
-                showToast("⚠️ 無法直接啟動相機，請改用「拍照/選圖辨識」或手動輸入學號。", "warning");
-                if (targetType === "student") {
-                    document.getElementById("camera-placeholder").classList.remove("hidden");
-                }
-            }
+                ).catch(() => {
+                    document.getElementById("reader").innerHTML = `<div class="p-4 text-center text-amber-300">⚠️ 無法開啟即時鏡頭，請點擊下方「📸 拍照 / 選圖辨識」按鈕！</div>`;
+                });
+            }, 200);
         }
 
-        async function scanBarcodeFromFile(event, targetType) {
-            const file = event.target.files[0];
+        function stopBarcodeScanner() {
+            if (html5QrCode) {
+                html5QrCode.stop().then(() => html5QrCode.clear()).catch(() => {});
+            }
+            const modal = document.getElementById("modal-scanner");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function scanFromImageFile(e) {
+            const file = e.target.files[0];
             if (!file) return;
-            await stopBarcodeScanner();
-            const elementId = targetType === "student" ? "student-qr-reader" : "patient-qr-reader";
-            const fileScanner = new Html5Qrcode(elementId, {
+            const fileScanner = new Html5Qrcode("reader", {
                 experimentalFeatures: { useBarCodeDetectorIfSupported: false }
             });
-            try {
-                showToast("🔍 正在辨識照片中的條碼...", "info");
-                const decodedText = await fileScanner.scanFile(file, true);
-                handleDecodedResult(decodedText, targetType);
-            } catch (err) {
-                showToast("❌ 照片未能辨識出條碼，請靠近對焦再試一次或手動輸入。", "error");
-            } finally {
-                event.target.value = "";
-            }
+            fileScanner.scanFile(file, true)
+                .then(decodedText => {
+                    handleScannedCode(decodedText, currentScanTarget);
+                })
+                .catch(() => {
+                    showToast("❌ 照片未偵測到清晰條碼，請靠近重新拍攝！", "error");
+                });
         }
 
-        function handleDecodedResult(rawText, targetType) {
+        function handleScannedCode(rawText, targetType) {
             const cleaned = cleanBarcodeText(rawText);
             if (!cleaned) return;
 
             if (targetType === "student") {
                 stopBarcodeScanner();
                 document.getElementById("input-student-id").value = cleaned;
-                showToast(`✅ 成功讀取學號：${cleaned}`, "success");
+                const matchedStudent = (appConfig.students || []).find(s => s.id.toUpperCase() === cleaned.toUpperCase());
+                if (matchedStudent && matchedStudent.name) {
+                    document.getElementById("input-student-name").value = matchedStudent.name;
+                    showToast(`✅ 成功讀取學號：${cleaned}（${matchedStudent.name}）`, "success");
+                } else {
+                    showToast(`✅ 成功讀取學號：${cleaned}`, "success");
+                }
             } else if (targetType === "patient") {
-                stopBarcodeScanner();
-                closePatientScannerModal();
-                matchAndSelectPatient(cleaned);
+                const pt = appConfig.patients.find(p => p.id.toUpperCase() === cleaned.toUpperCase() || cleaned.includes(p.id.toUpperCase()));
+                if (pt) {
+                    stopBarcodeScanner();
+                    selectPatient(pt.id);
+                    showToast(`✅ 已核對病人手圈：${pt.bed} ${pt.name}`, "success");
+                } else {
+                    showToast(`⚠️ 無法辨識的病人條碼：${cleaned}`, "warning");
+                }
             }
         }
 
-        async function stopBarcodeScanner() {
-            if (html5QrScanner) {
-                try {
-                    if (html5QrScanner.isScanning) {
-                        await html5QrScanner.stop();
-                    }
-                    html5QrScanner.clear();
-                } catch (e) {}
-                html5QrScanner = null;
-            }
-            const placeholder = document.getElementById("camera-placeholder");
-            if (placeholder) placeholder.classList.remove("hidden");
-        }
-
-        function confirmStudentLogin(event) {
-            event.preventDefault();
-            const studentId = cleanBarcodeText(document.getElementById("input-student-id").value);
-            const studentName = document.getElementById("input-student-name").value.trim();
-
-            if (!studentId) {
-                showToast("請輸入或掃描學號！", "error");
-                return;
-            }
-
-            currentStudent = { id: studentId, name: studentName || "護理系學生" };
-            updateStudentHeaderBadge();
-            closeStudentAuthModal();
-
-            // 同步報到紀錄至 Google Sheet
-            sendDataToGoogleSheet({
-                action: "學生報到與任務抽取",
-                studentId: currentStudent.id,
-                studentName: currentStudent.name,
-                summaryStatus: `抽中任務：${currentDrawnTask ? currentDrawnTask.label : "NIS練習"}`
-            });
-
-            if (currentDrawnTask && currentDrawnTask.isClinical) {
-                showToast(`👩‍⚕️ 歡迎 ${currentStudent.id}！請掃描病人手圈執行 TPR 護理紀錄`, "success");
-                switchView("nis");
-            } else {
-                openGiftClaimModal();
-            }
-        }
-
-        function updateStudentHeaderBadge() {
-            const pill = document.getElementById("active-student-pill");
-            const info = document.getElementById("header-student-info");
-            if (currentStudent) {
-                info.textContent = `${currentStudent.id} ${currentStudent.name !== "護理系學生" ? currentStudent.name : ""}`;
-                pill.classList.remove("hidden");
-                pill.classList.add("flex");
-            } else {
-                pill.classList.add("hidden");
-                pill.classList.remove("flex");
-            }
-        }
-
-        function logoutStudent() {
-            currentStudent = null;
-            updateStudentHeaderBadge();
-            switchView("wheel");
-            showToast("已登出目前學號", "info");
-        }
-
-        // ==================== 6. 非技術類任務禮物核銷 ====================
-        function openGiftClaimModal() {
-            document.getElementById("claim-student-display").textContent = `${currentStudent.id} (${currentStudent.name})`;
-            document.getElementById("claim-task-display").textContent = currentDrawnTask.label;
-            const modal = document.getElementById("modal-gift-claim");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closeGiftClaimModal() {
-            const modal = document.getElementById("modal-gift-claim");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function claimGift(type) {
-            const giftName = type === "A" ? appConfig.giftAName : appConfig.giftBName;
-            const nowStr = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
-
-            sendDataToGoogleSheet({
-                action: "任務完成與禮物領取",
-                studentId: currentStudent.id,
-                studentName: currentStudent.name,
-                giftStatus: `已領取 ${giftName}`,
-                giftAName: appConfig.giftAName,
-                giftAClaimed: type === "A" ? "已領取" : "",
-                giftATime: type === "A" ? nowStr : "",
-                giftBName: appConfig.giftBName,
-                giftBClaimed: type === "B" ? "已領取" : "",
-                giftBTime: type === "B" ? nowStr : ""
-            });
-
-            showToast(`🎁 已核銷【${giftName}】並同步至雲端試算表！`, "success");
-            closeGiftClaimModal();
-        }
-
-        // ==================== 7. 臨床 NIS 6床病人白板與 TPR 登錄 ====================
-        function switchView(viewName) {
-            const wheelSec = document.getElementById("view-wheel");
-            const nisSec = document.getElementById("view-nis");
-            const backBtn = document.getElementById("btn-back-wheel");
-
-            if (viewName === "nis") {
-                wheelSec.classList.add("hidden");
-                nisSec.classList.remove("hidden");
-                backBtn.classList.remove("hidden");
-                renderPatientCards();
-            } else {
-                nisSec.classList.add("hidden");
-                wheelSec.classList.remove("hidden");
-                backBtn.classList.add("hidden");
-            }
-        }
-
-        function renderPatientCards() {
-            const grid = document.getElementById("patient-cards-grid");
+        // ================= 3. 6床病人電子白板與 TPR 趨勢圖 =================
+        function renderPatientsGrid() {
+            const grid = document.getElementById("patients-grid");
             grid.innerHTML = "";
-
-            appConfig.patients.forEach((pt) => {
+            appConfig.patients.forEach(pt => {
                 const isSelected = selectedPatient && selectedPatient.id === pt.id;
                 const card = document.createElement("div");
-                card.className = `clinical-card rounded-2xl p-5 transition-all cursor-pointer border-2 ${
-                    isSelected ? "border-sky-600 ring-4 ring-sky-500/15 bg-sky-50/40" : "border-transparent hover:border-sky-300"
-                }`;
-                card.onclick = () => matchAndSelectPatient(pt.id);
-
+                card.className = `patient-card glass-card rounded-2xl p-4 cursor-pointer border-2 ${isSelected ? "border-sky-600 bg-sky-50/90" : "border-transparent"}`;
+                card.onclick = () => selectPatient(pt.id);
                 card.innerHTML = `
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="px-3 py-1 rounded-lg bg-sky-700 text-white font-black text-sm tracking-wide">${pt.bed}</span>
-                        <span class="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">${pt.id}</span>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-black text-xs">${pt.bed}</span>
+                        <span class="font-mono text-xs font-bold text-slate-500">${pt.id}</span>
                     </div>
-                    <div class="flex items-baseline gap-2 mb-2">
-                        <h3 class="text-xl font-black text-slate-900">${pt.name}</h3>
-                        <span class="text-xs font-bold text-slate-500">${pt.gender} · ${pt.age}歲</span>
-                    </div>
-                    <p class="text-xs text-slate-700 font-semibold bg-slate-100/80 p-2.5 rounded-xl mb-2.5">
-                        📋 診斷：${pt.diagnosis}
-                    </p>
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-bold ${pt.allergy.includes("無") ? "text-emerald-700" : "text-rose-600"}">
-                            ⚠️ 過敏史：${pt.allergy}
-                        </span>
-                        <span class="text-sky-600 font-extrabold">點選量測 →</span>
-                    </div>
+                    <h4 class="text-lg font-black text-slate-800">${pt.name} <span class="text-xs font-bold text-slate-500">(${pt.gender} / ${pt.age}歲)</span></h4>
+                    <p class="text-xs text-slate-600 mt-1 line-clamp-1">診斷：${pt.diagnosis}</p>
+                    <p class="text-xs font-bold text-rose-600 mt-1">過敏史：${pt.allergy}</p>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        function openPatientScannerModal() {
-            const modal = document.getElementById("modal-patient-scanner");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            startBarcodeScanner("patient");
-        }
-
-        function closePatientScannerModal() {
-            stopBarcodeScanner();
-            const modal = document.getElementById("modal-patient-scanner");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function matchAndSelectPatient(code) {
-            const found = appConfig.patients.find(p => p.id.toUpperCase() === code.toUpperCase() || p.bed === code);
-            if (!found) {
-                showToast(`❌ 查無此病人代碼 (${code})，請確認手圈 QR Code`, "error");
-                return;
-            }
-            selectedPatient = found;
-            renderPatientCards();
-
-            const formCard = document.getElementById("tpr-form-card");
-            document.getElementById("selected-patient-banner").textContent = `${found.bed} ${found.name} (${found.id})`;
-            formCard.classList.remove("hidden");
-            formCard.scrollIntoView({ behavior: "smooth", block: "center" });
-            showToast(`✅ 已核對病人：${found.bed} ${found.name}`, "success");
-        }
-
-        function closeTprForm() {
-            selectedPatient = null;
-            document.getElementById("tpr-form-card").classList.add("hidden");
-            renderPatientCards();
-        }
-
-        function submitTprRecord(event) {
-            event.preventDefault();
+        function selectPatient(patientId) {
+            selectedPatient = appConfig.patients.find(p => p.id === patientId);
             if (!selectedPatient) return;
 
-            const temp = document.getElementById("input-temp").value;
+            renderPatientsGrid();
+            const workspace = document.getElementById("tpr-workspace");
+            workspace.classList.remove("hidden");
+
+            document.getElementById("sel-pt-bed").textContent = selectedPatient.bed;
+            document.getElementById("sel-pt-id").textContent = selectedPatient.id;
+            document.getElementById("sel-pt-title").textContent = `${selectedPatient.name} (${selectedPatient.gender} / ${selectedPatient.age}歲)`;
+            document.getElementById("sel-pt-diag").textContent = `診斷：${selectedPatient.diagnosis} ｜ 過敏史：${selectedPatient.allergy}`;
+
+            if (!patientTprHistory[selectedPatient.id]) {
+                patientTprHistory[selectedPatient.id] = [
+                    { time: "08:00", temp: 36.6, pulse: 74, resp: 16, sbp: 124, dbp: 78 },
+                    { time: "12:00", temp: 36.9, pulse: 80, resp: 18, sbp: 128, dbp: 82 }
+                ];
+            }
+            renderTprChart(selectedPatient.id);
+            workspace.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function submitTPR(e) {
+            e.preventDefault();
+            if (!selectedPatient) return;
+
+            const temp = parseFloat(document.getElementById("input-temp").value);
             const tempSite = document.getElementById("input-temp-site").value;
-            const pulse = document.getElementById("input-pulse").value;
+            const pulse = parseInt(document.getElementById("input-pulse").value, 10);
             const pulseSite = document.getElementById("input-pulse-site").value;
-            const resp = document.getElementById("input-resp").value;
-            const sbp = document.getElementById("input-sbp").value;
-            const dbp = document.getElementById("input-dbp").value;
+            const resp = parseInt(document.getElementById("input-resp").value, 10);
+            const sbp = parseInt(document.getElementById("input-sbp").value, 10);
+            const dbp = parseInt(document.getElementById("input-dbp").value, 10);
 
-            const studentId = currentStudent ? currentStudent.id : "未登錄學號";
-            const studentName = currentStudent ? currentStudent.name : "臨床練習";
+            const nowStr = new Date().toTimeString().slice(0, 5);
+            patientTprHistory[selectedPatient.id].push({ time: nowStr, temp, pulse, resp, sbp, dbp });
+            renderTprChart(selectedPatient.id);
 
-            sendDataToGoogleSheet({
-                action: "臨床TPR生命徵象登錄",
-                studentId: studentId,
-                studentName: studentName,
-                giftStatus: "完成臨床TPR測量",
+            document.getElementById("tpr-next-step-box").classList.remove("hidden");
+            showToast("✅ 生命徵象已儲存並同步至雲端試算表！", "success");
+
+            sendToGoogleSheet({
+                action: "登錄生命徵象(TPR)",
+                studentId: currentStudent ? currentStudent.id : "未登入",
+                studentName: currentStudent ? currentStudent.name : "",
                 patientBed: selectedPatient.bed,
                 patientName: selectedPatient.name,
-                temp: temp,
+                temp: `${temp}°C`,
                 tempSite: tempSite,
-                pulse: pulse,
+                pulse: `${pulse}`,
                 pulseSite: pulseSite,
-                resp: resp,
+                resp: `${resp}`,
                 bp: `${sbp}/${dbp}`
             });
+        }
 
-            showToast(`🎉 ${selectedPatient.bed} ${selectedPatient.name} 的 TPR 紀錄已簽章上傳！`, "success");
-            document.getElementById("tpr-record-form").reset();
-            closeTprForm();
+        function renderTprChart(patientId) {
+            const ctx = document.getElementById("tpr-chart").getContext("2d");
+            const records = patientTprHistory[patientId] || [];
 
-            // 若有登入學號，引導領取禮物
-            if (currentStudent) {
-                setTimeout(() => {
-                    openGiftClaimModal();
-                }, 800);
+            if (tprChartInstance) tprChartInstance.destroy();
+            tprChartInstance = new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels: records.map(r => r.time),
+                    datasets: [
+                        {
+                            label: "體溫 (°C)",
+                            data: records.map(r => r.temp),
+                            borderColor: "#ef4444",
+                            backgroundColor: "#ef4444",
+                            yAxisID: "yTemp",
+                            tension: 0.3
+                        },
+                        {
+                            label: "脈搏 (次/分)",
+                            data: records.map(r => r.pulse),
+                            borderColor: "#0284c7",
+                            backgroundColor: "#0284c7",
+                            yAxisID: "yPulse",
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        yTemp: { type: "linear", position: "left", min: 35, max: 41, title: { display: true, text: "體溫 °C" } },
+                        yPulse: { type: "linear", position: "right", min: 40, max: 140, grid: { drawOnChartArea: false }, title: { display: true, text: "脈搏 bpm" } }
+                    }
+                }
+            });
+        }
+
+        // ================= 4. 禮物核對與單次領取鎖定 =================
+        function goToGiftView() {
+            switchView("gift");
+            const stuId = currentStudent ? currentStudent.id : "GUEST";
+            const stuName = currentStudent ? currentStudent.name : "體驗生";
+            document.getElementById("gift-student-info").textContent = `學號：${stuId} ｜ 姓名：${stuName}`;
+            document.getElementById("display-gift-a-name").textContent = appConfig.giftAName;
+            document.getElementById("display-gift-b-name").textContent = appConfig.giftBName;
+            updateGiftClaimUI();
+        }
+
+        function updateGiftClaimUI() {
+            const stuId = currentStudent ? currentStudent.id : "GUEST";
+            const record = giftClaimsDB[stuId] || { A: null, B: null };
+
+            const btnA = document.getElementById("btn-claim-a");
+            const statusA = document.getElementById("status-gift-a");
+            if (record.A) {
+                statusA.textContent = `狀態：已領取 (${record.A})`;
+                statusA.className = "text-xs font-extrabold text-emerald-600 mt-2";
+                btnA.disabled = true;
+                btnA.textContent = "✔ 已完成領取（鎖定）";
+                btnA.className = "w-full py-3 rounded-xl bg-slate-300 text-slate-600 font-extrabold text-sm cursor-not-allowed";
+            } else {
+                statusA.textContent = "狀態：尚未領取";
+                statusA.className = "text-xs font-bold text-slate-500 mt-2";
+                btnA.disabled = false;
+                btnA.textContent = "🎁 確認領取品項 A";
+                btnA.className = "w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow transition";
+            }
+
+            const btnB = document.getElementById("btn-claim-b");
+            const statusB = document.getElementById("status-gift-b");
+            if (record.B) {
+                statusB.textContent = `狀態：已領取 (${record.B})`;
+                statusB.className = "text-xs font-extrabold text-emerald-600 mt-2";
+                btnB.disabled = true;
+                btnB.textContent = "✔ 已完成領取（鎖定）";
+                btnB.className = "w-full py-3 rounded-xl bg-slate-300 text-slate-600 font-extrabold text-sm cursor-not-allowed";
+            } else {
+                statusB.textContent = "狀態：尚未領取";
+                statusB.className = "text-xs font-bold text-slate-500 mt-2";
+                btnB.disabled = false;
+                btnB.textContent = "🎁 確認領取品項 B";
+                btnB.className = "w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow transition";
+            }
+
+            const banner = document.getElementById("gift-status-banner");
+            if (record.A || record.B) {
+                banner.className = "p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-sm font-extrabold text-center";
+                banner.textContent = `⚠️ 注意：學號 ${stuId} 已有領取紀錄（A:${record.A ? "已領" : "未領"} / B:${record.B ? "已領" : "未領"}），已領品項已鎖定！`;
+            } else {
+                banner.className = "p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold text-center";
+                banner.textContent = "✅ 資格核對通過！請由工作人員確認品項後點擊領取（每項限領一次）。";
             }
         }
 
-        // ==================== 8. Google Sheet 雲端非同步寫入 ====================
-        function sendDataToGoogleSheet(payload) {
-            const url = appConfig.googleSheetUrl;
-            if (!url) return;
+        function claimGift(type) {
+            const stuId = currentStudent ? currentStudent.id : "GUEST";
+            if (!giftClaimsDB[stuId]) giftClaimsDB[stuId] = { A: null, B: null };
+            if (giftClaimsDB[stuId][type]) return;
 
-            fetch(url, {
+            const timeStr = new Date().toLocaleTimeString("zh-TW", { hour12: false });
+            giftClaimsDB[stuId][type] = timeStr;
+            localStorage.setItem("nursing_gift_claims_v5", JSON.stringify(giftClaimsDB));
+            updateGiftClaimUI();
+            showToast(`🎁 已登記領取紀念品 ${type}！`, "success");
+
+            const rec = giftClaimsDB[stuId];
+            sendToGoogleSheet({
+                action: `領取紀念品 ${type}`,
+                studentId: stuId,
+                studentName: currentStudent ? currentStudent.name : "",
+                giftStatus: `A:${rec.A ? "已領" : "未領"} / B:${rec.B ? "已領" : "未領"}`,
+                giftAName: appConfig.giftAName,
+                giftAClaimed: rec.A ? "已領取" : "未領取",
+                giftATime: rec.A || "",
+                giftBName: appConfig.giftBName,
+                giftBClaimed: rec.B ? "已領取" : "未領取",
+                giftBTime: rec.B || ""
+            });
+        }
+
+        function resetForNextStudent() {
+            currentStudent = null;
+            selectedPatient = null;
+            document.getElementById("nav-student-badge").classList.add("hidden");
+            document.getElementById("tpr-workspace").classList.add("hidden");
+            document.getElementById("tpr-next-step-box").classList.add("hidden");
+            goHome();
+            showToast("🔄 已登出，準備迎接下一位同學！", "info");
+        }
+
+        // ================= 5. Google Sheet 雲端同步 =================
+        function sendToGoogleSheet(payload) {
+            if (!appConfig.googleSheetUrl) return;
+            fetch(appConfig.googleSheetUrl, {
                 method: "POST",
                 mode: "no-cors",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
-            }).catch(() => {});
+            }).catch(err => console.warn("Cloud sync error:", err));
         }
 
-        // ==================== 9. 老師後台密碼驗證與管理設定 ====================
-        function openAdminAuthModal() {
-            document.getElementById("admin-password-input").value = "";
+        // ================= 6. 視圖切換與老師後台管理 =================
+        function switchView(viewName) {
+            ["home", "nis", "gift"].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add("hidden");
+            });
+            document.getElementById(`view-${viewName}`).classList.remove("hidden");
+        }
+
+        function goHome() {
+            switchView("home");
+        }
+
+        function openAdminAuth() {
+            document.getElementById("input-admin-password").value = "";
             const modal = document.getElementById("modal-admin-auth");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
         }
 
-        function closeAdminAuthModal() {
+        function closeAdminAuth() {
             const modal = document.getElementById("modal-admin-auth");
             modal.classList.add("hidden");
             modal.classList.remove("flex");
         }
 
-        function verifyAdminPassword(event) {
-            event.preventDefault();
-            const inputPwd = document.getElementById("admin-password-input").value;
-            if (inputPwd === appConfig.adminPassword) {
-                closeAdminAuthModal();
+        function verifyAdminPassword(e) {
+            e.preventDefault();
+            const pwd = document.getElementById("input-admin-password").value;
+            if (pwd === appConfig.adminPassword) {
+                closeAdminAuth();
                 openAdminPanel();
             } else {
-                showToast("❌ 管理密碼錯誤，請重新輸入！", "error");
+                showToast("❌ 管理者密碼錯誤！", "error");
             }
         }
 
         function openAdminPanel() {
-            // 填入現有設定
             document.getElementById("cfg-activity-title").value = appConfig.activityTitle;
-            document.getElementById("cfg-activity-subtitle").value = appConfig.activitySubtitle;
             document.getElementById("cfg-gift-a").value = appConfig.giftAName;
             document.getElementById("cfg-gift-b").value = appConfig.giftBName;
             document.getElementById("cfg-sheet-url").value = appConfig.googleSheetUrl;
             document.getElementById("cfg-admin-pwd").value = appConfig.adminPassword;
 
             renderAdminWheelConfig();
+            renderAdminStudentsConfig();
             renderAdminPatientsConfig();
 
             const modal = document.getElementById("modal-admin-panel");
@@ -1154,7 +1199,7 @@
         }
 
         function switchAdminTab(tabIndex) {
-            for (let i = 1; i <= 4; i++) {
+            for (let i = 1; i <= 5; i++) {
                 const panel = document.getElementById(`admin-tab-${i}`);
                 const btn = document.getElementById(`admin-tab-btn-${i}`);
                 if (i === tabIndex) {
@@ -1172,96 +1217,146 @@
             container.innerHTML = "";
             appConfig.wheelItems.forEach((item, idx) => {
                 const row = document.createElement("div");
-                row.className = "grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-3 rounded-xl border border-slate-200";
+                row.className = "grid grid-cols-12 gap-2 items-center bg-slate-50 p-3 rounded-xl border border-slate-200";
                 row.innerHTML = `
-                    <div class="sm:col-span-6">
-                        <label class="text-[11px] font-bold text-slate-500">區塊 ${idx + 1} 任務名稱</label>
-                        <input type="text" id="cfg-wheel-label-${idx}" value="${item.label}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold">
+                    <div class="col-span-8">
+                        <label class="text-[11px] font-bold text-slate-500">任務 ${idx + 1} 名稱</label>
+                        <input type="text" id="cfg-wheel-label-${idx}" value="${item.label}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
                     </div>
-                    <div class="sm:col-span-3">
-                        <label class="text-[11px] font-bold text-slate-500">中獎權重 (%)</label>
-                        <input type="number" min="0" max="100" id="cfg-wheel-weight-${idx}" value="${item.weight}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold">
-                    </div>
-                    <div class="sm:col-span-3 flex items-center gap-2 pt-4">
-                        <input type="checkbox" id="cfg-wheel-clinical-${idx}" ${item.isClinical ? "checked" : ""} class="w-4 h-4 text-sky-600 rounded">
-                        <label for="cfg-wheel-clinical-${idx}" class="text-xs font-bold text-slate-700">導向 NIS 系統</label>
+                    <div class="col-span-4">
+                        <label class="text-[11px] font-bold text-slate-500">中獎機率 (%)</label>
+                        <input type="number" id="cfg-wheel-weight-${idx}" value="${item.weight}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
                     </div>
                 `;
                 container.appendChild(row);
             });
         }
 
-        function saveGeneralSettings() {
-            appConfig.activityTitle = document.getElementById("cfg-activity-title").value.trim() || DEFAULT_CONFIG.activityTitle;
-            appConfig.activitySubtitle = document.getElementById("cfg-activity-subtitle").value.trim();
-            appConfig.giftAName = document.getElementById("cfg-gift-a").value.trim() || "護師節限定小禮";
-            appConfig.giftBName = document.getElementById("cfg-gift-b").value.trim() || "精美文創書籤";
-
-            appConfig.wheelItems.forEach((item, idx) => {
-                const labelInput = document.getElementById(`cfg-wheel-label-${idx}`);
-                const weightInput = document.getElementById(`cfg-wheel-weight-${idx}`);
-                const clinicalInput = document.getElementById(`cfg-wheel-clinical-${idx}`);
-                if (labelInput) item.label = labelInput.value.trim() || item.label;
-                if (weightInput) item.weight = Number(weightInput.value) || 0;
-                if (clinicalInput) item.isClinical = clinicalInput.checked;
+        function renderAdminStudentsConfig() {
+            const container = document.getElementById("cfg-students-list");
+            container.innerHTML = "";
+            if (!appConfig.students || appConfig.students.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">目前尚無學生名單，可點擊「新增一筆學生」或使用上方批次匯入。</p>`;
+                return;
+            }
+            appConfig.students.forEach((stu, idx) => {
+                const row = document.createElement("div");
+                row.className = "grid grid-cols-12 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200";
+                row.innerHTML = `
+                    <div class="col-span-5">
+                        <input type="text" id="cfg-stu-id-${idx}" value="${stu.id}" placeholder="學號 / 條碼號" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-bold uppercase bg-white">
+                    </div>
+                    <div class="col-span-5">
+                        <input type="text" id="cfg-stu-name-${idx}" value="${stu.name}" placeholder="學生姓名" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                    </div>
+                    <div class="col-span-2 text-right">
+                        <button type="button" onclick="removeStudentRow(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">刪除</button>
+                    </div>
+                `;
+                container.appendChild(row);
             });
+        }
 
+        function addStudentRow() {
+            if (!appConfig.students) appConfig.students = [];
+            appConfig.students.push({ id: "", name: "" });
+            renderAdminStudentsConfig();
+        }
+
+        function removeStudentRow(idx) {
+            appConfig.students.splice(idx, 1);
+            renderAdminStudentsConfig();
+        }
+
+        function bulkImportStudents() {
+            const raw = document.getElementById("cfg-students-bulk").value.trim();
+            if (!raw) {
+                showToast("請先在文字框貼上學號與姓名名單！", "warning");
+                return;
+            }
+            if (!appConfig.students) appConfig.students = [];
+            let count = 0;
+            raw.split(/\r?\n/).forEach(line => {
+                const parts = line.split(/[,，\t\s]+/).map(s => s.trim()).filter(Boolean);
+                if (parts.length >= 1) {
+                    const id = cleanBarcodeText(parts[0]);
+                    const name = parts[1] || "";
+                    const existing = appConfig.students.find(s => s.id.toUpperCase() === id.toUpperCase());
+                    if (existing) {
+                        if (name) existing.name = name;
+                    } else {
+                        appConfig.students.push({ id, name });
+                    }
+                    count++;
+                }
+            });
+            document.getElementById("cfg-students-bulk").value = "";
+            renderAdminStudentsConfig();
+            showToast(`📥 已成功匯入 ${count} 筆學生資料，請記得點擊下方儲存！`, "success");
+        }
+
+        function saveStudentsSettings() {
+            const updated = [];
+            (appConfig.students || []).forEach((_, idx) => {
+                const idEl = document.getElementById(`cfg-stu-id-${idx}`);
+                const nameEl = document.getElementById(`cfg-stu-name-${idx}`);
+                if (idEl) {
+                    const idVal = cleanBarcodeText(idEl.value);
+                    const nameVal = nameEl ? nameEl.value.trim() : "";
+                    if (idVal) updated.push({ id: idVal, name: nameVal });
+                }
+            });
+            appConfig.students = updated;
             saveConfigToStorage();
-            renderHeaderAndTexts();
-            renderEqualWheel();
-            showToast("✅ 活動與轉盤設定已更新！", "success");
+            renderAdminStudentsConfig();
+            showToast(`✅ 已儲存 ${updated.length} 筆學生證名單！`, "success");
         }
 
         function renderAdminPatientsConfig() {
             const container = document.getElementById("cfg-patients-list");
             container.innerHTML = "";
-
             appConfig.patients.forEach((pt, idx) => {
                 const card = document.createElement("div");
-                card.className = "bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-3";
+                card.className = "p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3";
                 card.innerHTML = `
-                    <div class="space-y-2 flex-grow">
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="text-[11px] font-bold text-slate-500">床號</label>
-                                <input type="text" id="cfg-pt-bed-${idx}" value="${pt.bed}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
-                            </div>
-                            <div>
-                                <label class="text-[11px] font-bold text-slate-500">病歷手圈碼</label>
-                                <input type="text" id="cfg-pt-id-${idx}" value="${pt.id}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-bold bg-white">
-                            </div>
+                    <div class="space-y-1.5 flex-grow">
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <input type="text" id="cfg-pt-bed-${idx}" value="${pt.bed}" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                            <input type="text" id="cfg-pt-id-${idx}" value="${pt.id}" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-mono font-bold bg-white">
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="text-[11px] font-bold text-slate-500">病人姓名</label>
-                                <input type="text" id="cfg-pt-name-${idx}" value="${pt.name}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
-                            </div>
-                            <div>
-                                <label class="text-[11px] font-bold text-slate-500">臨床診斷</label>
-                                <input type="text" id="cfg-pt-diag-${idx}" value="${pt.diagnosis}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-                            </div>
-                        </div>
+                        <input type="text" id="cfg-pt-name-${idx}" value="${pt.name}" class="w-full px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                        <input type="text" id="cfg-pt-diag-${idx}" value="${pt.diagnosis}" class="w-full px-2.5 py-1 rounded-lg border border-slate-300 text-xs bg-white">
                     </div>
                     <div class="shrink-0 flex flex-col items-center bg-white p-2 rounded-xl border border-slate-200">
-                        <div id="admin-qr-box-${idx}"></div>
-                        <span class="text-[10px] font-mono text-slate-500 mt-1">${pt.id}</span>
+                        <div id="qr-preview-${idx}"></div>
+                        <span class="text-[10px] font-mono font-bold text-slate-600 mt-1">${pt.id}</span>
                     </div>
                 `;
                 container.appendChild(card);
 
                 setTimeout(() => {
-                    const qrBox = document.getElementById(`admin-qr-box-${idx}`);
-                    if (qrBox) {
-                        qrBox.innerHTML = "";
-                        new QRCode(qrBox, {
-                            text: pt.id,
-                            width: 76,
-                            height: 76,
-                            correctLevel: QRCode.CorrectLevel.M
-                        });
+                    const qrEl = document.getElementById(`qr-preview-${idx}`);
+                    if (qrEl) {
+                        qrEl.innerHTML = "";
+                        new QRCode(qrEl, { text: pt.id, width: 76, height: 76 });
                     }
                 }, 50);
             });
+        }
+
+        function saveGeneralSettings() {
+            appConfig.activityTitle = document.getElementById("cfg-activity-title").value.trim() || DEFAULT_CONFIG.activityTitle;
+            appConfig.giftAName = document.getElementById("cfg-gift-a").value.trim() || DEFAULT_CONFIG.giftAName;
+            appConfig.giftBName = document.getElementById("cfg-gift-b").value.trim() || DEFAULT_CONFIG.giftBName;
+
+            appConfig.wheelItems.forEach((item, idx) => {
+                item.label = document.getElementById(`cfg-wheel-label-${idx}`).value.trim() || item.label;
+                item.weight = Number(document.getElementById(`cfg-wheel-weight-${idx}`).value) || 0;
+            });
+
+            saveConfigToStorage();
+            initApp();
+            showToast("✅ 設定已儲存並更新至系統！", "success");
         }
 
         function savePatientsSettings() {
@@ -1272,39 +1367,21 @@
                 pt.diagnosis = document.getElementById(`cfg-pt-diag-${idx}`).value.trim() || pt.diagnosis;
             });
             saveConfigToStorage();
+            renderPatientsGrid();
             renderAdminPatientsConfig();
-            renderPatientCards();
             showToast("✅ 6床病人資料與手圈 QR Code 已更新！", "success");
         }
 
         function saveSecurityAndCloudSettings() {
-            const url = document.getElementById("cfg-sheet-url").value.trim();
-            const pwd = document.getElementById("cfg-admin-pwd").value.trim();
-            if (url) appConfig.googleSheetUrl = url;
-            if (pwd) appConfig.adminPassword = pwd;
+            const newUrl = document.getElementById("cfg-sheet-url").value.trim();
+            const newPwd = document.getElementById("cfg-admin-pwd").value.trim();
+            if (newUrl) appConfig.googleSheetUrl = newUrl;
+            if (newPwd) appConfig.adminPassword = newPwd;
             saveConfigToStorage();
-            showToast("✅ 雲端試算表網址與管理密碼已儲存！", "success");
+            showToast("✅ 雲端網址與管理者密碼已儲存！", "success");
         }
 
-        // ==================== 10. 優雅通知訊息元件 ====================
-        function showToast(message, type = "info") {
-            const container = document.getElementById("toast-container");
-            const toast = document.createElement("div");
-            const colorMap = {
-                success: "bg-emerald-600 text-white border-emerald-500",
-                error: "bg-rose-600 text-white border-rose-500",
-                warning: "bg-amber-500 text-white border-amber-400",
-                info: "bg-slate-800 text-white border-slate-700"
-            };
-            toast.className = `${colorMap[type] || colorMap.info} px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-bold transition-all duration-300 transform translate-y-0 opacity-100 pointer-events-auto`;
-            toast.textContent = message;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.classList.add("opacity-0", "-translate-y-2");
-                setTimeout(() => toast.remove(), 300);
-            }, 3400);
-        }
+        window.addEventListener("DOMContentLoaded", initApp);
     </script>
 </body>
 </html>

@@ -23,9 +23,9 @@
         }
         /* 臨床玻璃擬態卡片 */
         .nis-card {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.85);
             box-shadow: 0 10px 30px -5px rgba(2, 132, 199, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
         }
         /* 轉盤容器與動畫 */
@@ -80,6 +80,138 @@
             box-shadow: 0 18px 40px -10px rgba(2, 132, 199, 0.22), 0 0 0 1px rgba(226, 232, 240, 0.8);
             transition: transform 4.2s cubic-bezier(0.15, 0.88, 0.22, 1);
         }
+
+        /* 杏翔護理資訊系統 (HIS / NIS) 臨床介面樣式 */
+        .his-window {
+            background-color: #d9e4f1;
+            border: 2px solid #2b4c7e;
+            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.18);
+        }
+        .his-titlebar {
+            background: linear-gradient(180deg, #274472 0%, #1b3154 100%);
+            color: #ffffff;
+        }
+        .his-top-tab {
+            background: linear-gradient(180deg, #8fb3d9 0%, #6c96c4 100%);
+            border: 1px solid #4a729e;
+            color: #0f253e;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: all 0.12s;
+        }
+        .his-top-tab.active {
+            background: linear-gradient(180deg, #ffffff 0%, #e6f0fa 100%);
+            border: 2px solid #d97706;
+            color: #1e3a8a;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+        .his-sub-tab {
+            background: linear-gradient(180deg, #f9d5d3 0%, #f3b8b5 100%);
+            border: 1px solid #c98a86;
+            color: #3b1816;
+            font-weight: 700;
+            border-radius: 5px;
+        }
+        .his-sub-tab.active {
+            background: linear-gradient(180deg, #ff8c00 0%, #e66000 100%);
+            border: 2px solid #9a3412;
+            color: #ffffff;
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+        }
+        .his-patient-banner {
+            background: linear-gradient(180deg, #35588c 0%, #26426b 100%);
+            color: #ffffff;
+        }
+        .his-btn-unmeasured {
+            background: linear-gradient(180deg, #fce8c3 0%, #f5d08a 100%);
+            border: 1px solid #b88c3e;
+            color: #422b03;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        .his-btn-unmeasured.selected {
+            background: #dc2626;
+            color: #ffffff;
+            border-color: #991b1b;
+        }
+        .his-btn-bring {
+            background: linear-gradient(180deg, #f9d2b4 0%, #efb082 100%);
+            border: 1px solid #b56d38;
+            color: #4a2105;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        .his-btn-bring:hover {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+            color: #ffffff;
+        }
+        .his-pain-pill {
+            background: linear-gradient(180deg, #7ef9f5 0%, #38d9d4 100%);
+            border: 1px solid #0e9f9a;
+            color: #043b39;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 3px 12px;
+            border-radius: 9999px;
+        }
+        .his-pain-pill.active {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #0369a1;
+            box-shadow: 0 0 0 2px #bae6fd;
+        }
+        .his-input {
+            background-color: #ffffff;
+            border: 1px solid #8ca3be;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .his-input:focus {
+            outline: none;
+            border-color: #0284c7;
+            background-color: #f0f9ff;
+        }
+        .his-row {
+            border-bottom: 1px solid #c8d4e3;
+            background-color: #f8fafc;
+        }
+        .his-row:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+        .his-curve-toolbar-btn {
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1px solid #94a3b8;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 4px;
+        }
+        .his-curve-toolbar-btn.cyan {
+            background: linear-gradient(180deg, #a5f3fc 0%, #67e8f9 100%);
+            border-color: #0891b2;
+            color: #164e63;
+        }
+        .his-curve-toolbar-btn.orange {
+            background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+            border-color: #9a3412;
+            color: #ffffff;
+        }
+        .his-curve-toolbar-btn.peach {
+            background: linear-gradient(180deg, #fed7aa 0%, #fdba74 100%);
+            border-color: #c2410c;
+            color: #431407;
+        }
+
         /* 自訂捲軸 */
         ::-webkit-scrollbar {
             width: 6px;
@@ -92,15 +224,12 @@
             background: #cbd5e1;
             border-radius: 9999px;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
     </style>
 </head>
 <body class="flex flex-col justify-between">
 
     <!-- 頂部導覽列 -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             <!-- 左側系統識別 -->
             <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
@@ -147,7 +276,7 @@
     <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
     <!-- 主內容區 -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7">
 
         <!-- ==================== 視圖 1：首頁轉盤與標準作業流程 ==================== -->
         <section id="view-home" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -184,7 +313,7 @@
                         護理臨床技術闖關系統
                     </h1>
                     <p id="display-activity-subtitle" class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-                        結合條碼掃描報到、病人手圈辨識與臨床生命徵象（TPR）電子化紀錄，體驗智慧護理資訊系統作業流程。
+                        結合條碼掃描報到、病人手圈辨識與臨床生命徵象（VitalSigns）電子化紀錄，體驗智慧護理資訊系統作業流程。
                     </p>
 
                     <!-- 4 步驟標準作業流程 SOP -->
@@ -207,15 +336,15 @@
                                 <span class="w-7 h-7 rounded-xl bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
                                 <div>
                                     <h3 class="font-bold text-slate-800 text-sm">掃描學生證報到登入</h3>
-                                    <p class="text-xs text-slate-600 mt-0.5">使用相機或條碼掃描槍讀取學生證條碼，自動紀錄報到時間。</p>
+                                    <p class="text-xs text-slate-600 mt-0.5">支援 iPad 後鏡頭相機或實體條碼掃描槍讀取學生證條碼，自動紀錄報到時間。</p>
                                 </div>
                             </div>
 
                             <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-teal-50/70 border border-teal-100">
                                 <span class="w-7 h-7 rounded-xl bg-teal-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
                                 <div>
-                                    <h3 class="font-bold text-slate-800 text-sm">病人辨識與生命徵象（TPR）登錄</h3>
-                                    <p class="text-xs text-slate-600 mt-0.5">掃描病人手圈 QR Code（或點選電子白板床位），輸入體溫、脈搏、呼吸與血壓並存檔。</p>
+                                    <h3 class="font-bold text-slate-800 text-sm">病人手圈辨識與 VitalSigns 生命徵象登錄</h3>
+                                    <p class="text-xs text-slate-600 mt-0.5">使用 iPad 後鏡頭或掃描槍讀取病人手圈 QR Code，於臨床護理資訊系統輸入生命徵象並自動繪製 TPR CURVE。</p>
                                 </div>
                             </div>
 
@@ -223,13 +352,13 @@
                                 <span class="w-7 h-7 rounded-xl bg-amber-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
                                 <div>
                                     <h3 class="font-bold text-slate-800 text-sm">完成任務與禮品核銷</h3>
-                                    <p class="text-xs text-slate-600 mt-0.5">檢視 TPR 臨床趨勢圖後前往禮品核銷區，完成單次領取並同步上傳雲端。</p>
+                                    <p class="text-xs text-slate-600 mt-0.5">檢視 TPR CURVE 臨床體溫單後前往禮品核銷區，完成單次領取並同步上傳雲端。</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 快速進入工作站按鈕（供已報到或直接測試使用） -->
+                    <!-- 快速進入工作站按鈕 -->
                     <div class="mt-6 flex flex-wrap gap-3">
                         <button onclick="openStudentLoginModal('護理技術-量血壓')" class="flex-1 min-w-[200px] py-3 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-bold text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
                             <span>🪪</span>
@@ -240,131 +369,354 @@
             </div>
         </section>
 
-        <!-- ==================== 視圖 2：6 床病人電子白板與 TPR 護理工作站 ==================== -->
-        <section id="view-nis-station" class="hidden space-y-6">
-            <!-- 頂部操作列 -->
-            <div class="nis-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">第 3 步</span>
-                        <h2 class="text-lg sm:text-xl font-black text-slate-800">病房電子白板與生命徵象（TPR）登錄</h2>
+        <!-- ==================== 視圖 2：臨床護理資訊系統 (杏翔 VitalSigns & TPR CURVE 模擬介面) ==================== -->
+        <section id="view-nis-station" class="hidden space-y-4">
+            <!-- 頂部手圈雙模式掃描快捷工具列 -->
+            <div class="bg-white rounded-2xl p-3 sm:p-4 border border-sky-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-extrabold shrink-0">第 3 步</span>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-black text-slate-800">病人手圈三讀五對與 VitalSigns 生命徵象登錄</h2>
+                        <p class="text-[11px] text-slate-500">請使用 iPad 後鏡頭或外接條碼槍掃描病人手圈 QR Code（亦可在左側清單點選床號）</p>
                     </div>
-                    <p class="text-xs text-slate-500 mt-1">請掃描病人手圈 QR Code 進行三讀五對，或直接點選下方 6 床病人卡片開啟護理紀錄</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openCameraScanner('patient')" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition active:scale-95">
-                        <span>📷</span>
-                        <span>掃描病人手圈 QR Code</span>
-                    </button>
-                    <button onclick="switchView('gift')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition active:scale-95">
-                        <span>🎁</span>
-                        <span>前往第 4 步：領取禮物</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- 6 床病人卡片網格 -->
-            <div id="patient-board-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- 由 JS 動態渲染 6 床病人 -->
-            </div>
-
-            <!-- 選定病人的 TPR 登錄與趨勢圖面板 -->
-            <div id="tpr-workspace-panel" class="hidden nis-card rounded-3xl p-5 sm:p-7 border-2 border-sky-200">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                    <div>
-                        <span class="text-xs font-bold text-sky-600">正在登錄生命徵象</span>
-                        <h3 id="tpr-selected-patient-title" class="text-xl font-black text-slate-900">01床 王大明 (病歷號: P001)</h3>
-                        <p id="tpr-selected-patient-diag" class="text-xs text-slate-500 mt-0.5">診斷：高血壓性心臟病</p>
+                    <!-- 實體條碼槍快速掃描輸入框 -->
+                    <div class="flex items-center bg-amber-50 border-2 border-amber-400 rounded-xl px-3 py-1.5 shadow-xs">
+                        <span class="text-sm mr-1.5" title="實體條碼掃描槍專用框">🔫</span>
+                        <input type="text" id="patient-scanner-gun-input" inputmode="latin" autocomplete="off" style="ime-mode: disabled;" oninput="handlePatientGunInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); handlePatientGunInput(this, true);}" placeholder="掃描槍掃病歷號 (如 P001)" class="bg-transparent text-xs font-mono font-extrabold uppercase w-40 sm:w-44 outline-none text-slate-900 placeholder:text-slate-400">
                     </div>
-                    <button onclick="closeTprPanel()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
-                        關閉面板 ✕
+                    <!-- iPad 後鏡頭掃描按鈕 -->
+                    <button onclick="openCameraScanner('patient')" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                        <span>📷</span>
+                        <span>iPad 後鏡頭掃手圈 QR</span>
+                    </button>
+                    <!-- 前往第 4 步領取禮物 -->
+                    <button onclick="switchView('gift')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                        <span>🎁</span>
+                        <span>第 4 步：領取禮物 ➔</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1:1 還原杏翔護理資訊系統主視窗 -->
+            <div class="his-window rounded-xl overflow-hidden select-none">
+                <!-- 1. 深藍色視窗標題列 -->
+                <div class="his-titlebar px-3 py-1.5 flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="px-1.5 py-0.5 rounded bg-sky-400 text-slate-900 font-black text-[10px]">NIS</span>
+                        <span id="his-window-title" class="font-bold tracking-wide truncate">
+                            杏翔護理資訊系統[FrmTheseNisMain]-嘉義長庚科技大學-護理系 目前人員: this-實習生
+                        </span>
+                    </div>
+                    <button onclick="switchView('home')" class="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] shrink-0">
+                        返回首頁
                     </button>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
-                    <!-- 左側：TPR 輸入表單 -->
-                    <form id="form-tpr-entry" onsubmit="submitTprRecord(event)" class="lg:col-span-5 space-y-4">
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">體溫 Temp (°C) *</label>
-                                <input type="number" step="0.1" min="34" max="43" id="tpr-temp" required placeholder="例如 36.8" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-sky-500 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">測量部位</label>
-                                <select id="tpr-temp-site" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium bg-white">
-                                    <option value="耳溫">耳溫</option>
-                                    <option value="額溫">額溫</option>
-                                    <option value="口溫">口溫</option>
-                                    <option value="腋溫">腋溫</option>
-                                </select>
-                            </div>
+                <!-- 2. 第一排主功能頁籤 -->
+                <div class="px-2.5 pt-2 pb-1.5 bg-[#c5d7ec] flex flex-wrap items-center gap-1.5 border-b border-[#8fa9c9]">
+                    <button type="button" onclick="showToast('目前位於「生命徵象」臨床作業模組', 'info')" class="his-top-tab px-3 py-1.5 text-xs">簽章</button>
+                    <button type="button" onclick="showToast('目前位於「生命徵象」臨床作業模組', 'info')" class="his-top-tab px-3 py-1.5 text-xs">護理站動態</button>
+                    <button type="button" class="his-top-tab active px-3.5 py-1.5 text-xs">生命徵象</button>
+                    <button type="button" onclick="showToast('目前位於「生命徵象」臨床作業模組', 'info')" class="his-top-tab px-3 py-1.5 text-xs">執行醫囑</button>
+                    <button type="button" onclick="showToast('目前位於「生命徵象」臨床作業模組', 'info')" class="his-top-tab px-3 py-1.5 text-xs">護理評估</button>
+                    <button type="button" onclick="switchHisSubTab('curve')" class="his-top-tab px-3 py-1.5 text-xs">護理紀錄</button>
+                    <button type="button" onclick="showToast('目前位於「生命徵象」臨床作業模組', 'info')" class="his-top-tab px-3 py-1.5 text-xs">交班</button>
+                    <button type="button" onclick="openAdminAuthModal()" class="his-top-tab px-3 py-1.5 text-xs">系統維護</button>
+                </div>
+
+                <!-- 3. 第二排子功能頁籤（TPR CURVE / VitalSigns / GCS紀錄 / InTake/OutPut / 護理註記） -->
+                <div class="px-2.5 py-1.5 bg-[#dce7f5] flex flex-wrap items-center gap-1.5 border-b border-[#9cb3cf]">
+                    <button type="button" id="his-subtab-btn-curve" onclick="switchHisSubTab('curve')" class="his-sub-tab px-3.5 py-1 text-xs">TPR CURVE</button>
+                    <button type="button" id="his-subtab-btn-vitals" onclick="switchHisSubTab('vitals')" class="his-sub-tab active px-4 py-1 text-xs">VitalSigns</button>
+                    <button type="button" onclick="showToast('請於 VitalSigns 頁籤完成生命徵象測量', 'info')" class="his-sub-tab px-3.5 py-1 text-xs">GCS紀錄</button>
+                    <button type="button" onclick="showToast('請於 VitalSigns 頁籤完成生命徵象測量', 'info')" class="his-sub-tab px-3.5 py-1 text-xs">InTake/OutPut</button>
+                    <button type="button" onclick="switchHisSubTab('curve')" class="his-sub-tab px-3.5 py-1 text-xs">護理註記</button>
+                </div>
+
+                <!-- 4. 深藍色病人基本資料資訊橫幅 -->
+                <div class="his-patient-banner px-3 py-2 text-xs sm:text-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-bold">
+                            <span id="his-banner-id" class="font-mono text-amber-300 text-sm sm:text-base">P001</span>
+                            <span id="his-banner-name" class="text-base sm:text-lg font-black text-white">王大明</span>
+                            <span id="his-banner-demo" class="text-sky-100">( 男 , 68 , O )</span>
+                            <span>床號：<strong id="his-banner-bed" class="text-amber-200">01床</strong></span>
+                            <span>醫師：<strong class="text-white">李O</strong></span>
+                            <span>科別：<strong class="text-white">急重症</strong></span>
+                            <span>入院日期：<strong id="his-banner-admit" class="text-sky-100">115/11/18 14:49 ( 1 )</strong></span>
                         </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">脈搏 Pulse (次/分) *</label>
-                                <input type="number" min="30" max="220" id="tpr-pulse" required placeholder="例如 78" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-sky-500 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">脈搏部位</label>
-                                <select id="tpr-pulse-site" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium bg-white">
-                                    <option value="橈動脈">橈動脈</option>
-                                    <option value="心尖脈">心尖脈</option>
-                                    <option value="頸動脈">頸動脈</option>
-                                </select>
-                            </div>
+                    </div>
+                    <div class="mt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-sky-200">
+                        <span id="his-banner-diag">主診斷：高血壓性心臟病</span>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-1.5 py-0.2 rounded bg-slate-500/50 text-slate-200">管路</span>
+                            <span class="px-1.5 py-0.2 rounded bg-slate-500/50 text-slate-200">過敏</span>
+                            <span class="px-1.5 py-0.2 rounded bg-slate-500/50 text-slate-200">病危</span>
+                            <span class="px-1.5 py-0.2 rounded bg-slate-500/50 text-slate-200">DNR</span>
+                            <span class="px-1.5 py-0.2 rounded bg-slate-500/50 text-slate-200">保密</span>
+                            <span class="px-1.5 py-0.2 rounded bg-slate-500/50 text-slate-200">出備</span>
+                            <span class="px-1.5 py-0.2 rounded bg-slate-500/50 text-slate-200">隔離</span>
+                            <span class="px-1.5 py-0.2 rounded bg-amber-500/80 text-white font-bold">壓傷</span>
+                            <span class="px-1.5 py-0.2 rounded bg-slate-500/50 text-slate-200">跌倒</span>
                         </div>
+                    </div>
+                </div>
 
-                        <div class="grid grid-cols-3 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">呼吸 Resp *</label>
-                                <input type="number" min="8" max="60" id="tpr-resp" required placeholder="16" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-sky-500 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">收縮壓 SBP *</label>
-                                <input type="number" min="50" max="260" id="tpr-sbp" required placeholder="120" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-sky-500 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">舒張壓 DBP *</label>
-                                <input type="number" min="30" max="160" id="tpr-dbp" required placeholder="80" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-sky-500 outline-none">
-                            </div>
+                <!-- 5. 主工作區：左側病房病人清單 + 右側 VitalSigns 表單 / TPR Curve -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 bg-white">
+                    <!-- 左側：護理站病人清單（6 床切換） -->
+                    <div class="lg:col-span-2 border-b lg:border-b-0 lg:border-r border-[#9cb3cf] bg-[#eef4fb] flex flex-col">
+                        <div class="grid grid-cols-4 text-[11px] font-bold text-center bg-[#d2e1f3] border-b border-[#9cb3cf] text-slate-800">
+                            <div class="py-1.5 bg-white border-r border-[#9cb3cf]">我的<br>病人</div>
+                            <div class="py-1.5 border-r border-[#9cb3cf]">最近<br>出院</div>
+                            <div class="py-1.5 border-r border-[#9cb3cf]">護理<br>站</div>
+                            <div class="py-1.5" onclick="switchHisSubTab('curve')" style="cursor:pointer;">歷史</div>
                         </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">疼痛指數 (0-10 分)</label>
-                            <input type="range" min="0" max="10" value="0" id="tpr-pain" oninput="document.getElementById('tpr-pain-val').textContent = this.value + ' 分'" class="w-full accent-sky-600">
-                            <div class="flex justify-between text-[11px] text-slate-500 font-medium">
-                                <span>0 無痛</span>
-                                <span id="tpr-pain-val" class="font-bold text-sky-700">0 分</span>
-                                <span>10 劇痛</span>
-                            </div>
+                        <div class="px-2 py-1 bg-[#e1ecf8] border-b border-[#9cb3cf] text-xs font-extrabold text-slate-700 flex items-center justify-between">
+                            <span>2F護理站</span>
+                            <span class="text-[10px] text-slate-500">▼</span>
                         </div>
+                        <div class="overflow-x-auto lg:overflow-x-visible">
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#4b749f] text-white border-b border-[#9cb3cf]">
+                                        <th class="py-1.5 px-2 border-r border-[#7396bc]">床號</th>
+                                        <th class="py-1.5 px-2">病人姓名</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="his-patient-sidebar-list" class="divide-y divide-[#cbd8e8]">
+                                    <!-- 由 JS 動態填入 6 床病人 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
 
-                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-bold text-sm shadow-md transition active:scale-95">
-                            💾 儲存生命徵象並更新臨床趨勢圖
-                        </button>
-                    </form>
-
-                    <!-- 右側：臨床 TPR Curve 趨勢圖與歷史紀錄 -->
-                    <div class="lg:col-span-7 flex flex-col justify-between bg-slate-50 rounded-2xl p-4 border border-slate-200">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-xs font-extrabold text-slate-700">📈 臨床生命徵象趨勢圖 (TPR Curve)</h4>
-                                <div class="flex items-center gap-3 text-[11px] font-bold">
-                                    <span class="flex items-center gap-1 text-blue-600"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>體溫(°C)</span>
-                                    <span class="flex items-center gap-1 text-rose-600"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>脈搏(bpm)</span>
+                    <!-- 右側：VitalSigns 輸入介面 或 TPR CURVE 臨床體溫單 -->
+                    <div class="lg:col-span-10 bg-white">
+                        <!-- 分頁 A：VitalSigns 臨床生命徵象輸入表單（1:1 還原截圖設計） -->
+                        <div id="his-panel-vitals">
+                            <!-- 表單頂部工具列：新增 VitalSigns + 取量測按鈕 -->
+                            <div class="px-3 py-2 bg-[#edf3fa] border-b border-[#b8cae0] flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-900 font-black text-[11px] border border-amber-600">NEW 新增</span>
+                                    <span class="font-black text-blue-900 text-sm sm:text-base">VitalSigns</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="fillCurrentDateTime()" class="px-3 py-1 rounded bg-gradient-to-b from-sky-100 to-sky-200 hover:from-sky-200 hover:to-sky-300 border border-sky-500 text-sky-900 font-extrabold text-xs flex items-center gap-1 shadow-xs">
+                                        <span>✏️</span>
+                                        <span>取量測</span>
+                                    </button>
+                                    <button type="button" onclick="submitHisVitalSigns()" class="px-3.5 py-1 rounded bg-gradient-to-b from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-extrabold text-xs shadow-xs">
+                                        💾 全部存檔並帶入 TPR CURVE
+                                    </button>
                                 </div>
                             </div>
-                            <div class="bg-white rounded-xl border border-slate-200 p-2">
-                                <canvas id="tpr-chart-canvas" width="560" height="220" class="w-full h-auto"></canvas>
-                            </div>
+
+                            <!-- 表格化輸入列 -->
+                            <form id="his-vitals-form" onsubmit="event.preventDefault(); submitHisVitalSigns();" class="divide-y divide-[#c8d4e3] text-xs sm:text-[13px]">
+                                <!-- 第 1 列：日期與時間 -->
+                                <div class="his-row px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-3">
+                                        <label class="font-bold text-slate-700">日　期：</label>
+                                        <input type="text" id="his-v-date" class="his-input w-28 text-center">
+                                        <label class="font-bold text-slate-700 ml-2">時　間：</label>
+                                        <input type="text" id="his-v-time" class="his-input w-20 text-center">
+                                    </div>
+                                    <span class="text-[11px] text-slate-500">提示：點擊右側「帶入護理」可即時寫入紀錄並切換檢視 TPR CURVE 體溫單</span>
+                                </div>
+
+                                <!-- 第 2 列：體溫 -->
+                                <div class="his-row px-3 py-2 flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                                        <label class="font-bold text-slate-800 w-14 shrink-0">體　溫：</label>
+                                        <select id="his-v-temp-site" class="his-input">
+                                            <option value="耳">耳</option>
+                                            <option value="額">額</option>
+                                            <option value="口">口</option>
+                                            <option value="腋">腋</option>
+                                        </select>
+                                        <input type="number" step="0.1" min="33" max="43" id="his-v-temp" placeholder="36.8" class="his-input w-20 text-center">
+                                        <span class="font-bold text-slate-700">°C</span>
+                                        <button type="button" onclick="toggleUnmeasured(this, 'his-v-temp')" class="his-btn-unmeasured">量不到</button>
+                                        <label class="font-bold text-slate-700 ml-2">體溫備註</label>
+                                        <input type="text" id="his-v-temp-note" class="his-input flex-1 min-w-[140px]">
+                                    </div>
+                                    <button type="button" onclick="submitHisVitalSigns('體溫')" class="his-btn-bring">帶入護理</button>
+                                </div>
+
+                                <!-- 第 3 列：脈搏 -->
+                                <div class="his-row px-3 py-2 flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                                        <label class="font-bold text-slate-800 w-14 shrink-0">脈　搏：</label>
+                                        <select id="his-v-pulse-site" class="his-input">
+                                            <option value="橈動脈">橈動脈</option>
+                                            <option value="心尖脈">心尖脈</option>
+                                            <option value="頸動脈">頸動脈</option>
+                                        </select>
+                                        <input type="number" min="20" max="240" id="his-v-pulse" placeholder="78" class="his-input w-20 text-center">
+                                        <span class="font-bold text-slate-700">beats/分</span>
+                                        <button type="button" onclick="toggleUnmeasured(this, 'his-v-pulse')" class="his-btn-unmeasured">量不到</button>
+                                        <label class="font-bold text-slate-700 ml-2">脈搏備註</label>
+                                        <input type="text" id="his-v-pulse-note" class="his-input flex-1 min-w-[140px]">
+                                    </div>
+                                    <button type="button" onclick="submitHisVitalSigns('脈搏')" class="his-btn-bring">帶入護理</button>
+                                </div>
+
+                                <!-- 第 4 列：呼吸 -->
+                                <div class="his-row px-3 py-2 flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                                        <label class="font-bold text-slate-800 w-14 shrink-0">呼　吸：</label>
+                                        <input type="number" min="6" max="60" id="his-v-resp" placeholder="16" class="his-input w-20 text-center">
+                                        <span class="font-bold text-slate-700">次/分</span>
+                                        <button type="button" onclick="toggleUnmeasured(this, 'his-v-resp')" class="his-btn-unmeasured">量不到</button>
+                                        <label class="font-bold text-slate-700 ml-2">呼吸備註</label>
+                                        <input type="text" id="his-v-resp-note" class="his-input flex-1 min-w-[160px]">
+                                    </div>
+                                    <button type="button" onclick="submitHisVitalSigns('呼吸')" class="his-btn-bring">帶入護理</button>
+                                </div>
+
+                                <!-- 第 5 列：血壓 (NBP + 自動計算 MAP) -->
+                                <div class="his-row px-3 py-2 flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                                        <label class="font-bold text-slate-800 w-14 shrink-0">血　壓：</label>
+                                        <select id="his-v-bp-type" class="his-input">
+                                            <option value="NBP">NBP</option>
+                                            <option value="ABP">ABP</option>
+                                        </select>
+                                        <input type="number" min="40" max="260" id="his-v-sbp" oninput="calcHisMap()" placeholder="120" class="his-input w-16 text-center">
+                                        <span class="font-black text-slate-700">/</span>
+                                        <input type="number" min="20" max="160" id="his-v-dbp" oninput="calcHisMap()" placeholder="80" class="his-input w-16 text-center">
+                                        <span class="font-bold text-slate-700">mmHg</span>
+                                        <button type="button" onclick="toggleUnmeasured(this, 'his-v-sbp')" class="his-btn-unmeasured">量不到</button>
+                                        <label class="font-bold text-slate-700 ml-1">MAP：</label>
+                                        <input type="text" id="his-v-map" readonly class="his-input w-14 text-center bg-slate-100 text-slate-600">
+                                        <span class="font-bold text-slate-700">mmHg</span>
+                                        <label class="font-bold text-slate-700 ml-1">血壓備註</label>
+                                        <input type="text" id="his-v-bp-note" class="his-input flex-1 min-w-[110px]">
+                                    </div>
+                                    <button type="button" onclick="submitHisVitalSigns('血壓')" class="his-btn-bring">帶入護理</button>
+                                </div>
+
+                                <!-- 第 6 列：SPO2 -->
+                                <div class="his-row px-3 py-2 flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                                        <label class="font-bold text-slate-800 w-14 shrink-0">SPO2 ：</label>
+                                        <input type="number" min="50" max="100" id="his-v-spo2" placeholder="98" class="his-input w-20 text-center">
+                                        <span class="font-bold text-slate-700">%</span>
+                                        <button type="button" onclick="toggleUnmeasured(this, 'his-v-spo2')" class="his-btn-unmeasured">量不到</button>
+                                        <label class="font-bold text-slate-700 ml-2">SPO2備註</label>
+                                        <input type="text" id="his-v-spo2-note" class="his-input flex-1 min-w-[160px]">
+                                    </div>
+                                    <button type="button" onclick="submitHisVitalSigns('SPO2')" class="his-btn-bring">帶入護理</button>
+                                </div>
+
+                                <!-- 第 7 列：ICP 與 CPP -->
+                                <div class="his-row px-3 py-2 flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                                        <label class="font-bold text-slate-800 w-14 shrink-0">ICP ：</label>
+                                        <input type="number" id="his-v-icp" class="his-input w-20 text-center">
+                                        <span class="font-bold text-slate-700">mmHg</span>
+                                        <button type="button" onclick="toggleUnmeasured(this, 'his-v-icp')" class="his-btn-unmeasured">量不到</button>
+                                        <label class="font-bold text-slate-700 ml-2">CPP ：</label>
+                                        <input type="number" id="his-v-cpp" class="his-input w-20 text-center">
+                                    </div>
+                                    <button type="button" onclick="submitHisVitalSigns('ICP/CPP')" class="his-btn-bring">帶入護理</button>
+                                </div>
+
+                                <!-- 第 8 列：疼痛評估 -->
+                                <div class="his-row px-3 py-2 flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                                        <label class="font-bold text-slate-800 shrink-0">疼痛評估：</label>
+                                        <button type="button" onclick="selectPainScale(this, '意識清楚且具溝通能力的病人')" class="his-pain-pill active">意識清楚且具溝通能力的病人</button>
+                                        <button type="button" onclick="selectPainScale(this, '意識不清或無法溝通的病人')" class="his-pain-pill">意識不清或無法溝通的病人</button>
+                                        <button type="button" onclick="selectPainScale(this, '重症')" class="his-pain-pill">重症</button>
+                                        <label class="font-bold text-slate-700 ml-2">指數：</label>
+                                        <input type="number" min="0" max="10" id="his-v-pain" value="0" class="his-input w-14 text-center">
+                                    </div>
+                                    <button type="button" onclick="submitHisVitalSigns('疼痛評估')" class="his-btn-bring">帶入護理</button>
+                                </div>
+
+                                <!-- 第 9 列：CVP 與大便次數 -->
+                                <div class="his-row px-3 py-2 flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-3 flex-1">
+                                        <label class="font-bold text-slate-800">CVP ：</label>
+                                        <input type="text" id="his-v-cvp" class="his-input w-16 text-center">
+                                        <span class="font-bold text-slate-700">mmHg</span>
+                                        <label class="font-bold text-slate-800 ml-3">大便次數：</label>
+                                        <input type="number" min="0" max="20" id="his-v-stool" class="his-input w-14 text-center">
+                                        <span class="text-slate-600">次(前一天)</span>
+                                        <label class="font-bold text-slate-800 ml-2">性狀顏色：</label>
+                                        <input type="text" id="his-v-stool-color" placeholder="黃褐色成形" class="his-input w-24">
+                                    </div>
+                                    <button type="button" onclick="submitHisVitalSigns('排泄')" class="his-btn-bring">帶入護理</button>
+                                </div>
+
+                                <!-- 第 10 列：身高、體重與自動計算 BMI -->
+                                <div class="his-row px-3 py-2 flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                                        <label class="font-bold text-slate-800">身　高：</label>
+                                        <input type="number" step="0.1" id="his-v-height" oninput="calcHisBmi()" placeholder="165" class="his-input w-16 text-center">
+                                        <span class="font-bold text-slate-700">cm</span>
+                                        <label class="font-bold text-slate-800 ml-2">體　重：</label>
+                                        <input type="number" step="0.1" id="his-v-weight" oninput="calcHisBmi()" placeholder="60" class="his-input w-16 text-center">
+                                        <span class="font-bold text-slate-700">kg</span>
+                                        <label class="font-bold text-slate-800 ml-2">BMI：</label>
+                                        <input type="text" id="his-v-bmi" readonly class="his-input w-16 text-center bg-slate-100 text-slate-700">
+                                    </div>
+                                    <button type="button" onclick="submitHisVitalSigns('身高體重')" class="his-btn-bring">帶入護理</button>
+                                </div>
+                            </form>
                         </div>
 
-                        <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200">
-                            <p class="text-xs text-slate-600 font-medium">確認數據無誤後，即可前往禮物核銷區領取獎勵</p>
-                            <button onclick="switchView('gift')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow transition active:scale-95">
-                                🎁 完成測量，前往第 4 步：領取禮物 ➔
-                            </button>
+                        <!-- 分頁 B：TPR CURVE 臨床標準體溫單網格圖（1:1 還原截圖設計） -->
+                        <div id="his-panel-curve" class="hidden bg-white">
+                            <!-- 頂部工具列：前一天 / 前一週 / 日期 / 後一週 / 後一天 / 列印 / 護理註記 / 家系圖 / 生命徵象 -->
+                            <div class="px-3 py-2 bg-[#edf3fa] border-b border-[#b8cae0] flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" onclick="showToast('已顯示最近 7 日體溫單紀錄', 'info')" class="his-curve-toolbar-btn">前一天</button>
+                                    <button type="button" onclick="showToast('已顯示最近 7 日體溫單紀錄', 'info')" class="his-curve-toolbar-btn">前一週</button>
+                                    <input type="text" id="his-curve-date-selector" value="115/11/18" class="his-input w-28 text-center">
+                                    <button type="button" class="his-curve-toolbar-btn cyan">後一週</button>
+                                    <button type="button" class="his-curve-toolbar-btn cyan">後一天</button>
+                                    <button type="button" onclick="window.print()" class="his-curve-toolbar-btn orange">列印</button>
+                                    <button type="button" onclick="showToast('護理註記已同步儲存', 'info')" class="his-curve-toolbar-btn peach">護理註記</button>
+                                    <button type="button" class="his-curve-toolbar-btn peach">家系圖</button>
+                                    <button type="button" onclick="switchHisSubTab('vitals')" class="his-curve-toolbar-btn peach">生命徵象 (返回輸入)</button>
+                                </div>
+                            </div>
+
+                            <!-- 臨床標準四色網格體溫單 Canvas -->
+                            <div class="p-2 sm:p-3 overflow-x-auto bg-white">
+                                <canvas id="tpr-chart-canvas" width="960" height="440" class="min-w-[780px] w-full h-auto border border-blue-900"></canvas>
+                            </div>
+
+                            <!-- 歷史生命徵象紀錄明細表 -->
+                            <div class="px-3 pb-4">
+                                <div class="border border-slate-300 rounded-lg overflow-hidden">
+                                    <div class="bg-[#d7e4f2] px-3 py-1.5 text-xs font-extrabold text-slate-800 flex justify-between items-center">
+                                        <span>📋 本床病人生命徵象護理紀錄明細</span>
+                                        <span class="text-[11px] text-blue-800">R● 呼吸(藍) ｜ P● 脈搏(紅) ｜ T● 體溫(藍) ｜ 痛● 疼痛指數(綠)</span>
+                                    </div>
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full text-xs text-left">
+                                            <thead class="bg-slate-100 border-b border-slate-200 text-slate-600">
+                                                <tr>
+                                                    <th class="py-2 px-3">時間</th>
+                                                    <th class="py-2 px-3">體溫 (T)</th>
+                                                    <th class="py-2 px-3">脈搏 (P)</th>
+                                                    <th class="py-2 px-3">呼吸 (R)</th>
+                                                    <th class="py-2 px-3">血壓 (mmHg)</th>
+                                                    <th class="py-2 px-3">疼痛指數</th>
+                                                    <th class="py-2 px-3">SPO2</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="his-history-table-body" class="divide-y divide-slate-100"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -380,7 +732,7 @@
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">活動禮物核銷與領取確認</h2>
                     </div>
                     <button onclick="switchView('nis-station')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-                        ← 返回病人白板
+                        ← 返回 VitalSigns 系統
                     </button>
                 </div>
 
@@ -442,35 +794,35 @@
 
     <!-- ==================== 彈窗 1：學生證掃描與報到登入 Modal ==================== -->
     <div id="modal-student-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 animate-fade-in">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
             <div class="text-center">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
                     <span>🎯</span>
                     <span>任務抽取結果</span>
                 </span>
                 <h3 id="modal-task-result" class="text-2xl font-black text-sky-800 mt-2">護理技術-量血壓</h3>
-                <p class="text-xs text-slate-500 mt-1">請掃描學生證條碼或輸入學號完成報到</p>
+                <p class="text-xs text-slate-500 mt-1">支援「iPad 後鏡頭相機」或「實體條碼掃描槍」讀取學生證</p>
             </div>
 
-            <!-- 開啟相機掃描按鈕 -->
+            <!-- 方式 1：開啟 iPad 後鏡頭相機掃描 -->
             <button onclick="openCameraScanner('student')" class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-95">
                 <span>📷</span>
-                <span>開啟相機掃描學生證條碼</span>
+                <span>方式 1：開啟 iPad 後鏡頭掃描學生證</span>
             </button>
 
             <div class="relative my-5 flex items-center justify-center">
                 <div class="border-t border-slate-200 w-full"></div>
-                <span class="bg-white px-3 text-xs font-bold text-slate-400 shrink-0">或手動確認 / 輸入</span>
+                <span class="bg-white px-3 text-xs font-bold text-slate-400 shrink-0">方式 2：實體條碼槍掃描 / 手動輸入</span>
                 <div class="border-t border-slate-200 w-full"></div>
             </div>
 
-            <form onsubmit="submitStudentLogin(event)" class="space-y-4">
+            <form id="form-student-login" onsubmit="submitStudentLogin(event)" class="space-y-4">
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="block text-xs font-bold text-slate-700">學號 (Student ID) *</label>
-                        <span class="text-[11px] font-bold text-amber-600">⚠️ 若用掃描槍請切換為英文輸入法</span>
+                        <label class="block text-xs font-bold text-slate-700">🔫 學號 (Student ID) *</label>
+                        <span class="text-[11px] font-bold text-amber-600">⚠️ 條碼槍請保持英文輸入法</span>
                     </div>
-                    <input type="text" id="input-student-id" required inputmode="latin" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" style="ime-mode: disabled;" oninput="handleStudentIdTyping(this)" placeholder="請掃描或輸入英數字學號" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-sm uppercase focus:ring-2 focus:ring-sky-500 outline-none">
+                    <input type="text" id="input-student-id" required inputmode="latin" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" style="ime-mode: disabled;" oninput="handleStudentIdTyping(this)" placeholder="游標已自動聚焦，可直接用條碼槍掃描" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-300 bg-sky-50/40 font-mono font-bold text-sm uppercase focus:ring-2 focus:ring-sky-500 outline-none">
                 </div>
 
                 <div>
@@ -490,13 +842,13 @@
         </div>
     </div>
 
-    <!-- ==================== 彈窗 2：iPad 高解析度相機條碼 / QR Code 掃描器 ==================== -->
+    <!-- ==================== 彈窗 2：iPad 後鏡頭高解析度條碼 / QR Code 掃描器 ==================== -->
     <div id="modal-camera-scanner" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 id="scanner-modal-title" class="text-base sm:text-lg font-black text-slate-900">📷 掃描條碼 / QR Code</h3>
-                    <p class="text-xs text-slate-500">請將條碼對準框線中央，保持約 15–20 公分距離</p>
+                    <h3 id="scanner-modal-title" class="text-base sm:text-lg font-black text-slate-900">📷 iPad 後鏡頭掃描</h3>
+                    <p id="scanner-modal-hint" class="text-xs text-slate-500">已預設開啟後置主鏡頭，請將條碼或 QR Code 對準框線中央</p>
                 </div>
                 <button onclick="closeCameraScanner()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
             </div>
@@ -510,7 +862,7 @@
             <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
                 <button onclick="switchCameraFacing()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5">
                     <span>🔄</span>
-                    <span>切換前/後鏡頭</span>
+                    <span id="btn-camera-facing-label">目前：後鏡頭（點此切換）</span>
                 </button>
                 <button onclick="closeCameraScanner()" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">
                     關閉相機
@@ -519,19 +871,7 @@
         </div>
     </div>
 
-    <!-- ==================== 彈窗 3：病人手圈 QR Code 檢視/列印 Modal ==================== -->
-    <div id="modal-patient-qr" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
-            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">病人手圈識別條碼</span>
-            <h3 id="qr-modal-patient-name" class="text-xl font-black text-slate-900 mt-2">01床 王大明</h3>
-            <p id="qr-modal-patient-info" class="text-xs text-slate-500 mt-0.5">病歷號：P001 ｜ 性別：男 ｜ 68歲</p>
-            <div id="qrcode-display-box" class="my-5 flex justify-center p-4 bg-white rounded-2xl border-2 border-dashed border-slate-200"></div>
-            <p class="text-[11px] text-slate-400 mb-4">可使用 iPad 相機掃描此 QR Code 進行三讀五對</p>
-            <button onclick="closePatientQrModal()" class="w-full py-2.5 rounded-xl bg-slate-800 text-white font-bold text-sm">關閉視窗</button>
-        </div>
-    </div>
-
-    <!-- ==================== 彈窗 4：老師後台密碼驗證 Modal ==================== -->
+    <!-- ==================== 彈窗 3：老師後台密碼驗證 Modal ==================== -->
     <div id="modal-admin-auth" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
             <div class="w-12 h-12 rounded-2xl bg-slate-800 text-white flex items-center justify-center text-xl mx-auto mb-3">🔐</div>
@@ -547,16 +887,16 @@
         </div>
     </div>
 
-    <!-- ==================== 彈窗 5：老師後台設定中心 (完整 5 大分頁) ==================== -->
+    <!-- ==================== 彈窗 4：老師後台設定中心 (完整 5 大分頁) ==================== -->
     <div id="modal-admin-panel" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-2 sm:p-4">
-        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
             <!-- 後台頂部標題 -->
             <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2.5">
                     <span class="text-xl">⚙️</span>
                     <div>
                         <h3 class="font-black text-base sm:text-lg">老師後台教學設定中心</h3>
-                        <p class="text-[11px] text-slate-400">可自訂活動名稱、轉盤機率、學生證名單、6床病人資料與雲端連線</p>
+                        <p class="text-[11px] text-slate-400">可自訂活動名稱、轉盤機率、學生證名單、6床病人手圈QR與雲端連線</p>
                     </div>
                 </div>
                 <button onclick="closeAdminPanel()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold">儲存並關閉 ✕</button>
@@ -600,7 +940,7 @@
                     </button>
                 </div>
 
-                <!-- 分頁 2：學生證名單管理（支援單筆編輯與 Excel 批次匯入） -->
+                <!-- 分頁 2：學生證名單管理 -->
                 <div id="admin-tab-2" class="admin-tab-content hidden space-y-5">
                     <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
                         <h4 class="text-xs font-extrabold text-indigo-900 mb-2">📋 批次匯入學生名單（可直接從 Excel 複製「學號 + 姓名」兩欄貼上）</h4>
@@ -637,10 +977,10 @@
                     </div>
                 </div>
 
-                <!-- 分頁 3：6床病人與手圈 QR Code 設定 -->
+                <!-- 分頁 3：6床病人與手圈 QR Code（直接呈現於卡片內，無額外彈窗） -->
                 <div id="admin-tab-3" class="admin-tab-content hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <p class="text-xs text-slate-600">可即時檢視 6 床模擬病人手圈 QR Code（內容為病歷號），並可編輯病人基本資料與診斷。</p>
+                        <p class="text-xs text-slate-600">6 床病人手圈 QR Code 直接顯示於每張資料卡右側（可直接用 iPad 後鏡頭掃描測試，修改病歷號即時同步更新）。</p>
                         <div class="flex items-center gap-2">
                             <button onclick="printAllPatientQRs()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-sm">🖨️ 列印全部手圈 QR</button>
                             <button onclick="saveAdminPatients()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm">💾 儲存病人資料</button>
@@ -678,7 +1018,7 @@
                 <div id="admin-tab-5" class="admin-tab-content hidden space-y-5">
                     <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
                         <h4 class="text-xs font-extrabold text-emerald-900">☁️ Google Apps Script 雲端試算表自動同步網址</h4>
-                        <p class="text-[11px] text-emerald-800">學生報到、TPR 測量存檔與禮品核銷時，系統會自動將資料即時寫入此試算表。</p>
+                        <p class="text-[11px] text-emerald-800">學生報到、VitalSigns 測量存檔與禮品核銷時，系統會自動將資料即時寫入此試算表。</p>
                         <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2.5 rounded-xl border border-emerald-300 text-xs font-mono bg-white">
                         <button onclick="saveAdminSettings()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">💾 儲存雲端網址</button>
                     </div>
@@ -697,7 +1037,7 @@
     </div>
 
     <!-- 頁尾著作權宣告 -->
-    <footer class="mt-10 py-5 border-t border-sky-100 bg-white/70 backdrop-blur-sm">
+    <footer class="mt-8 py-4 border-t border-sky-100 bg-white/75 backdrop-blur-sm">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-xs sm:text-sm font-bold text-slate-600 tracking-wide">
                 &copy; 2026–2027 陳睿婕 設計開發 | 長庚科技大學嘉義分部護理系
@@ -713,7 +1053,7 @@
 
         const defaultConfig = {
             activityTitle: "護理臨床技術闖關系統",
-            activitySubtitle: "結合條碼掃描報到、病人手圈辨識與臨床生命徵象（TPR）電子化紀錄，體驗智慧護理資訊系統作業流程。",
+            activitySubtitle: "結合條碼掃描報到、病人手圈辨識與臨床生命徵象（VitalSigns）電子化紀錄，體驗智慧護理資訊系統作業流程。",
             adminPassword: "nursing2026",
             gasUrl: DEFAULT_GAS_URL,
             giftAName: "護理週紀念小禮",
@@ -729,26 +1069,26 @@
                 { id: "F11201003", name: "王雅婷" }
             ],
             patients: [
-                { id: "P001", bed: "01床", name: "王大明", gender: "男", age: 68, diagnosis: "高血壓性心臟病", history: [{ time: "08:00", temp: 36.6, pulse: 74, resp: 16, sbp: 132, dbp: 82 }] },
-                { id: "P002", bed: "02床", name: "李美華", gender: "女", age: 54, diagnosis: "第二型糖尿病", history: [{ time: "08:00", temp: 36.8, pulse: 80, resp: 18, sbp: 124, dbp: 78 }] },
-                { id: "P003", bed: "03床", name: "張建國", gender: "男", age: 72, diagnosis: "慢性阻塞性肺病", history: [{ time: "08:00", temp: 37.1, pulse: 88, resp: 22, sbp: 138, dbp: 84 }] },
-                { id: "P004", bed: "04床", name: "陳淑芬", gender: "女", age: 45, diagnosis: "急性腎盂腎炎", history: [{ time: "08:00", temp: 38.2, pulse: 96, resp: 20, sbp: 118, dbp: 74 }] },
-                { id: "P005", bed: "05床", name: "林志明", gender: "男", age: 61, diagnosis: "冠狀動脈疾病", history: [{ time: "08:00", temp: 36.5, pulse: 70, resp: 16, sbp: 126, dbp: 76 }] },
-                { id: "P006", bed: "06床", name: "黃秀英", gender: "女", age: 79, diagnosis: "肺炎住院觀察", history: [{ time: "08:00", temp: 37.6, pulse: 92, resp: 21, sbp: 130, dbp: 80 }] }
+                { id: "P001", bed: "01床", name: "王大明", gender: "男", age: 68, blood: "O", diagnosis: "高血壓性心臟病", history: [{ time: "08:00", temp: 36.6, pulse: 74, resp: 16, sbp: 132, dbp: 82, pain: 0, spo2: 98 }] },
+                { id: "P002", bed: "02床", name: "李美華", gender: "女", age: 54, blood: "A", diagnosis: "第二型糖尿病", history: [{ time: "08:00", temp: 36.8, pulse: 80, resp: 18, sbp: 124, dbp: 78, pain: 1, spo2: 99 }] },
+                { id: "P003", bed: "03床", name: "張建國", gender: "男", age: 72, blood: "B", diagnosis: "慢性阻塞性肺病", history: [{ time: "08:00", temp: 37.1, pulse: 88, resp: 22, sbp: 138, dbp: 84, pain: 2, spo2: 93 }] },
+                { id: "P004", bed: "04床", name: "陳淑芬", gender: "女", age: 45, blood: "AB", diagnosis: "急性腎盂腎炎", history: [{ time: "08:00", temp: 38.2, pulse: 96, resp: 20, sbp: 118, dbp: 74, pain: 3, spo2: 98 }] },
+                { id: "P005", bed: "05床", name: "林志明", gender: "男", age: 61, blood: "O", diagnosis: "冠狀動脈疾病", history: [{ time: "08:00", temp: 36.5, pulse: 70, resp: 16, sbp: 126, dbp: 76, pain: 0, spo2: 97 }] },
+                { id: "P006", bed: "06床", name: "黃秀英", gender: "女", age: 79, blood: "A", diagnosis: "肺炎住院觀察", history: [{ time: "08:00", temp: 37.6, pulse: 92, resp: 21, sbp: 130, dbp: 80, pain: 1, spo2: 95 }] }
             ],
-            giftRecords: {}, // { studentId: { giftA: "09:15", giftB: null } }
+            giftRecords: {},
             logs: []
         };
 
         let appConfig = loadConfig();
-        let currentStudent = null; // { id, name, task }
+        let currentStudent = null;
         let currentTask = "護理技術-量血壓";
-        let selectedPatientId = null;
+        let selectedPatientId = "P001";
         let wheelRotation = 0;
         let isSpinning = false;
         let html5QrCode = null;
-        let scannerMode = "student"; // 'student' or 'patient'
-        let currentFacingMode = "environment";
+        let scannerMode = "student";
+        let currentFacingMode = "environment"; // 預設強制使用 iPad 後鏡頭
 
         function loadConfig() {
             try {
@@ -773,7 +1113,12 @@
         window.addEventListener("DOMContentLoaded", () => {
             applyConfigToUI();
             drawWheel();
-            renderPatientBoard();
+            if (appConfig.patients && appConfig.patients.length > 0) {
+                selectedPatientId = appConfig.patients[0].id;
+            }
+            renderHisPatientSidebar();
+            selectHisPatient(selectedPatientId);
+            fillCurrentDateTime();
         });
 
         function applyConfigToUI() {
@@ -793,18 +1138,15 @@
             const radius = center - 8;
             const items = appConfig.wheelItems || defaultConfig.wheelItems;
             const count = items.length;
-            const sliceAngle = (2 * Math.PI) / count; // 視覺上完全平均等分
+            const sliceAngle = (2 * Math.PI) / count;
 
             ctx.clearRect(0, 0, size, size);
-
-            // 起始角度從正上方 (-90度 = -Math.PI/2) 開始順時針繪製
             const startOffset = -Math.PI / 2;
 
             items.forEach((item, i) => {
                 const startAngle = startOffset + i * sliceAngle;
                 const endAngle = startAngle + sliceAngle;
 
-                // 繪製扇形
                 ctx.beginPath();
                 ctx.moveTo(center, center);
                 ctx.arc(center, center, radius, startAngle, endAngle);
@@ -812,12 +1154,10 @@
                 ctx.fillStyle = item.color || ["#0277bd", "#f39c12", "#ec407a"][i % 3];
                 ctx.fill();
 
-                // 白色分隔線
                 ctx.lineWidth = 4;
                 ctx.strokeStyle = "#ffffff";
                 ctx.stroke();
 
-                // 扇形內切線方向文字（不顯示機率數字）
                 ctx.save();
                 const midAngle = startAngle + sliceAngle / 2;
                 const textRadius = radius * 0.64;
@@ -829,7 +1169,6 @@
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
 
-                // 每行最多 10 字自動換行
                 const text = item.label || "";
                 const lines = [];
                 for (let idx = 0; idx < text.length; idx += 10) {
@@ -860,7 +1199,6 @@
                 }
             }
 
-            // 計算旋轉角度，使 chosenIndex 扇形中央停在正上方指針處
             const sliceDeg = 360 / items.length;
             const targetSliceCenter = chosenIndex * sliceDeg + sliceDeg / 2;
             const stopAngle = (360 - targetSliceCenter) % 360;
@@ -887,7 +1225,16 @@
             document.getElementById("view-" + viewName).classList.remove("hidden");
 
             if (viewName === "nis-station") {
-                renderPatientBoard();
+                renderHisPatientSidebar();
+                if (!selectedPatientId && appConfig.patients.length > 0) {
+                    selectedPatientId = appConfig.patients[0].id;
+                }
+                selectHisPatient(selectedPatientId);
+                fillCurrentDateTime();
+                setTimeout(() => {
+                    const gunInput = document.getElementById("patient-scanner-gun-input");
+                    if (gunInput) gunInput.focus();
+                }, 150);
             } else if (viewName === "gift") {
                 updateGiftStationUI();
             }
@@ -912,7 +1259,7 @@
             }, 3500);
         }
 
-        // ==================== 4. 學生證掃描與報到（含中文輸入法防呆） ====================
+        // ==================== 4. 學生證雙模式掃描（相機 + 實體條碼槍 + 自動辨識） ====================
         function openStudentLoginModal(taskName) {
             currentTask = taskName;
             document.getElementById("modal-task-result").textContent = taskName;
@@ -933,7 +1280,6 @@
 
         function handleStudentIdTyping(el) {
             const raw = el.value;
-            // 偵測是否誤開中文注音輸入法（包含中文字或注音符號）
             if (/[\u4e00-\u9fa5\u3100-\u312f]/.test(raw)) {
                 showToast("⚠️ 偵測到中文輸入法！請先將鍵盤切換為「英文 (ABC)」再重新掃描學號", "warning");
                 el.value = raw.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
@@ -942,7 +1288,6 @@
             const cleaned = raw.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
             el.value = cleaned;
 
-            // 即時比對學生名單自動帶出姓名
             const matched = (appConfig.students || []).find(s => s.id.toUpperCase() === cleaned);
             if (matched && matched.name) {
                 document.getElementById("input-student-name").value = matched.name;
@@ -950,7 +1295,7 @@
         }
 
         function submitStudentLogin(e) {
-            e.preventDefault();
+            if (e) e.preventDefault();
             const idVal = document.getElementById("input-student-id").value.trim().toUpperCase();
             if (!idVal) {
                 showToast("請輸入或掃描學號", "warning");
@@ -968,13 +1313,13 @@
                 task: currentTask
             };
 
-            // 更新頂部學號標籤
             const badge = document.getElementById("header-student-badge");
             badge.classList.remove("hidden");
             badge.classList.add("flex");
             document.getElementById("header-student-text").textContent = `${idVal} ${nameVal}`;
+            document.getElementById("his-window-title").textContent =
+                `杏翔護理資訊系統[FrmTheseNisMain]-嘉義長庚科技大學-護理系 目前人員: ${idVal}-${nameVal}`;
 
-            // 紀錄報到並同步至 Google Sheet
             const logEntry = {
                 time: new Date().toLocaleTimeString("zh-TW", { hour12: false }),
                 action: "學生報到",
@@ -987,7 +1332,7 @@
             syncToGoogleSheet(logEntry);
 
             closeStudentLoginModal();
-            showToast(`✅ 歡迎 ${idVal} ${nameVal} 完成報到！請選擇病人開始量測`, "success");
+            showToast(`✅ 歡迎 ${idVal} ${nameVal} 完成報到！請掃描病人手圈開始量測`, "success");
             switchView("nis-station");
         }
 
@@ -999,305 +1344,575 @@
             switchView("home");
         }
 
-        // ==================== 5. 相機條碼 / QR Code 掃描器 ====================
+        // ==================== 5. iPad 後鏡頭相機掃描器 + 實體條碼槍共用邏輯 ====================
         function openCameraScanner(mode) {
             scannerMode = mode;
+            currentFacingMode = "environment"; // 預設強制開啟 iPad 後鏡頭
+            document.getElementById("btn-camera-facing-label").textContent = "目前：後鏡頭（點此切換）";
             document.getElementById("scanner-modal-title").textContent =
-                mode === "student" ? "📷 掃描學生證條碼" : "📷 掃描病人手圈 QR Code";
+                mode === "student" ? "📷 iPad 後鏡頭掃描學生證條碼" : "📷 iPad 後鏡頭掃描病人手圈 QR Code";
 
             const modal = document.getElementById("modal-camera-scanner");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
-            startQrScanner();
-        }
-
-        function startQrScanner() {
-            if (html5QrCode) {
-                html5QrCode.stop().catch(() => {});
-            }
-            html5QrCode = new Html5Qrcode("qr-reader");
-            html5QrCode.start(
-                { facingMode: currentFacingMode },
-                { fps: 12, qrbox: { width: 250, height: 180 } },
-                (decodedText) => {
-                    handleScanSuccess(decodedText.trim());
-                },
-                () => {}
-            ).catch(() => {
-                showToast("⚠️ 無法啟動相機，請確認瀏覽器已允許相機權限或改用條碼槍/手動輸入", "warning");
-            });
-        }
-
-        function switchCameraFacing() {
-            currentFacingMode = currentFacingMode === "environment" ? "user" : "environment";
-            startQrScanner();
+            setTimeout(() => startQrScanner(), 150);
         }
 
         function closeCameraScanner() {
             if (html5QrCode) {
-                html5QrCode.stop().catch(() => {});
+                html5QrCode.stop().then(() => {
+                    html5QrCode.clear();
+                    html5QrCode = null;
+                }).catch(() => {
+                    html5QrCode = null;
+                });
             }
             const modal = document.getElementById("modal-camera-scanner");
             modal.classList.add("hidden");
             modal.classList.remove("flex");
         }
 
-        function handleScanSuccess(codeText) {
-            closeCameraScanner();
-            const upperCode = codeText.toUpperCase();
+        function switchCameraFacing() {
+            currentFacingMode = currentFacingMode === "environment" ? "user" : "environment";
+            document.getElementById("btn-camera-facing-label").textContent =
+                currentFacingMode === "environment" ? "目前：後鏡頭（點此切換）" : "目前：前鏡頭（點此切換）";
+            startQrScanner();
+        }
+
+        function startQrScanner() {
+            const startEngine = () => {
+                html5QrCode = new Html5Qrcode("qr-reader", {
+                    formatsToSupport: [
+                        Html5QrcodeSupportedFormats.QR_CODE,
+                        Html5QrcodeSupportedFormats.CODE_128,
+                        Html5QrcodeSupportedFormats.CODE_39,
+                        Html5QrcodeSupportedFormats.CODABAR,
+                        Html5QrcodeSupportedFormats.EAN_13
+                    ],
+                    verbose: false
+                });
+
+                const config = {
+                    fps: 15,
+                    qrbox: scannerMode === "patient" ? { width: 240, height: 240 } : { width: 270, height: 150 },
+                    aspectRatio: 1.333334,
+                    videoConstraints: {
+                        facingMode: currentFacingMode,
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    }
+                };
+
+                html5QrCode.start(
+                    { facingMode: currentFacingMode },
+                    config,
+                    (decodedText) => {
+                        handleScanSuccess(decodedText.trim());
+                    },
+                    () => {}
+                ).catch(() => {
+                    showToast("⚠️ 無法啟動 iPad 後鏡頭，請確認網址為 HTTPS 且已允許相機權限，或改用實體條碼槍", "warning");
+                });
+            };
+
+            if (html5QrCode) {
+                html5QrCode.stop().then(() => {
+                    html5QrCode.clear();
+                    startEngine();
+                }).catch(() => startEngine());
+            } else {
+                startEngine();
+            }
+        }
+
+        function handleScanSuccess(rawText) {
+            const cleanCode = rawText.replace(/[^A-Za-z0-9\-]/g, "").toUpperCase();
+            if (!cleanCode) return;
 
             if (scannerMode === "student") {
+                closeCameraScanner();
                 const idInput = document.getElementById("input-student-id");
-                idInput.value = upperCode;
+                idInput.value = cleanCode;
                 handleStudentIdTyping(idInput);
-                showToast(`✅ 成功掃描學號：${upperCode}`, "success");
-            } else {
-                // 比對 6 床病人 ID 或床號
-                const patient = appConfig.patients.find(
-                    p => p.id.toUpperCase() === upperCode || p.bed.toUpperCase() === upperCode || upperCode.includes(p.id.toUpperCase())
-                );
-                if (patient) {
-                    showToast(`✅ 病人辨識成功：${patient.bed} ${patient.name}`, "success");
-                    selectPatientForTpr(patient.id);
+                showToast(`✅ iPad 後鏡頭已讀取學生證：${cleanCode}`, "success");
+                const matched = (appConfig.students || []).find(s => s.id.toUpperCase() === cleanCode);
+                if (matched) {
+                    submitStudentLogin();
+                }
+            } else if (scannerMode === "patient") {
+                const matchedPatient = appConfig.patients.find(p => p.id.toUpperCase() === cleanCode);
+                if (matchedPatient) {
+                    closeCameraScanner();
+                    selectHisPatient(matchedPatient.id);
+                    switchHisSubTab("vitals");
+                    showToast(`✅ 病人手圈辨識成功：${matchedPatient.bed} ${matchedPatient.name} (${matchedPatient.id})`, "success");
                 } else {
-                    showToast(`⚠️ 查無此手圈代碼 (${codeText})，請確認是否為本病房病人`, "error");
+                    showToast(`⚠️ 掃描到條碼「${cleanCode}」，但非本病房 6 床病人病歷號`, "warning");
                 }
             }
         }
 
-        // ==================== 6. 6 床病人電子白板與 TPR 趨勢圖 ====================
-        function renderPatientBoard() {
-            const grid = document.getElementById("patient-board-grid");
-            grid.innerHTML = "";
+        function handlePatientGunInput(el, isEnter = false) {
+            const raw = el.value;
+            if (/[\u4e00-\u9fa5\u3100-\u312f]/.test(raw)) {
+                showToast("⚠️ 偵測到中文輸入法！請切換為「英文 (ABC)」再掃描手圈", "warning");
+                el.value = "";
+                return;
+            }
+            const code = raw.replace(/[^A-Za-z0-9\-]/g, "").toUpperCase();
+            el.value = code;
+            const matched = appConfig.patients.find(p => p.id.toUpperCase() === code);
+            if (matched) {
+                el.value = "";
+                selectHisPatient(matched.id);
+                switchHisSubTab("vitals");
+                showToast(`✅ 條碼槍手圈辨識成功：${matched.bed} ${matched.name}`, "success");
+            } else if (isEnter && code.length > 0) {
+                showToast(`⚠️ 查無病歷號「${code}」，請確認病人手圈條碼`, "warning");
+                el.value = "";
+            }
+        }
+
+        // ==================== 6. 杏翔護理資訊系統 (VitalSigns & 1:1 臨床四色網格 TPR CURVE) ====================
+        function renderHisPatientSidebar() {
+            const tbody = document.getElementById("his-patient-sidebar-list");
+            if (!tbody) return;
+            tbody.innerHTML = "";
 
             appConfig.patients.forEach(p => {
-                const latest = p.history && p.history.length > 0 ? p.history[p.history.length - 1] : null;
-                const isFever = latest && latest.temp >= 37.5;
+                const isSelected = p.id === selectedPatientId;
+                const tr = document.createElement("tr");
+                tr.className = isSelected
+                    ? "bg-[#d9ead3] font-black text-blue-900 cursor-pointer"
+                    : "bg-white hover:bg-sky-50 text-slate-800 cursor-pointer";
+                tr.onclick = () => selectHisPatient(p.id);
 
-                const card = document.createElement("div");
-                card.className = "nis-card rounded-2xl p-5 hover:border-sky-400 transition cursor-pointer flex flex-col justify-between group";
-                card.onclick = (e) => {
-                    if (e.target.closest("button")) return;
-                    selectPatientForTpr(p.id);
-                };
-
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between">
-                            <span class="px-3 py-1 rounded-xl bg-sky-600 text-white font-black text-xs tracking-wider">${p.bed}</span>
-                            <button onclick="showPatientQrModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 text-xs font-bold transition">
-                                📲 手圈 QR
-                            </button>
-                        </div>
-                        <div class="mt-3 flex items-baseline gap-2">
-                            <h3 class="text-lg font-black text-slate-900 group-hover:text-sky-700 transition">${p.name}</h3>
-                            <span class="text-xs text-slate-500 font-medium">${p.gender} · ${p.age}歲 · ${p.id}</span>
-                        </div>
-                        <p class="text-xs text-slate-600 mt-1 font-medium">診斷：${p.diagnosis}</p>
-                    </div>
-
-                    <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
-                        <div class="p-2 rounded-xl ${isFever ? 'bg-rose-50 text-rose-700' : 'bg-slate-50 text-slate-700'}">
-                            <span class="block text-[10px] text-slate-400 font-bold">體溫</span>
-                            <span class="text-xs font-black">${latest ? latest.temp + '°C' : '-'}</span>
-                        </div>
-                        <div class="p-2 rounded-xl bg-slate-50 text-slate-700">
-                            <span class="block text-[10px] text-slate-400 font-bold">脈搏</span>
-                            <span class="text-xs font-black">${latest ? latest.pulse : '-'}</span>
-                        </div>
-                        <div class="p-2 rounded-xl bg-slate-50 text-slate-700">
-                            <span class="block text-[10px] text-slate-400 font-bold">血壓</span>
-                            <span class="text-xs font-black">${latest ? latest.sbp + '/' + latest.dbp : '-'}</span>
-                        </div>
-                    </div>
+                tr.innerHTML = `
+                    <td class="py-2 px-2 border-r border-[#cbd8e8] font-mono ${isSelected ? 'text-emerald-800' : ''}">${p.bed.replace('床','')}</td>
+                    <td class="py-2 px-2">${p.name}</td>
                 `;
-                grid.appendChild(card);
+                tbody.appendChild(tr);
             });
         }
 
-        function selectPatientForTpr(patientId) {
+        function selectHisPatient(patientId) {
             selectedPatientId = patientId;
-            const patient = appConfig.patients.find(p => p.id === patientId);
-            if (!patient) return;
+            const p = appConfig.patients.find(item => item.id === patientId) || appConfig.patients[0];
+            if (!p) return;
+            selectedPatientId = p.id;
 
-            document.getElementById("tpr-selected-patient-title").textContent =
-                `${patient.bed} ${patient.name} (病歷號: ${patient.id})`;
-            document.getElementById("tpr-selected-patient-diag").textContent =
-                `性別：${patient.gender} ｜ 年齡：${patient.age}歲 ｜ 診斷：${patient.diagnosis}`;
+            document.getElementById("his-banner-id").textContent = p.id;
+            document.getElementById("his-banner-name").textContent = p.name;
+            document.getElementById("his-banner-demo").textContent = `( ${p.gender} , ${p.age} , ${p.blood || 'O'} )`;
+            document.getElementById("his-banner-bed").textContent = p.bed;
+            document.getElementById("his-banner-diag").textContent = `主診斷：${p.diagnosis}`;
 
-            // 清空表單
-            document.getElementById("form-tpr-entry").reset();
-            document.getElementById("tpr-pain-val").textContent = "0 分";
-
-            const panel = document.getElementById("tpr-workspace-panel");
-            panel.classList.remove("hidden");
-            drawTprChart(patient);
-            panel.scrollIntoView({ behavior: "smooth", block: "start" });
+            renderHisPatientSidebar();
+            drawClinicalTprSheet(p);
+            renderHisHistoryTable(p);
         }
 
-        function closeTprPanel() {
-            document.getElementById("tpr-workspace-panel").classList.add("hidden");
-            selectedPatientId = null;
+        function switchHisSubTab(tab) {
+            const vitalsPanel = document.getElementById("his-panel-vitals");
+            const curvePanel = document.getElementById("his-panel-curve");
+            const btnVitals = document.getElementById("his-subtab-btn-vitals");
+            const btnCurve = document.getElementById("his-subtab-btn-curve");
+
+            if (tab === "vitals") {
+                vitalsPanel.classList.remove("hidden");
+                curvePanel.classList.add("hidden");
+                btnVitals.classList.add("active");
+                btnCurve.classList.remove("active");
+            } else {
+                vitalsPanel.classList.add("hidden");
+                curvePanel.classList.remove("hidden");
+                btnVitals.classList.remove("active");
+                btnCurve.classList.add("active");
+                const p = appConfig.patients.find(item => item.id === selectedPatientId);
+                if (p) {
+                    drawClinicalTprSheet(p);
+                    renderHisHistoryTable(p);
+                }
+            }
         }
 
-        function submitTprRecord(e) {
-            e.preventDefault();
-            if (!selectedPatientId) return;
+        function fillCurrentDateTime() {
+            const now = new Date();
+            const rocYear = now.getFullYear() - 1911;
+            const mm = String(now.getMonth() + 1).padStart(2, "0");
+            const dd = String(now.getDate()).padStart(2, "0");
+            const hh = String(now.getHours()).padStart(2, "0");
+            const min = String(now.getMinutes()).padStart(2, "0");
+            const dateStr = `${rocYear}/${mm}/${dd}`;
+            document.getElementById("his-v-date").value = dateStr;
+            document.getElementById("his-v-time").value = `${hh}:${min}`;
+            const curveDateEl = document.getElementById("his-curve-date-selector");
+            if (curveDateEl) curveDateEl.value = dateStr;
+        }
+
+        function toggleUnmeasured(btn, targetInputId) {
+            btn.classList.toggle("selected");
+            const input = document.getElementById(targetInputId);
+            if (btn.classList.contains("selected")) {
+                input.value = "";
+                input.placeholder = "量不到";
+            } else {
+                input.placeholder = "";
+            }
+        }
+
+        function calcHisMap() {
+            const sbp = parseFloat(document.getElementById("his-v-sbp").value);
+            const dbp = parseFloat(document.getElementById("his-v-dbp").value);
+            if (!isNaN(sbp) && !isNaN(dbp)) {
+                const map = Math.round((sbp + 2 * dbp) / 3);
+                document.getElementById("his-v-map").value = map;
+            } else {
+                document.getElementById("his-v-map").value = "";
+            }
+        }
+
+        function calcHisBmi() {
+            const h = parseFloat(document.getElementById("his-v-height").value);
+            const w = parseFloat(document.getElementById("his-v-weight").value);
+            if (!isNaN(h) && !isNaN(w) && h > 0) {
+                const bmi = (w / Math.pow(h / 100, 2)).toFixed(1);
+                document.getElementById("his-v-bmi").value = bmi;
+            } else {
+                document.getElementById("his-v-bmi").value = "";
+            }
+        }
+
+        function selectPainScale(btn, label) {
+            document.querySelectorAll(".his-pain-pill").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            showToast(`已選擇疼痛評估量表：${label}`, "info");
+        }
+
+        function submitHisVitalSigns(singleItemName = null) {
             const patient = appConfig.patients.find(p => p.id === selectedPatientId);
             if (!patient) return;
 
-            const temp = parseFloat(document.getElementById("tpr-temp").value);
-            const tempSite = document.getElementById("tpr-temp-site").value;
-            const pulse = parseInt(document.getElementById("tpr-pulse").value, 10);
-            const pulseSite = document.getElementById("tpr-pulse-site").value;
-            const resp = parseInt(document.getElementById("tpr-resp").value, 10);
-            const sbp = parseInt(document.getElementById("tpr-sbp").value, 10);
-            const dbp = parseInt(document.getElementById("tpr-dbp").value, 10);
-            const nowStr = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false });
+            const tempVal = parseFloat(document.getElementById("his-v-temp").value);
+            const pulseVal = parseInt(document.getElementById("his-v-pulse").value, 10);
+            const respVal = parseInt(document.getElementById("his-v-resp").value, 10);
+            const sbpVal = parseInt(document.getElementById("his-v-sbp").value, 10);
+            const dbpVal = parseInt(document.getElementById("his-v-dbp").value, 10);
+            const painVal = parseInt(document.getElementById("his-v-pain").value, 10);
+            const spo2Val = parseInt(document.getElementById("his-v-spo2").value, 10);
 
-            patient.history.push({ time: nowStr, temp, pulse, resp, sbp, dbp });
+            if (isNaN(tempVal) && isNaN(pulseVal) && isNaN(sbpVal) && isNaN(respVal)) {
+                showToast("⚠️ 請至少輸入一項生命徵象數值再帶入護理紀錄！", "warning");
+                return;
+            }
+
+            const timeStr = document.getElementById("his-v-time").value ||
+                new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false });
+
+            const lastRec = patient.history[patient.history.length - 1] || {};
+            const recordObj = {
+                time: timeStr,
+                temp: !isNaN(tempVal) ? tempVal : (lastRec.temp || 36.8),
+                pulse: !isNaN(pulseVal) ? pulseVal : (lastRec.pulse || 78),
+                resp: !isNaN(respVal) ? respVal : (lastRec.resp || 18),
+                sbp: !isNaN(sbpVal) ? sbpVal : (lastRec.sbp || 120),
+                dbp: !isNaN(dbpVal) ? dbpVal : (lastRec.dbp || 80),
+                pain: !isNaN(painVal) ? painVal : (lastRec.pain || 0),
+                spo2: !isNaN(spo2Val) ? spo2Val : (lastRec.spo2 || 98)
+            };
+
+            patient.history.push(recordObj);
 
             const logEntry = {
                 time: new Date().toLocaleTimeString("zh-TW", { hour12: false }),
-                action: "生命徵象登錄",
+                action: singleItemName ? `VitalSigns(${singleItemName})` : "VitalSigns生命徵象登錄",
                 studentId: currentStudent ? currentStudent.id : "未登入",
                 studentName: currentStudent ? currentStudent.name : "體驗者",
                 patientBed: patient.bed,
                 patientName: patient.name,
-                temp: temp + "°C",
-                tempSite: tempSite,
-                pulse: pulse,
-                pulseSite: pulseSite,
-                resp: resp,
-                bp: `${sbp}/${dbp}`
+                temp: recordObj.temp + "°C",
+                tempSite: document.getElementById("his-v-temp-site").value,
+                pulse: recordObj.pulse,
+                pulseSite: document.getElementById("his-v-pulse-site").value,
+                resp: recordObj.resp,
+                bp: `${recordObj.sbp}/${recordObj.dbp}`
             };
             appConfig.logs.unshift(logEntry);
             saveConfigToLocal();
             syncToGoogleSheet(logEntry);
 
-            renderPatientBoard();
-            drawTprChart(patient);
-            showToast(`✅ 已成功儲存 ${patient.bed} ${patient.name} 的生命徵象紀錄！`, "success");
+            drawClinicalTprSheet(patient);
+            renderHisHistoryTable(patient);
+            switchHisSubTab("curve");
+            showToast(`✅ 已帶入護理紀錄並繪製 ${patient.bed} ${patient.name} 的 TPR CURVE 體溫單！`, "success");
         }
 
-        function drawTprChart(patient) {
+        function renderHisHistoryTable(patient) {
+            const tbody = document.getElementById("his-history-table-body");
+            if (!tbody) return;
+            const list = [...(patient.history || [])].reverse();
+            tbody.innerHTML = list.map(r => `
+                <tr class="hover:bg-sky-50">
+                    <td class="py-2 px-3 font-mono font-bold text-slate-700">${r.time}</td>
+                    <td class="py-2 px-3 font-bold ${r.temp >= 37.5 ? 'text-rose-600' : 'text-blue-700'}">${r.temp} °C</td>
+                    <td class="py-2 px-3 font-bold text-rose-600">${r.pulse} bpm</td>
+                    <td class="py-2 px-3 font-bold text-blue-600">${r.resp} 次/分</td>
+                    <td class="py-2 px-3 font-bold text-slate-800">${r.sbp}/${r.dbp}</td>
+                    <td class="py-2 px-3 font-bold text-emerald-700">${r.pain ?? 0} 分</td>
+                    <td class="py-2 px-3 text-teal-700 font-bold">${r.spo2 || 98}%</td>
+                </tr>
+            `).join("");
+        }
+
+        // 1:1 還原截圖中的「臨床標準四色網格體溫單 TPR CURVE」
+        function drawClinicalTprSheet(patient) {
             const canvas = document.getElementById("tpr-chart-canvas");
             if (!canvas) return;
             const ctx = canvas.getContext("2d");
-            const w = canvas.width;
-            const h = canvas.height;
-            ctx.clearRect(0, 0, w, h);
+            const W = canvas.width;
+            const H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, W, H);
 
-            const history = patient.history || [];
-            const padL = 45, padR = 45, padT = 25, padB = 30;
-            const plotW = w - padL - padR;
-            const plotH = h - padT - padB;
+            const leftColW = 148;
+            const daysCount = 7;
+            const slotsPerDay = 6; // 4, 8, 12, 4, 8, 12
+            const totalCols = daysCount * slotsPerDay;
+            const gridW = W - leftColW;
+            const colW = gridW / totalCols;
+            const dayW = gridW / daysCount;
 
-            // 背景網格線
-            ctx.strokeStyle = "#e2e8f0";
-            ctx.lineWidth = 1;
-            for (let i = 0; i <= 4; i++) {
-                const y = padT + (plotH / 4) * i;
-                ctx.beginPath();
-                ctx.moveTo(padL, y);
-                ctx.lineTo(w - padR, y);
-                ctx.stroke();
+            // 頂部表頭列高度 (日期 / 住院日數 / 手術日數 / 註記 / 時間)
+            const headerHeights = [22, 20, 20, 22, 20];
+            const headerLabels = ["日期", "住院日數", "手術日數", "註記", "時間"];
+            const timeSlots = ["4", "8", "12", "4", "8", "12"];
+            const baseDate = document.getElementById("his-v-date")?.value || "115/11/18";
 
-                // 左側體溫刻度 (35 - 41)
-                const tempVal = (41 - i * 1.5).toFixed(1);
-                ctx.fillStyle = "#2563eb";
-                ctx.font = "bold 10px Inter, sans-serif";
-                ctx.textAlign = "right";
-                ctx.fillText(tempVal, padL - 6, y + 3);
+            let curY = 0;
+            ctx.font = "bold 12px 'Noto Sans TC', sans-serif";
 
-                // 右側脈搏刻度 (40 - 160)
-                const pulseVal = Math.round(160 - i * 30);
-                ctx.fillStyle = "#e11d48";
+            headerLabels.forEach((label, rowIdx) => {
+                const rh = headerHeights[rowIdx];
+                // 左側標題格
+                ctx.fillStyle = "#f8fafc";
+                ctx.fillRect(0, curY, leftColW, rh);
+                ctx.strokeStyle = "#3b82f6";
+                ctx.lineWidth = 1;
+                ctx.strokeRect(0, curY, leftColW, rh);
+
+                ctx.fillStyle = "#1e3a8a";
                 ctx.textAlign = "left";
-                ctx.fillText(pulseVal, w - padR + 6, y + 3);
+                ctx.fillText(label, 10, curY + rh * 0.72);
+
+                // 右側 7 日欄位
+                for (let d = 0; d < daysCount; d++) {
+                    const dx = leftColW + d * dayW;
+                    ctx.strokeStyle = "#3b82f6";
+                    ctx.strokeRect(dx, curY, dayW, rh);
+
+                    if (rowIdx === 0 && d === 0) {
+                        ctx.fillStyle = "#0f172a";
+                        ctx.textAlign = "center";
+                        ctx.fillText(baseDate, dx + dayW / 2, curY + rh * 0.72);
+                    } else if (rowIdx === 1 && d === 0) {
+                        ctx.fillStyle = "#0f172a";
+                        ctx.textAlign = "center";
+                        ctx.fillText("1", dx + dayW / 2, curY + rh * 0.72);
+                    } else if (rowIdx === 3 && d === 0) {
+                        ctx.fillStyle = "#0f172a";
+                        ctx.textAlign = "center";
+                        ctx.font = "bold 11px 'Noto Sans TC', sans-serif";
+                        ctx.fillText("14:49入院", dx + dayW / 2, curY + rh * 0.72);
+                        ctx.font = "bold 12px 'Noto Sans TC', sans-serif";
+                    } else if (rowIdx === 4) {
+                        for (let s = 0; s < slotsPerDay; s++) {
+                            const sx = dx + s * colW;
+                            ctx.strokeStyle = "#60a5fa";
+                            ctx.strokeRect(sx, curY, colW, rh);
+                            ctx.fillStyle = "#0f172a";
+                            ctx.textAlign = "center";
+                            ctx.font = "bold 10px Inter, sans-serif";
+                            ctx.fillText(timeSlots[s], sx + colW / 2, curY + rh * 0.74);
+                        }
+                        ctx.font = "bold 12px 'Noto Sans TC', sans-serif";
+                    }
+                }
+                curY += rh;
+            });
+
+            // 網格主繪圖區
+            const gridTop = curY;
+            const gridH = H - gridTop;
+            const totalRows = 35; // 7 大格 x 5 小格
+            const rowH = gridH / totalRows;
+
+            // 左側 4 軸刻度欄 (R藍點 / P紅點 / T藍點 / 痛綠點)
+            const axisW = leftColW / 4;
+            const axes = [
+                { title: "R", color: "#1d4ed8", ticks: ["", "70", "60", "50", "40", "30", "20"] },
+                { title: "P", color: "#dc2626", ticks: ["", "160", "140", "120", "100", "80", "60"] },
+                { title: "T", color: "#1d4ed8", ticks: ["", "41", "40", "39", "38", "37", "36"] },
+                { title: "痛", color: "#15803d", ticks: ["", "10", "9", "8", "7", "6", "5"] }
+            ];
+
+            axes.forEach((ax, aIdx) => {
+                const axX = aIdx * axisW;
+                ctx.strokeStyle = "#93c5fd";
+                ctx.strokeRect(axX, gridTop, axisW, gridH);
+
+                // 頂部標題與色點
+                ctx.fillStyle = "#0f172a";
+                ctx.font = "bold 12px 'Noto Sans TC', sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText(ax.title, axX + axisW * 0.36, gridTop + 15);
+
+                ctx.fillStyle = ax.color;
+                ctx.beginPath();
+                ctx.arc(axX + axisW * 0.72, gridTop + 11, 3.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 刻度數值（對齊每 5 小格粗線）
+                ax.ticks.forEach((val, tIdx) => {
+                    if (!val) return;
+                    const yPos = gridTop + tIdx * 5 * rowH;
+                    ctx.fillStyle = ax.color;
+                    ctx.font = "bold 11px Inter, sans-serif";
+                    ctx.fillText(val, axX + axisW / 2, yPos + 4);
+                });
+            });
+
+            // 繪製藍色細網格線與每 5 格深色粗線
+            for (let r = 0; r <= totalRows; r++) {
+                const y = gridTop + r * rowH;
+                ctx.beginPath();
+                ctx.moveTo(leftColW, y);
+                ctx.lineTo(W, y);
+                if (r % 5 === 0 && r > 0) {
+                    ctx.strokeStyle = r === 10 ? "#0f172a" : "#2563eb";
+                    ctx.lineWidth = r === 10 ? 1.4 : 1.1;
+                } else {
+                    ctx.strokeStyle = "#bae6fd";
+                    ctx.lineWidth = 0.7;
+                }
+                ctx.stroke();
             }
 
+            // 繪製垂直時間細線與每日紅色分隔線
+            for (let c = 0; c <= totalCols; c++) {
+                const x = leftColW + c * colW;
+                ctx.beginPath();
+                if (c % slotsPerDay === 0) {
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, H);
+                    ctx.strokeStyle = "#dc2626";
+                    ctx.lineWidth = 1.6;
+                } else {
+                    ctx.moveTo(x, gridTop);
+                    ctx.lineTo(x, H);
+                    ctx.strokeStyle = "#bae6fd";
+                    ctx.lineWidth = 0.7;
+                }
+                ctx.stroke();
+            }
+
+            // 繪製該病人的實際生命徵象資料點與折線（T 藍線、P 紅線、R 藍三角、痛 綠點）
+            const history = patient.history || [];
             if (history.length === 0) return;
 
-            const stepX = history.length > 1 ? plotW / (history.length - 1) : plotW / 2;
+            const getCoordX = (idx) => leftColW + (idx + 0.5) * colW;
+            const getTempY = (t) => {
+                // T=41 在 row 5, T=36 在 row 30 (每 1°C = 5 rows)
+                const r = 5 + (41 - t) * 5;
+                return gridTop + Math.min(totalRows - 0.5, Math.max(0.5, r)) * rowH;
+            };
+            const getPulseY = (p) => {
+                // P=160 在 row 5, P=60 在 row 30 (每 20 bpm = 5 rows)
+                const r = 5 + ((160 - p) / 20) * 5;
+                return gridTop + Math.min(totalRows - 0.5, Math.max(0.5, r)) * rowH;
+            };
+            const getRespY = (resp) => {
+                // R=70 在 row 5, R=20 在 row 30 (每 10 次 = 5 rows)
+                const r = 5 + ((70 - resp) / 10) * 5;
+                return gridTop + Math.min(totalRows - 0.5, Math.max(0.5, r)) * rowH;
+            };
+            const getPainY = (pain) => {
+                // 痛=10 在 row 5, 痛=5 在 row 30 (每 1 分 = 5 rows)
+                const r = 5 + (10 - (pain ?? 0)) * 5;
+                return gridTop + Math.min(totalRows - 0.5, Math.max(0.5, r)) * rowH;
+            };
 
-            // 繪製體溫折線（藍色）
-            ctx.strokeStyle = "#2563eb";
-            ctx.lineWidth = 2.5;
+            // 體溫 T 藍色折線
+            ctx.strokeStyle = "#1d4ed8";
+            ctx.lineWidth = 2;
             ctx.beginPath();
             history.forEach((pt, idx) => {
-                const x = history.length > 1 ? padL + idx * stepX : padL + plotW / 2;
-                const ratio = Math.min(1, Math.max(0, (pt.temp - 35) / 6));
-                const y = padT + plotH - ratio * plotH;
+                const x = getCoordX(idx);
+                const y = getTempY(pt.temp);
                 if (idx === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             });
             ctx.stroke();
 
-            // 繪製脈搏折線（紅色）
-            ctx.strokeStyle = "#e11d48";
-            ctx.lineWidth = 2.5;
+            // 脈搏 P 紅色折線
+            ctx.strokeStyle = "#dc2626";
+            ctx.lineWidth = 2;
             ctx.beginPath();
             history.forEach((pt, idx) => {
-                const x = history.length > 1 ? padL + idx * stepX : padL + plotW / 2;
-                const ratio = Math.min(1, Math.max(0, (pt.pulse - 40) / 120));
-                const y = padT + plotH - ratio * plotH;
+                const x = getCoordX(idx);
+                const y = getPulseY(pt.pulse);
                 if (idx === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             });
             ctx.stroke();
 
-            // 繪製資料點與時間軸標籤
+            // 呼吸 R 藍色虛線
+            ctx.save();
+            ctx.setLineDash([4, 3]);
+            ctx.strokeStyle = "#0284c7";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
             history.forEach((pt, idx) => {
-                const x = history.length > 1 ? padL + idx * stepX : padL + plotW / 2;
+                const x = getCoordX(idx);
+                const y = getRespY(pt.resp);
+                if (idx === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            ctx.restore();
 
-                // 體溫點
-                const tY = padT + plotH - Math.min(1, Math.max(0, (pt.temp - 35) / 6)) * plotH;
-                ctx.fillStyle = "#2563eb";
+            // 繪製各指標圓點與數值標註
+            history.forEach((pt, idx) => {
+                const x = getCoordX(idx);
+
+                // T 藍點
+                const ty = getTempY(pt.temp);
+                ctx.fillStyle = "#1d4ed8";
                 ctx.beginPath();
-                ctx.arc(x, tY, 4.5, 0, Math.PI * 2);
+                ctx.arc(x, ty, 4.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                // 脈搏點
-                const pY = padT + plotH - Math.min(1, Math.max(0, (pt.pulse - 40) / 120)) * plotH;
-                ctx.fillStyle = "#e11d48";
+                // P 紅點
+                const py = getPulseY(pt.pulse);
+                ctx.fillStyle = "#dc2626";
                 ctx.beginPath();
-                ctx.arc(x, pY, 4.5, 0, Math.PI * 2);
+                ctx.arc(x, py, 4.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                // X 軸時間
-                ctx.fillStyle = "#475569";
-                ctx.font = "bold 10px Inter, sans-serif";
-                ctx.textAlign = "center";
-                ctx.fillText(pt.time, x, h - 10);
+                // R 藍圈
+                const ry = getRespY(pt.resp);
+                ctx.fillStyle = "#0284c7";
+                ctx.beginPath();
+                ctx.arc(x, ry, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 痛 綠點
+                const painY = getPainY(pt.pain);
+                ctx.fillStyle = "#15803d";
+                ctx.beginPath();
+                ctx.arc(x, painY, 3.5, 0, Math.PI * 2);
+                ctx.fill();
             });
-        }
-
-        function showPatientQrModal(patientId) {
-            const p = appConfig.patients.find(item => item.id === patientId);
-            if (!p) return;
-            document.getElementById("qr-modal-patient-name").textContent = `${p.bed} ${p.name}`;
-            document.getElementById("qr-modal-patient-info").textContent = `病歷號：${p.id} ｜ 性別：${p.gender} ｜ ${p.age}歲`;
-
-            const box = document.getElementById("qrcode-display-box");
-            box.innerHTML = "";
-            new QRCode(box, {
-                text: p.id,
-                width: 170,
-                height: 170,
-                colorDark: "#0f172a",
-                colorLight: "#ffffff"
-            });
-
-            const modal = document.getElementById("modal-patient-qr");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closePatientQrModal() {
-            const modal = document.getElementById("modal-patient-qr");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
         }
 
         // ==================== 7. 第 4 步禮品核銷與單次鎖定 ====================
@@ -1395,7 +2010,7 @@
             syncToGoogleSheet(logEntry);
 
             updateGiftStationUI();
-            showToast(`🎁 已成功核銷禮品 ${type}並同步雲端！`, "success");
+            showToast(`🎁 已成功核銷禮品 ${type} 並同步雲端！`, "success");
         }
 
         function finishAndReset() {
@@ -1454,7 +2069,8 @@
             modal.classList.add("hidden");
             modal.classList.remove("flex");
             applyConfigToUI();
-            renderPatientBoard();
+            renderHisPatientSidebar();
+            selectHisPatient(selectedPatientId);
         }
 
         function switchAdminTab(tabIndex) {
@@ -1490,19 +2106,16 @@
             // Tab 2: 學生名單
             renderAdminStudentList();
 
-            // Tab 3: 6 床病人（恢復可編輯病歷號與床號，並即時產生對應手圈 QR Code）
+            // Tab 3: 6 床病人與手圈 QR Code（直接呈現於卡片右側，無額外彈窗）
             const pList = document.getElementById("cfg-patients-list");
             pList.innerHTML = "";
             appConfig.patients.forEach((p, idx) => {
                 pList.innerHTML += `
-                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/80 flex items-center justify-between gap-3">
                         <div class="flex-1 space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-1.5">
-                                    <input type="text" id="cfg-p-bed-${idx}" value="${p.bed}" placeholder="床號" class="w-16 px-2 py-1 rounded-lg border border-sky-200 text-xs font-black text-sky-700 bg-white">
-                                    <input type="text" id="cfg-p-id-${idx}" value="${p.id}" oninput="refreshAdminPatientQr(${idx})" placeholder="病歷號" class="w-24 px-2 py-1 rounded-lg border border-sky-300 font-mono text-xs font-extrabold text-slate-800 bg-white uppercase">
-                                </div>
-                                <button type="button" onclick="previewEditedPatientQr(${idx})" class="text-[11px] font-bold text-sky-600 hover:text-sky-800 underline shrink-0">放大檢視</button>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="cfg-p-bed-${idx}" value="${p.bed}" placeholder="床號" class="w-16 px-2 py-1 rounded-lg border border-sky-200 text-xs font-black text-sky-700 bg-white">
+                                <input type="text" id="cfg-p-id-${idx}" value="${p.id}" oninput="refreshAdminPatientQr(${idx})" placeholder="病歷號" class="w-28 px-2 py-1 rounded-lg border border-sky-300 font-mono text-xs font-extrabold text-slate-800 bg-white uppercase">
                             </div>
                             <div class="grid grid-cols-3 gap-1.5">
                                 <input type="text" id="cfg-p-name-${idx}" value="${p.name}" placeholder="姓名" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
@@ -1511,15 +2124,15 @@
                             </div>
                             <input type="text" id="cfg-p-diag-${idx}" value="${p.diagnosis}" placeholder="臨床診斷" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
                         </div>
-                        <div class="shrink-0 flex flex-col items-center bg-white p-2 rounded-xl border border-slate-200 shadow-xs">
-                            <div id="admin-qr-box-${idx}" class="w-[84px] h-[84px] flex items-center justify-center"></div>
-                            <span id="admin-qr-label-${idx}" class="mt-1 font-mono text-[10px] font-extrabold text-slate-600">${p.id}</span>
+                        <div class="shrink-0 flex flex-col items-center bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs">
+                            <div id="admin-qr-box-${idx}" class="w-[100px] h-[100px] flex items-center justify-center"></div>
+                            <span id="admin-qr-label-${idx}" class="mt-1 font-mono text-[11px] font-black text-slate-700">${p.id}</span>
                         </div>
                     </div>
                 `;
             });
 
-            // 立即在每張病人卡片右側渲染實體手圈 QR Code
+            // 立即直接渲染 6 床病人的手圈 QR Code
             appConfig.patients.forEach((p, idx) => {
                 refreshAdminPatientQr(idx);
             });
@@ -1632,7 +2245,8 @@
                 refreshAdminPatientQr(idx);
             });
             saveConfigToLocal();
-            renderPatientBoard();
+            renderHisPatientSidebar();
+            selectHisPatient(selectedPatientId);
             showToast("✅ 6 床病人病歷號與資料已更新儲存！", "success");
         }
 
@@ -1642,79 +2256,45 @@
             const labelEl = document.getElementById(`admin-qr-label-${idx}`);
             if (!idInput || !qrContainer) return;
 
-            const currentId = idInput.value.trim().toUpperCase() || appConfig.patients[idx].id;
-            if (labelEl) labelEl.textContent = currentId;
-
+            const codeVal = idInput.value.trim().toUpperCase() || `P00${idx + 1}`;
+            if (labelEl) labelEl.textContent = codeVal;
             qrContainer.innerHTML = "";
             new QRCode(qrContainer, {
-                text: currentId,
-                width: 80,
-                height: 80,
+                text: codeVal,
+                width: 96,
+                height: 96,
                 colorDark: "#0f172a",
-                colorLight: "#ffffff"
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
             });
-        }
-
-        function previewEditedPatientQr(idx) {
-            const bed = document.getElementById(`cfg-p-bed-${idx}`).value.trim() || appConfig.patients[idx].bed;
-            const id = document.getElementById(`cfg-p-id-${idx}`).value.trim().toUpperCase() || appConfig.patients[idx].id;
-            const name = document.getElementById(`cfg-p-name-${idx}`).value.trim() || appConfig.patients[idx].name;
-            const gender = document.getElementById(`cfg-p-gender-${idx}`).value.trim() || appConfig.patients[idx].gender;
-            const age = document.getElementById(`cfg-p-age-${idx}`).value.trim() || appConfig.patients[idx].age;
-
-            document.getElementById("qr-modal-patient-name").textContent = `${bed} ${name}`;
-            document.getElementById("qr-modal-patient-info").textContent = `病歷號：${id} ｜ 性別：${gender} ｜ ${age}歲`;
-
-            const box = document.getElementById("qrcode-display-box");
-            box.innerHTML = "";
-            new QRCode(box, {
-                text: id,
-                width: 170,
-                height: 170,
-                colorDark: "#0f172a",
-                colorLight: "#ffffff"
-            });
-
-            const modal = document.getElementById("modal-patient-qr");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
         }
 
         function printAllPatientQRs() {
-            const win = window.open("", "_blank", "width=800,height=900");
+            saveAdminPatients();
+            const win = window.open("", "_blank");
             if (!win) {
-                showToast("⚠️ 瀏覽器封鎖了列印視窗，請允許彈出視窗後再試一次", "warning");
+                showToast("⚠️ 瀏覽器阻擋了列印視窗，請允許彈出視窗後再試", "warning");
                 return;
             }
-            const cardsHtml = appConfig.patients.map((p, idx) => {
-                const canvas = document.querySelector(`#admin-qr-box-${idx} canvas`);
-                const imgSrc = canvas ? canvas.toDataURL("image/png") : "";
-                return `
-                    <div style="border:2px solid #0284c7; border-radius:14px; padding:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; page-break-inside:avoid;">
-                        <div>
-                            <div style="font-size:13px; font-weight:800; color:#0284c7;">長庚科大嘉義分部 · 臨床模擬病人手圈</div>
-                            <div style="font-size:20px; font-weight:900; margin:4px 0;">${p.bed}　${p.name}</div>
-                            <div style="font-size:13px; color:#334155;">病歷號：<b>${p.id}</b> ｜ ${p.gender} ｜ ${p.age}歲</div>
-                            <div style="font-size:12px; color:#64748b; margin-top:2px;">診斷：${p.diagnosis}</div>
-                        </div>
-                        <div style="text-align:center;">
-                            <img src="${imgSrc}" style="width:96px; height:96px;" />
-                            <div style="font-family:monospace; font-size:11px; font-weight:bold;">${p.id}</div>
-                        </div>
+            const cardsHtml = appConfig.patients.map(p => `
+                <div style="border:2px dashed #334155; border-radius:12px; padding:14px; display:flex; align-items:center; justify-content:space-between; width:340px; margin:8px;">
+                    <div>
+                        <div style="font-size:12px; color:#0284c7; font-weight:bold;">長庚科大嘉義分部護理系</div>
+                        <div style="font-size:18px; font-weight:900; margin:4px 0;">${p.bed} ｜ ${p.name}</div>
+                        <div style="font-size:13px; color:#334155;">${p.gender} / ${p.age}歲 ｜ 病歷號：<b>${p.id}</b></div>
+                        <div style="font-size:11px; color:#64748b; margin-top:4px;">診斷：${p.diagnosis}</div>
                     </div>
-                `;
-            }).join("");
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(p.id)}" width="95" height="95" alt="${p.id}">
+                </div>
+            `).join("");
 
             win.document.write(`
-                <!DOCTYPE html>
-                <html lang="zh-Hant">
-                <head><title>6床模擬病人手圈 QR Code 列印表</title></head>
-                <body style="font-family:sans-serif; padding:24px;">
-                    <h2 style="text-align:center; margin-bottom:18px;">🏥 護理臨床教學模擬系統 — 6 床病人手圈 QR Code</h2>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">${cardsHtml}</div>
+                <html><head><title>病人手圈 QR Code 列印</title></head>
+                <body style="font-family:sans-serif; padding:20px;">
+                    <h2 style="text-align:center;">臨床模擬病人手圈 QR Code 識別卡</h2>
+                    <div style="display:flex; flex-wrap:wrap; justify-content:center;">${cardsHtml}</div>
                     <script>window.onload = function(){ window.print(); };<\/script>
-                </body>
-                </html>
+                </body></html>
             `);
             win.document.close();
         }
@@ -1724,17 +2304,17 @@
             const logs = appConfig.logs || [];
             document.getElementById("logs-count-badge").textContent = logs.length;
             if (logs.length === 0) {
-                list.innerHTML = `<p class="p-4 text-center text-slate-400">尚無學生操作紀錄</p>`;
+                list.innerHTML = `<p class="p-4 text-center text-xs text-slate-400">尚無任何操作紀錄</p>`;
                 return;
             }
             list.innerHTML = logs.map(l => `
-                <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50">
                     <div>
-                        <span class="font-mono text-slate-400">[${l.time}]</span>
-                        <span class="ml-1.5 font-extrabold text-sky-700">${l.action}</span>
-                        <span class="ml-1.5 font-bold text-slate-800">${l.studentId} ${l.studentName}</span>
+                        <span class="font-mono text-slate-400 mr-2">${l.time}</span>
+                        <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold mr-2">${l.action}</span>
+                        <span class="font-bold text-slate-800">${l.studentId} ${l.studentName}</span>
                     </div>
-                    <span class="text-slate-500">${l.patientBed ? `${l.patientBed} T:${l.temp} P:${l.pulse} BP:${l.bp}` : (l.giftStatus || l.summaryStatus || "")}</span>
+                    <span class="text-slate-600 font-medium">${l.summaryStatus || l.giftStatus || (l.patientBed ? `${l.patientBed} T:${l.temp} P:${l.pulse} BP:${l.bp}` : "")}</span>
                 </div>
             `).join("");
         }
@@ -1745,28 +2325,32 @@
                 showToast("目前尚無紀錄可匯出", "warning");
                 return;
             }
-            let csv = "\uFEFF時間,動作類型,學號,姓名,禮物狀態,病人床號,體溫,脈搏,呼吸,血壓\n";
-            logs.forEach(l => {
-                csv += `"${l.time}","${l.action}","${l.studentId}","${l.studentName}","${l.giftStatus || l.summaryStatus || ""}","${l.patientBed || ""}","${l.temp || ""}","${l.pulse || ""}","${l.resp || ""}","${l.bp || ""}"\n`;
-            });
-            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `護理臨床教學系統紀錄_${new Date().toISOString().slice(0,10)}.csv`;
-            a.click();
+            const headers = ["時間", "動作類型", "學號", "姓名", "狀態/生命徵象"];
+            const rows = logs.map(l => [
+                l.time,
+                l.action,
+                l.studentId,
+                l.studentName,
+                l.summaryStatus || l.giftStatus || (l.patientBed ? `${l.patientBed} T:${l.temp} P:${l.pulse} R:${l.resp} BP:${l.bp}` : "")
+            ]);
+            const csvContent = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `護理臨床教學活動紀錄_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
         }
 
         function updateAdminPassword() {
             const newPwd = document.getElementById("cfg-new-password").value.trim();
-            if (newPwd.length < 4) {
-                showToast("⚠️ 新密碼請至少設定 4 個字元", "warning");
+            if (!newPwd) {
+                showToast("請輸入新密碼", "warning");
                 return;
             }
             appConfig.adminPassword = newPwd;
             saveConfigToLocal();
             document.getElementById("cfg-new-password").value = "";
-            showToast("✅ 老師後台管理密碼已更新！請務必牢記新密碼", "success");
+            showToast("🔐 老師後台管理密碼已更新！", "success");
         }
     </script>
 </body>

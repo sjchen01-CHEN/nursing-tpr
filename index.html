@@ -435,7 +435,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                     <div>
                         <h3 class="text-base sm:text-lg font-black text-slate-800">🏷️ 臨床模擬病房 6 床病人手圈 QR Code（可直接掃描或點擊帶入）</h3>
-                        <p class="text-xs text-slate-500">QR Code 內含「床號 | 病歷號 | 姓名」，於老師後台修改病歷號後會即時同步重繪</p>
+                        <p class="text-xs text-slate-500">QR Code 僅綁定「病歷號」，唯有於老師後台修改病歷號時才會同步重繪更新（修改床號、姓名或醫師維持原 QR 不變）</p>
                     </div>
                 </div>
                 <div id="patient-wristband-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
@@ -832,9 +832,9 @@
                     <!-- 分頁 3：6床病人資料 & 手圈 QR Code（修改病歷號即時重繪 QR） -->
                     <div id="admin-tab-3" class="hidden space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <p class="text-xs text-slate-600">修改任一床的床號、病歷號、姓名或醫師後點擊儲存，手圈 QR Code 將同步更新！</p>
+                            <p class="text-xs text-slate-600">唯有修改「病歷號」並點擊儲存時，手圈 QR Code 才會同步更新（修改床號、姓名或醫師時 QR 維持不變）</p>
                             <button onclick="savePatientsConfig()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-xs shadow">
-                                💾 儲存 6 床病人資料並更新手圈 QR
+                                💾 儲存 6 床病人資料
                             </button>
                         </div>
                         <div id="admin-patients-editor" class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -930,12 +930,12 @@
         }
 
         const DEFAULT_PATIENTS = [
-            { id: "B301", mrn: "00002832", name: "周絜倫", gender: "男", age: 50, doctor: "Dr.王O明醫師", admitDate: getTodayROCDate() },
-            { id: "B302", mrn: "00002833", name: "林雅婷", gender: "女", age: 34, doctor: "Dr.陳O華醫師", admitDate: getTodayROCDate() },
-            { id: "B303", mrn: "00002834", name: "陳建宏", gender: "男", age: 62, doctor: "Dr.林O傑醫師", admitDate: getTodayROCDate() },
-            { id: "B304", mrn: "00002835", name: "張秀英", gender: "女", age: 71, doctor: "Dr.王O明醫師", admitDate: getTodayROCDate() },
-            { id: "B305", mrn: "00002836", name: "吳宗憲", gender: "男", age: 45, doctor: "Dr.黃O雯醫師", admitDate: getTodayROCDate() },
-            { id: "B306", mrn: "00002837", name: "蔡佩君", gender: "女", age: 29, doctor: "Dr.陳O華醫師", admitDate: getTodayROCDate() }
+            { id: "B301", mrn: "00002832", name: "周絜倫", gender: "男", age: 50, birthDate: "65-05-07", doctor: "Dr.王O明醫師", admitDate: getTodayROCDate() },
+            { id: "B302", mrn: "00002833", name: "劉心平", gender: "女", age: 47, birthDate: "68-05-07", doctor: "Dr.李O醫師", admitDate: getTodayROCDate() },
+            { id: "B303", mrn: "00002834", name: "林安", gender: "女", age: 50, birthDate: "65-05-07", doctor: "Dr.陳X華醫師", admitDate: getTodayROCDate() },
+            { id: "B304", mrn: "00002835", name: "林小婷", gender: "女", age: 47, birthDate: "68-05-07", doctor: "Dr.王X美醫師", admitDate: getTodayROCDate() },
+            { id: "B305", mrn: "00002836", name: "張大千", gender: "男", age: 50, birthDate: "65-05-07", doctor: "Dr.趙X傑醫師", admitDate: getTodayROCDate() },
+            { id: "B306", mrn: "00002837", name: "沈曉洋", gender: "男", age: 47, birthDate: "68-05-07", doctor: "Dr.吳X宏醫師", admitDate: getTodayROCDate() }
         ];
 
         window.appState = {
@@ -1086,7 +1086,13 @@
                     }));
                 }
                 if (Array.isArray(parsed.students) && parsed.students.length > 0) window.appState.students = parsed.students;
-                if (Array.isArray(parsed.patients) && parsed.patients.length > 0) window.appState.patients = parsed.patients;
+                if (Array.isArray(parsed.patients) && parsed.patients.length > 0) {
+                    const legacyNames = ["林雅婷", "陳建宏", "張秀英", "吳宗憲", "蔡佩君"];
+                    const isLegacyDefault = parsed.patients.some(p => legacyNames.includes(p.name));
+                    window.appState.patients = isLegacyDefault
+                        ? JSON.parse(JSON.stringify(DEFAULT_PATIENTS))
+                        : parsed.patients;
+                }
                 if (parsed.giftConfig) window.appState.giftConfig = parsed.giftConfig;
                 if (parsed.claimRecords) window.appState.claimRecords = parsed.claimRecords;
                 if (parsed.vitalsHistory) window.appState.vitalsHistory = parsed.vitalsHistory;
@@ -1492,7 +1498,8 @@
             grid.innerHTML = "";
 
             window.appState.patients.forEach((pt, idx) => {
-                const qrPayload = `${pt.id}|${pt.mrn}|${pt.name}`;
+                // 僅將病歷號編入 QR Code：唯有變更病歷號時 QR Code 才會改變，其餘欄位變更皆維持原 QR
+                const qrPayload = String(pt.mrn || "").trim();
                 const card = document.createElement('div');
                 card.className = "rounded-2xl border-2 border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/40 p-3 flex flex-col items-center text-center cursor-pointer transition shadow-2xs";
                 card.onclick = () => handlePatientScanSuccess(pt.id);
@@ -2245,8 +2252,9 @@
 
                 const qrTarget = document.getElementById(qrId);
                 if (qrTarget && typeof QRCode !== "undefined") {
+                    // 僅將病歷號寫入 QR Code：修改床號、姓名或醫師時不會更動 QR 圖案
                     new QRCode(qrTarget, {
-                        text: `${pt.id}|${pt.mrn}|${pt.name}`,
+                        text: String(pt.mrn || "").trim(),
                         width: 82,
                         height: 82,
                         correctLevel: QRCode.CorrectLevel.M
@@ -2265,7 +2273,7 @@
             saveLocalState();
             renderAdminPatientsTab();
             renderPatientWristbandGrid();
-            showToast("✅ 已儲存 6 床病人資料並同步更新手圈 QR Code！", "🏥");
+            showToast("✅ 已儲存 6 床病人資料（僅病歷號變更時同步更新手圈 QR）！", "🏥");
         }
 
         // 後台 4：活動名稱 & 輪盤比例設定

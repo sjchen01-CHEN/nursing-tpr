@@ -1469,16 +1469,40 @@
         }
 
         function populateAdminPanel() {
-            // Tab 3: 6 床病人（直接內嵌顯示手圈 QR Code）
+            // Tab 1: 活動與轉盤
+            document.getElementById("cfg-activity-title").value = appConfig.activityTitle;
+            document.getElementById("cfg-activity-subtitle").value = appConfig.activitySubtitle;
+            const wheelList = document.getElementById("cfg-wheel-items-list");
+            wheelList.innerHTML = "";
+            appConfig.wheelItems.forEach((item, idx) => {
+                wheelList.innerHTML += `
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background:${item.color}"></span>
+                        <input type="text" id="cfg-wheel-label-${idx}" value="${item.label}" class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="cfg-wheel-weight-${idx}" value="${item.weight}" min="1" max="100" class="w-16 px-2 py-1.5 rounded-xl border border-slate-300 text-xs text-center font-bold bg-white">
+                            <span class="text-xs text-slate-500">%</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Tab 2: 學生名單
+            renderAdminStudentList();
+
+            // Tab 3: 6 床病人（恢復可編輯病歷號與床號，並即時產生對應手圈 QR Code）
             const pList = document.getElementById("cfg-patients-list");
             pList.innerHTML = "";
             appConfig.patients.forEach((p, idx) => {
                 pList.innerHTML += `
                     <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
                         <div class="flex-1 space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="font-black text-xs text-sky-700">${p.bed} · 病歷號 ${p.id}</span>
-                                <button onclick="showPatientQrModal('${p.id}')" class="text-[11px] font-bold text-slate-500 hover:text-sky-700 underline">放大檢視</button>
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="text" id="cfg-p-bed-${idx}" value="${p.bed}" placeholder="床號" class="w-16 px-2 py-1 rounded-lg border border-sky-200 text-xs font-black text-sky-700 bg-white">
+                                    <input type="text" id="cfg-p-id-${idx}" value="${p.id}" oninput="refreshAdminPatientQr(${idx})" placeholder="病歷號" class="w-24 px-2 py-1 rounded-lg border border-sky-300 font-mono text-xs font-extrabold text-slate-800 bg-white uppercase">
+                                </div>
+                                <button type="button" onclick="previewEditedPatientQr(${idx})" class="text-[11px] font-bold text-sky-600 hover:text-sky-800 underline shrink-0">放大檢視</button>
                             </div>
                             <div class="grid grid-cols-3 gap-1.5">
                                 <input type="text" id="cfg-p-name-${idx}" value="${p.name}" placeholder="姓名" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
@@ -1489,7 +1513,7 @@
                         </div>
                         <div class="shrink-0 flex flex-col items-center bg-white p-2 rounded-xl border border-slate-200 shadow-xs">
                             <div id="admin-qr-box-${idx}" class="w-[84px] h-[84px] flex items-center justify-center"></div>
-                            <span class="mt-1 font-mono text-[10px] font-extrabold text-slate-600">${p.id}</span>
+                            <span id="admin-qr-label-${idx}" class="mt-1 font-mono text-[10px] font-extrabold text-slate-600">${p.id}</span>
                         </div>
                     </div>
                 `;
@@ -1497,17 +1521,7 @@
 
             // 立即在每張病人卡片右側渲染實體手圈 QR Code
             appConfig.patients.forEach((p, idx) => {
-                const qrContainer = document.getElementById(`admin-qr-box-${idx}`);
-                if (qrContainer) {
-                    qrContainer.innerHTML = "";
-                    new QRCode(qrContainer, {
-                        text: p.id,
-                        width: 80,
-                        height: 80,
-                        colorDark: "#0f172a",
-                        colorLight: "#ffffff"
-                    });
-                }
+                refreshAdminPatientQr(idx);
             });
 
             // Tab 4: 禮品與紀錄
@@ -1609,14 +1623,61 @@
 
         function saveAdminPatients() {
             appConfig.patients.forEach((p, idx) => {
+                p.bed = document.getElementById(`cfg-p-bed-${idx}`).value.trim() || p.bed;
+                p.id = document.getElementById(`cfg-p-id-${idx}`).value.trim().toUpperCase() || p.id;
                 p.name = document.getElementById(`cfg-p-name-${idx}`).value.trim() || p.name;
                 p.gender = document.getElementById(`cfg-p-gender-${idx}`).value.trim() || p.gender;
                 p.age = parseInt(document.getElementById(`cfg-p-age-${idx}`).value, 10) || p.age;
                 p.diagnosis = document.getElementById(`cfg-p-diag-${idx}`).value.trim() || p.diagnosis;
+                refreshAdminPatientQr(idx);
             });
             saveConfigToLocal();
             renderPatientBoard();
-            showToast("✅ 6 床病人資料已更新儲存！", "success");
+            showToast("✅ 6 床病人病歷號與資料已更新儲存！", "success");
+        }
+
+        function refreshAdminPatientQr(idx) {
+            const idInput = document.getElementById(`cfg-p-id-${idx}`);
+            const qrContainer = document.getElementById(`admin-qr-box-${idx}`);
+            const labelEl = document.getElementById(`admin-qr-label-${idx}`);
+            if (!idInput || !qrContainer) return;
+
+            const currentId = idInput.value.trim().toUpperCase() || appConfig.patients[idx].id;
+            if (labelEl) labelEl.textContent = currentId;
+
+            qrContainer.innerHTML = "";
+            new QRCode(qrContainer, {
+                text: currentId,
+                width: 80,
+                height: 80,
+                colorDark: "#0f172a",
+                colorLight: "#ffffff"
+            });
+        }
+
+        function previewEditedPatientQr(idx) {
+            const bed = document.getElementById(`cfg-p-bed-${idx}`).value.trim() || appConfig.patients[idx].bed;
+            const id = document.getElementById(`cfg-p-id-${idx}`).value.trim().toUpperCase() || appConfig.patients[idx].id;
+            const name = document.getElementById(`cfg-p-name-${idx}`).value.trim() || appConfig.patients[idx].name;
+            const gender = document.getElementById(`cfg-p-gender-${idx}`).value.trim() || appConfig.patients[idx].gender;
+            const age = document.getElementById(`cfg-p-age-${idx}`).value.trim() || appConfig.patients[idx].age;
+
+            document.getElementById("qr-modal-patient-name").textContent = `${bed} ${name}`;
+            document.getElementById("qr-modal-patient-info").textContent = `病歷號：${id} ｜ 性別：${gender} ｜ ${age}歲`;
+
+            const box = document.getElementById("qrcode-display-box");
+            box.innerHTML = "";
+            new QRCode(box, {
+                text: id,
+                width: 170,
+                height: 170,
+                colorDark: "#0f172a",
+                colorLight: "#ffffff"
+            });
+
+            const modal = document.getElementById("modal-patient-qr");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
         }
 
         function printAllPatientQRs() {

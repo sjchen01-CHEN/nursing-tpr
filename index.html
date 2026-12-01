@@ -856,7 +856,7 @@
 
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-sm font-black text-slate-800">🎡 轉盤 3 扇形任務名稱與抽中比例（%）</span>
+                                <span class="text-sm font-black text-slate-800">🎡 轉盤 6 扇形任務名稱與抽中比例（%）</span>
                                 <span id="admin-wheel-weight-sum" class="text-xs font-black text-sky-700">目前比例總和：100%</span>
                             </div>
                             <div id="admin-wheel-items-editor" class="space-y-3">
@@ -904,12 +904,15 @@
 
     <!-- ==================== 核心 JavaScript 邏輯 ==================== -->
     <script>
-        const STORAGE_KEY = "nis_formal_state_v2";
+        const STORAGE_KEY = "nis_formal_state_v3";
 
         const DEFAULT_WHEEL_ITEMS = [
-            { label: "內外科病房生命徵象測量", desc: "請核對病人手圈並完整測量體溫、脈搏、呼吸與血壓", color: "#0284c7", weight: 34 },
-            { label: "術後疼痛與血氧動態評估", desc: "請完成疼痛指數評估與 SpO2 登錄並檢視 TPR 趨勢單", color: "#059669", weight: 33 },
-            { label: "發燒個案三讀五對與體溫追蹤", desc: "請確認耳溫與脈搏變化，存檔後核對臨床體溫單曲線", color: "#d97706", weight: 33 }
+            { label: "任務 1 名稱", desc: "任務 1 說明", color: "#0284c7", weight: 20 },
+            { label: "任務 2 名稱", desc: "任務 2 說明", color: "#059669", weight: 20 },
+            { label: "任務 3 名稱", desc: "任務 3 說明", color: "#d97706", weight: 20 },
+            { label: "任務 4 名稱", desc: "任務 4 說明", color: "#7c3aed", weight: 20 },
+            { label: "任務 5 名稱", desc: "任務 5 說明", color: "#db2777", weight: 10 },
+            { label: "任務 6 名稱", desc: "任務 6 說明", color: "#0d9488", weight: 10 }
         ];
 
         const DEFAULT_STUDENTS = [
@@ -1154,7 +1157,7 @@
         }
 
         // ==================== 轉盤繪製與加權抽籤 ====================
-        function drawWheel() {
+         function drawWheel() {
             const canvas = document.getElementById('wheel-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
@@ -1169,7 +1172,7 @@
             const arc = (2 * Math.PI) / num;
             const cx = canvas.width / 2;
             const cy = canvas.height / 2;
-            const radius = cx - 12; // 配合 840 解析度調整外框留白
+            const radius = cx - 12;
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -1182,7 +1185,7 @@
                 ctx.closePath();
                 ctx.fill();
 
-                ctx.lineWidth = 6; // 配合高解析度加粗白色分隔線
+                ctx.lineWidth = 6;
                 ctx.strokeStyle = "#ffffff";
                 ctx.stroke();
 
@@ -1193,18 +1196,15 @@
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
 
-                // 1.【調整間距位置】：0.64 代表文字距離圓心的比例（數值越大越靠外圈，範圍 0.55 ~ 0.70）
+                // 文字距離圓心的位置（0.64 為正中央，可依需求微調 0.58 ~ 0.68）
                 const textRadius = radius * 0.64; 
-                const maxTextWidth = radius * 0.58;
+                const maxTextWidth = radius * 0.56;
 
-                // 2.【調整字體大小】：配合 840 解析度，字體放大為原本的 2.5 倍左右（相當於原本的 19px~23px）
-                const fontSize = labelText.length > 8 ? 38 : 46; 
-
-                // 3.【調整字型】：改用微軟正黑體與思源黑體，中文字更清晰俐落
+                // 配合 6 格扇形的清晰大字體（超過 8 個字用 34，8 個字以內用 42）
+                const fontSize = labelText.length > 8 ? 34 : 42; 
                 ctx.font = `900 ${fontSize}px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif`;
 
-                // 減細描邊比例並改用柔和陰影，避免文字糊在一起
-                ctx.lineWidth = 5;
+                ctx.lineWidth = 4;
                 ctx.strokeStyle = "rgba(15, 23, 42, 0.75)";
                 ctx.strokeText(labelText, textRadius, 0, maxTextWidth);
                 ctx.fillStyle = "#ffffff";

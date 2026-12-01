@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>智慧護理臨床教學與生命徵象模擬系統(正式版)</title>
+    <title>加冠前哨戰：親恩生命徵象實測系統</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Noto Sans TC -->
@@ -161,7 +161,7 @@
                     🩺
                 </div>
                 <div class="min-w-0">
-                    <h1 id="header-main-title" class="text-sm sm:text-lg font-black tracking-wide truncate text-white">智慧護理臨床教學與生命徵象模擬系統</h1>
+                    <h1 id="header-main-title" class="text-sm sm:text-lg font-black tracking-wide truncate text-white">加冠前哨戰：親恩生命徵象實測系統</h1>
                     <p class="text-[11px] text-sky-300 font-medium truncate">臨床情境任務抽籤 • 雙重條碼辨識 • 醫院正式 NIS 演練</p>
                 </div>
             </div>
@@ -219,7 +219,7 @@
                         <div class="wheel-pointer absolute -top-3 left-1/2 -translate-x-1/2 z-20"></div>
                         <!-- 轉盤畫布 -->
                         <div id="wheel-spinner-wrapper" class="w-full h-full rounded-full wheel-rim transition-transform duration-[4200ms] ease-[cubic-bezier(0.15,0.85,0.2,1)] flex items-center justify-center bg-white">
-                            <canvas id="wheel-canvas" width="420" height="420" class="w-full h-full rounded-full block"></canvas>
+                            <canvas id="wheel-canvas" width="840" height="840" class="w-full h-full rounded-full block"></canvas>
                         </div>
                         <!-- 中央立體 GO 按鈕 -->
                         <button id="btn-spin-wheel" onclick="spinWheel()" class="animate-pulse-slow absolute z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-slate-800 via-slate-900 to-black text-white font-black text-2xl sm:text-3xl tracking-wider shadow-2xl border-4 border-white hover:scale-105 active:scale-95 transition flex flex-col items-center justify-center cursor-pointer">
@@ -1169,7 +1169,7 @@
             const arc = (2 * Math.PI) / num;
             const cx = canvas.width / 2;
             const cy = canvas.height / 2;
-            const radius = cx - 6;
+            const radius = cx - 12; // 配合 840 解析度調整外框留白
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -1182,7 +1182,7 @@
                 ctx.closePath();
                 ctx.fill();
 
-                ctx.lineWidth = 4;
+                ctx.lineWidth = 6; // 配合高解析度加粗白色分隔線
                 ctx.strokeStyle = "#ffffff";
                 ctx.stroke();
 
@@ -1192,19 +1192,27 @@
                 ctx.rotate(angle + arc / 2);
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
-                // 將文字精準定位在中央 GO 按鈕外緣與外框之間的正中央帶
-                const textRadius = radius * 0.65;
-                const maxTextWidth = radius * 0.56;
-                const fontSize = labelText.length > 8 ? 14 : 17;
-                ctx.font = `900 ${fontSize}px sans-serif`;
-                ctx.lineWidth = 4;
-                ctx.strokeStyle = "rgba(15, 23, 42, 0.82)";
+
+                // 1.【調整間距位置】：0.64 代表文字距離圓心的比例（數值越大越靠外圈，範圍 0.55 ~ 0.70）
+                const textRadius = radius * 0.64; 
+                const maxTextWidth = radius * 0.58;
+
+                // 2.【調整字體大小】：配合 840 解析度，字體放大為原本的 2.5 倍左右（相當於原本的 19px~23px）
+                const fontSize = labelText.length > 8 ? 38 : 46; 
+
+                // 3.【調整字型】：改用微軟正黑體與思源黑體，中文字更清晰俐落
+                ctx.font = `900 ${fontSize}px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif`;
+
+                // 減細描邊比例並改用柔和陰影，避免文字糊在一起
+                ctx.lineWidth = 5;
+                ctx.strokeStyle = "rgba(15, 23, 42, 0.75)";
                 ctx.strokeText(labelText, textRadius, 0, maxTextWidth);
                 ctx.fillStyle = "#ffffff";
                 ctx.fillText(labelText, textRadius, 0, maxTextWidth);
                 ctx.restore();
             }
         }
+
 
         function spinWheel() {
             if (window.appState.isSpinning) return;

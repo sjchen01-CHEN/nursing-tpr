@@ -2094,9 +2094,10 @@ async function pushConfigToCloud() {
             });
         }
 
-        async function pullConfigFromCloud() {
+      async function pullConfigFromCloud() {
             const url = (window.appState.gsheetUrl || "").trim();
-            if (!url) return;
+            if (!url || url.includes("https://script.google.com/macros/s/AKfycbzpDfOBOOCfOJr7j7QyFJBiTu0XYypwqnm18hj0kafhMhpq3onZJoO1TSDsdg_oQO0XrA/exec
+")) return;
             try {
                 const res = await fetch(url + "?action=GET_CONFIG&t=" + Date.now(), {
                     method: "GET",
@@ -2123,9 +2124,10 @@ async function pushConfigToCloud() {
                     drawWheel();
                     renderPatientWristbandGrid();
                     renderHomeLoginRecords();
+                    showToast("☁️ 已自動同步雲端最新活動設定！", "✅");
                 }
             } catch (e) {
-                console.warn("雲端讀取異常:", e);
+                console.warn("雲端讀取失敗:", e);
             }
         }
         // ==================== 老師後台設定中心 ====================

@@ -1087,10 +1087,12 @@
                 if (parsed.gsheetUrl !== undefined) window.appState.gsheetUrl = parsed.gsheetUrl;
                 if (parsed.wheelItems && Array.isArray(parsed.wheelItems) && parsed.wheelItems.length > 0) {
                     window.appState.wheelItems = parsed.wheelItems.map((item, idx) => ({
-                        label: (item && item.label ? String(item.label).trim() : "") || DEFAULT_WHEEL_ITEMS[idx % 3].label,
-                        desc: (item && item.desc ? String(item.desc).trim() : "") || DEFAULT_WHEEL_ITEMS[idx % 3].desc,
-                        color: (item && item.color) || DEFAULT_WHEEL_ITEMS[idx % 3].color,
-                        weight: Number(item && item.weight) > 0 ? Number(item.weight) : (idx === 0 ? 34 : 33)
+                        label: (item && item.label ? String(item.label).trim() : "") || DEFAULT_WHEEL_ITEMS[idx % DEFAULT_WHEEL_ITEMS.length].label,
+                        desc: (item && item.desc ? String(item.desc).trim() : "") || DEFAULT_WHEEL_ITEMS[idx % DEFAULT_WHEEL_ITEMS.length].desc,
+                        color: (item && item.color) || DEFAULT_WHEEL_ITEMS[idx % DEFAULT_WHEEL_ITEMS.length].color,
+                        weight: (item && item.weight !== undefined && !isNaN(Number(item.weight)) && Number(item.weight) >= 0)
+                            ? Number(item.weight)
+                            : DEFAULT_WHEEL_ITEMS[idx % DEFAULT_WHEEL_ITEMS.length].weight
                     }));
                 }
                 if (Array.isArray(parsed.students) && parsed.students.length > 0) window.appState.students = parsed.students;
@@ -2377,8 +2379,9 @@ pushConfigToCloud();
             window.appState.wheelItems.forEach((item, idx) => {
                 item.label = (document.getElementById(`edit-wheel-label-${idx}`)?.value || item.label).trim();
                 item.desc = (document.getElementById(`edit-wheel-desc-${idx}`)?.value || item.desc).trim();
-                const w = Number(document.getElementById(`edit-wheel-weight-${idx}`)?.value);
-                item.weight = w > 0 ? w : 33;
+                const rawW = document.getElementById(`edit-wheel-weight-${idx}`)?.value;
+                const w = Number(rawW);
+                item.weight = (!isNaN(w) && rawW !== "" && w >= 0) ? w : item.weight;
             });
 
             document.getElementById('header-main-title').textContent = window.appState.mainTitle;

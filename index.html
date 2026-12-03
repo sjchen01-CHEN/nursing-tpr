@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>加冠前哨戰：親恩生命徵象實測系統</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Noto Sans TC -->
@@ -909,8 +912,9 @@
 
     <!-- ==================== 核心 JavaScript 邏輯 ==================== -->
     <script>
-        const STORAGE_KEY = "nis_formal_state_v3";
-
+        const STORAGE_KEY = "nis_formal_state_v4";
+        // 自動清除舊版快取，確保任何手機或 iPad 打開都直接向雲端拉取最新設定
+        ["nis_formal_state_v1", "nis_formal_state_v2", "nis_formal_state_v3"].forEach(k => localStorage.removeItem(k));
         const DEFAULT_WHEEL_ITEMS = [
             { label: "任務 1 名稱", desc: "任務 1 說明", color: "#0284c7", weight: 20 },
             { label: "任務 2 名稱", desc: "任務 2 說明", color: "#059669", weight: 20 },

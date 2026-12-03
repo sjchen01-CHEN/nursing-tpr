@@ -2096,7 +2096,7 @@ async function pushConfigToCloud() {
 
 async function pullConfigFromCloud() {
             const url = (window.appState.gsheetUrl || "").trim();
-            if (!url || url.includes("AKfycbzpDfOBOOCf")) return;
+          if (!url || url.includes("AKfycbx1234567890abcdef")) return;
             try {
                 const res = await fetch(url + "?action=GET_CONFIG&t=" + Date.now(), {
                     method: "GET",

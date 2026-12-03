@@ -1229,13 +1229,22 @@
             window.appState.isSpinning = true;
             document.getElementById('wheel-result-card')?.classList.add('hidden');
 
-            // 依設定比例（weight）進行加權抽籤
-            const totalWeight = items.reduce((sum, it) => sum + (Number(it.weight) > 0 ? Number(it.weight) : 1), 0);
+           // 依設定比例（weight）進行加權抽籤（0 代表不會被抽中）
+            const totalWeight = items.reduce((sum, it) => {
+                const w = Number(it.weight);
+                return sum + (!isNaN(w) && w >= 0 ? w : 1);
+            }, 0);
+            if (totalWeight <= 0) {
+                window.appState.isSpinning = false;
+                showToast("⚠️ 所有扇形的抽中比例總和不可為 0%！", "🎡", true);
+                return;
+            }
             let rand = Math.random() * totalWeight;
             let chosenIndex = 0;
             for (let i = 0; i < items.length; i++) {
-                const w = Number(items[i].weight) > 0 ? Number(items[i].weight) : 1;
-                if (rand < w) {
+                const rawW = Number(items[i].weight);
+                const w = (!isNaN(rawW) && rawW >= 0) ? rawW : 1;
+                if (w > 0 && rand < w) {
                     chosenIndex = i;
                     break;
                 }
@@ -2089,8 +2098,13 @@ async function pushConfigToCloud() {
             const url = (window.appState.gsheetUrl || "").trim();
             if (!url) return;
             try {
-                const res = await fetch(url + "?action=GET_CONFIG&t=" + Date.now());
-                const data = await res.json();
+                const res = await fetch(url + "?action=GET_CONFIG&t=" + Date.now(), {
+                    method: "GET",
+                    redirect: "follow",
+                    cache: "no-store"
+                });
+                const text = await res.text();
+                const data = JSON.parse(text);
                 if (data && data.status === "ok" && data.config) {
                     const cfg = typeof data.config === "string" ? JSON.parse(data.config) : data.config;
                     if (cfg.mainTitle) window.appState.mainTitle = cfg.mainTitle;
@@ -2100,6 +2114,7 @@ async function pushConfigToCloud() {
                     if (Array.isArray(cfg.students) && cfg.students.length > 0) window.appState.students = cfg.students;
                     if (Array.isArray(cfg.patients) && cfg.patients.length > 0) window.appState.patients = cfg.patients;
                     if (cfg.giftConfig) window.appState.giftConfig = cfg.giftConfig;
+
                     saveLocalState();
                     const headerTitleEl = document.getElementById('header-main-title');
                     const wheelSubEl = document.getElementById('home-wheel-subtitle');
@@ -2107,10 +2122,12 @@ async function pushConfigToCloud() {
                     if (wheelSubEl) wheelSubEl.textContent = window.appState.wheelSubtitle;
                     drawWheel();
                     renderPatientWristbandGrid();
+                    renderHomeLoginRecords();
                 }
-            } catch (e) {}
+            } catch (e) {
+                console.warn("雲端讀取異常:", e);
+            }
         }
-
         // ==================== 老師後台設定中心 ====================
         function openAdminModal() {
             document.getElementById('admin-modal')?.classList.remove('hidden');
@@ -2344,7 +2361,11 @@ pushConfigToCloud();
             const editor = document.getElementById('admin-wheel-items-editor');
             if (!editor) return;
 
-            editor.innerHTML = window.appState.wheelItems.map((item, idx) => `
+            editor.innerHTML = window.appState.wheelItems.map((item, idx) => {
+                const displayWeight = (item.weight !== undefined && item.weight !== null && !isNaN(Number(item.weight)))
+                    ? Number(item.weight)
+                    : 20;
+                return `
                 <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center text-xs">
                     <div class="sm:col-span-4">
                         <label class="font-bold text-slate-600">扇形 ${idx + 1} 任務名稱</label>
@@ -2356,10 +2377,11 @@ pushConfigToCloud();
                     </div>
                     <div class="sm:col-span-2">
                         <label class="font-bold text-slate-600">抽中比例 (%)</label>
-                        <input type="number" min="1" max="100" id="edit-wheel-weight-${idx}" oninput="updateWheelWeightSum()" value="${item.weight || 33}" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 font-black text-center bg-white">
+                        <input type="number" min="0" max="100" id="edit-wheel-weight-${idx}" oninput="updateWheelWeightSum()" value="${displayWeight}" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 font-black text-center bg-white">
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
             updateWheelWeightSum();
         }
 
@@ -2381,14 +2403,14 @@ pushConfigToCloud();
                 item.desc = (document.getElementById(`edit-wheel-desc-${idx}`)?.value || item.desc).trim();
                 const rawW = document.getElementById(`edit-wheel-weight-${idx}`)?.value;
                 const w = Number(rawW);
-                item.weight = (!isNaN(w) && rawW !== "" && w >= 0) ? w : item.weight;
+                item.weight = (rawW !== "" && !isNaN(w) && w >= 0) ? w : 0;
             });
 
             document.getElementById('header-main-title').textContent = window.appState.mainTitle;
             document.getElementById('home-wheel-subtitle').textContent = window.appState.wheelSubtitle;
 
             saveLocalState();
-pushConfigToCloud();
+            pushConfigToCloud();
             drawWheel();
             showToast("✅ 已儲存活動名稱與轉盤比例設定！", "🎡");
         }

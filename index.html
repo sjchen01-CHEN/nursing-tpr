@@ -2094,7 +2094,7 @@ async function pushConfigToCloud() {
             });
         }
 
-      async function pullConfigFromCloud() {
+async function pullConfigFromCloud() {
             const url = (window.appState.gsheetUrl || "").trim();
             if (!url || url.includes("https://script.google.com/macros/s/AKfycbzpDfOBOOCfOJr7j7QyFJBiTu0XYypwqnm18hj0kafhMhpq3onZJoO1TSDsdg_oQO0XrA/exec
 ")) return;

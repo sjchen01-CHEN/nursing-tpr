@@ -950,7 +950,7 @@
             mainTitle: "加冠前哨戰：親恩生命徵象實測系統",
             wheelSubtitle: "點擊中央「GO」抽取您的臨床護理任務",
             adminPassword: "nursing2026",
-            gsheetUrl: "https://script.google.com/macros/s/AKfycbx1234567890abcdef/exec",
+            gsheetUrl: "https://script.google.com/macros/s/AKfycbzpDfOBOOCfOJr7j7QyFJBiTu0XYypwqnm18hj0kafhMhpq3onZJoO1TSDsdg_oQO0XrA/exec",
             wheelItems: JSON.parse(JSON.stringify(DEFAULT_WHEEL_ITEMS)),
             students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS)),
             patients: JSON.parse(JSON.stringify(DEFAULT_PATIENTS)),
@@ -2413,7 +2413,6 @@ pushConfigToCloud();
             const url = (document.getElementById('admin-gsheet-url')?.value || "").trim();
             window.appState.gsheetUrl = url;
             saveLocalState();
-pullConfigFromCloud()
             if (!url) {
                 showToast("ℹ️ 已清空 Google Sheet 網址（資料仍會完整保存於本機並可匯出 Excel）", "💾");
                 return;

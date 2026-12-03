@@ -2082,7 +2082,7 @@
         }
 async function pushConfigToCloud() {
             const url = (window.appState.gsheetUrl || "").trim();
-            if (!url) return;
+           if (!url || url.includes("AKfycbx1234567890abcdef")) return;
             const configSnapshot = {
                 mainTitle: window.appState.mainTitle,
                 wheelSubtitle: window.appState.wheelSubtitle,
